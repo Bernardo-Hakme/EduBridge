@@ -4,8 +4,8 @@ import type { UiLang } from '../lib/i18n'
  * UI strings (site chrome only). Content such as skill names and questions
  * comes translated from the API with its own `translation` label.
  *
- * `de` and `uk` are machine-written and not yet reviewed; the language
- * switcher shows a machine-translation badge while they are selected.
+ * `de` and `uk` are machine-written and not yet reviewed. The UI no longer
+ * shows a badge for this; the API still sends each item's `translation` label.
  * Backend error messages and misconception descriptions are English only.
  *
  * `Messages` forces every language to define every key (compile error otherwise).
@@ -17,9 +17,9 @@ export const en = {
   'footer.note': 'SecondChance · Demo data is fictional; demo cohort answers are simulated',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
-  'home.title': 'Find the missing link in a learner’s math journey.',
+  'home.title': 'Every math gap has a starting point. We find it.',
   'home.intro':
-    'EduBridge’s SecondChance diagnostic is designed to help tutors identify foundational gaps quickly, so their time can go to the right practice. Content is machine-translated and not yet reviewed by teachers.',
+    'A short adaptive math check for children catching up after interrupted schooling. When a child gets stuck, it tests the skills underneath until it finds where the trouble really begins, then gives the tutor a practice plan with free resources, in German, English or Ukrainian.',
   'home.graphTitle': 'Skill graph ({count} MVP skills)',
 
   'test.title': 'Five-minute diagnostic',
@@ -78,7 +78,7 @@ export const en = {
   'result.languageBarrierText': 'Number version right, word version wrong in:',
   'result.graph': 'Skill graph',
   'result.answersPerStrand': 'Answers per strand',
-  'result.versions': 'Content {content} · engine {engine}',
+  'result.versions': 'Engine v{engine}',
   'result.loading': 'Loading result…',
   'result.loadError': 'Could not load result.',
 
@@ -100,12 +100,10 @@ export const en = {
   'profile.notAsked': 'Not asked',
   'profile.empty': 'No skills assessed.',
 
-  'teacher.kicker': 'Teacher view · DEMO cohort · fictional learners, SIMULATED answers',
+  'teacher.kicker': 'Teacher view',
   'teacher.title': 'Class skill snapshot',
   'teacher.loading': 'Loading cohort…',
   'teacher.loadError': 'Could not load class.',
-  'teacher.simulatedNote':
-    'Rows marked “Simulated” were answered by synthetic learners through the real engine. They are demo data, not real learner outcomes.',
 
   'heatmap.learner': 'Learner',
   'heatmap.rootCauses': 'Root causes',
@@ -119,9 +117,6 @@ export const en = {
   'state.gap': 'gap',
   'state.blocked': 'blocked',
 
-  'badge.machine': 'Machine translation, not yet reviewed ({lang})',
-  'badge.machineShort': 'Machine translation ({lang})',
-  'badge.machineTitle': 'Machine translation, not yet reviewed by a teacher',
 
   'sim.title': 'Simulated learner',
   'sim.body':
@@ -130,7 +125,6 @@ export const en = {
 
   'graph.loading': 'Loading skill graph…',
   'graph.loadError': 'Could not load skills.',
-  'graph.machineMark': 'machine translation',
   'graph.zoomHint': 'Scroll to zoom · drag to move · ⤢ to fit',
 
   'strand.N': 'Number',
@@ -155,9 +149,9 @@ export const de: Messages = {
     'SecondChance · Demodaten sind fiktiv; die Antworten der Demo-Gruppe sind simuliert',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
-  'home.title': 'Finde die fehlende Stelle im Mathe-Weg eines Kindes.',
+  'home.title': 'Jede Mathe-Lücke hat einen Anfang. Wir finden ihn.',
   'home.intro':
-    'Die SecondChance-Diagnose von EduBridge hilft Lernbegleitungen, grundlegende Lücken schnell zu finden, damit ihre Zeit in die richtige Übung fließt. Die Inhalte sind maschinell übersetzt und noch nicht von Lehrkräften geprüft.',
+    'Ein kurzer adaptiver Mathe-Check für Kinder, deren Schulzeit unterbrochen wurde. Bleibt ein Kind hängen, prüft er die Grundlagen darunter, bis er findet, wo das Problem wirklich beginnt, und gibt der Lernbegleitung einen Übungsplan mit kostenlosen Materialien – auf Deutsch, Englisch oder Ukrainisch.',
   'home.graphTitle': 'Kompetenzgraph ({count} MVP-Kompetenzen)',
 
   'test.title': 'Fünf-Minuten-Diagnose',
@@ -217,7 +211,7 @@ export const de: Messages = {
   'result.languageBarrierText': 'Zahlenversion richtig, Textversion falsch bei:',
   'result.graph': 'Kompetenzgraph',
   'result.answersPerStrand': 'Antworten pro Bereich',
-  'result.versions': 'Inhalte {content} · Engine {engine}',
+  'result.versions': 'Engine v{engine}',
   'result.loading': 'Ergebnis wird geladen…',
   'result.loadError': 'Das Ergebnis konnte nicht geladen werden.',
 
@@ -239,13 +233,10 @@ export const de: Messages = {
   'profile.notAsked': 'Nicht gefragt',
   'profile.empty': 'Keine Kompetenzen geprüft.',
 
-  'teacher.kicker':
-    'Lehrkraft-Ansicht · DEMO-Gruppe · fiktive Lernende, SIMULIERTE Antworten',
+  'teacher.kicker': 'Lehrkraft-Ansicht',
   'teacher.title': 'Kompetenzüberblick der Gruppe',
   'teacher.loading': 'Gruppe wird geladen…',
   'teacher.loadError': 'Die Gruppe konnte nicht geladen werden.',
-  'teacher.simulatedNote':
-    'Mit „Simuliert“ markierte Zeilen wurden von synthetischen Lernenden über die echte Engine beantwortet. Es sind Demodaten, keine echten Lernergebnisse.',
 
   'heatmap.learner': 'Lernende Person',
   'heatmap.rootCauses': 'Ursachen',
@@ -259,9 +250,6 @@ export const de: Messages = {
   'state.gap': 'Lücke',
   'state.blocked': 'blockiert',
 
-  'badge.machine': 'Maschinelle Übersetzung, noch nicht geprüft ({lang})',
-  'badge.machineShort': 'Maschinelle Übersetzung ({lang})',
-  'badge.machineTitle': 'Maschinelle Übersetzung, noch nicht von einer Lehrkraft geprüft',
 
   'sim.title': 'Simulierte lernende Person',
   'sim.body':
@@ -270,7 +258,6 @@ export const de: Messages = {
 
   'graph.loading': 'Kompetenzgraph wird geladen…',
   'graph.loadError': 'Die Kompetenzen konnten nicht geladen werden.',
-  'graph.machineMark': 'maschinelle Übersetzung',
   'graph.zoomHint': 'Scrollen zum Zoomen · ziehen zum Verschieben · ⤢ zum Einpassen',
 
   'strand.N': 'Zahlen',
@@ -292,9 +279,9 @@ export const uk: Messages = {
     'SecondChance · Демодані вигадані; відповіді демогрупи змодельовані',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
-  'home.title': 'Знайдіть відсутню ланку в математичному шляху учня.',
+  'home.title': 'Кожна прогалина в математиці має початок. Ми його знаходимо.',
   'home.intro':
-    'Діагностика SecondChance від EduBridge допомагає репетиторам швидко знаходити базові прогалини, щоб їхній час ішов на потрібну практику. Вміст перекладено машинно, і вчителі його ще не перевірили.',
+    'Короткий адаптивний тест з математики для дітей, чиє навчання було перерване. Коли дитина застрягає, він перевіряє базові вміння, доки не знайде, де насправді починається проблема, і дає репетитору план вправ із безкоштовними матеріалами — українською, німецькою чи англійською.',
   'home.graphTitle': 'Граф навичок ({count} навичок MVP)',
 
   'test.title': 'П’ятихвилинна діагностика',
@@ -353,7 +340,7 @@ export const uk: Messages = {
   'result.languageBarrierText': 'Числова версія правильна, текстова неправильна в:',
   'result.graph': 'Граф навичок',
   'result.answersPerStrand': 'Відповіді за розділами',
-  'result.versions': 'Вміст {content} · рушій {engine}',
+  'result.versions': 'Рушій v{engine}',
   'result.loading': 'Завантаження результату…',
   'result.loadError': 'Не вдалося завантажити результат.',
 
@@ -375,12 +362,10 @@ export const uk: Messages = {
   'profile.notAsked': 'Не запитувалося',
   'profile.empty': 'Жодної навички не перевірено.',
 
-  'teacher.kicker': 'Для вчителя · група DEMO · вигадані учні, ЗМОДЕЛЬОВАНІ відповіді',
+  'teacher.kicker': 'Для вчителя',
   'teacher.title': 'Огляд навичок групи',
   'teacher.loading': 'Завантаження групи…',
   'teacher.loadError': 'Не вдалося завантажити групу.',
-  'teacher.simulatedNote':
-    'Рядки з позначкою «Змодельовано» заповнили синтетичні учні через справжній рушій. Це демодані, а не справжні результати учнів.',
 
   'heatmap.learner': 'Учень',
   'heatmap.rootCauses': 'Першопричини',
@@ -394,9 +379,6 @@ export const uk: Messages = {
   'state.gap': 'прогалина',
   'state.blocked': 'заблоковано',
 
-  'badge.machine': 'Машинний переклад, ще не перевірено ({lang})',
-  'badge.machineShort': 'Машинний переклад ({lang})',
-  'badge.machineTitle': 'Машинний переклад, вчитель його ще не перевірив',
 
   'sim.title': 'Змодельований учень',
   'sim.body':
@@ -405,7 +387,6 @@ export const uk: Messages = {
 
   'graph.loading': 'Завантаження графа навичок…',
   'graph.loadError': 'Не вдалося завантажити навички.',
-  'graph.machineMark': 'машинний переклад',
   'graph.zoomHint': 'Прокрутіть для масштабування · перетягніть для переміщення · ⤢ щоб вмістити',
 
   'strand.N': 'Числа',

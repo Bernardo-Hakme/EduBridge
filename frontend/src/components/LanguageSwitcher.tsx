@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n/useI18n'
-import { isMachineLang, UI_LANGUAGES } from '../lib/i18n'
-import { MachineTranslationBadge } from './MachineTranslationBadge'
+import { UI_LANGUAGES } from '../lib/i18n'
 
 /**
  * Header button that switches the site UI language (persisted). It does not
@@ -30,7 +29,6 @@ export function LanguageSwitcher() {
 
   return (
     <div className="relative flex items-center gap-2" ref={root}>
-      {isMachineLang(uiLang) && <MachineTranslationBadge compact lang={uiLang} />}
       <button
         aria-expanded={open}
         aria-haspopup="menu"

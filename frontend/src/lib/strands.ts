@@ -4,7 +4,7 @@ import type { SkillStateOut } from '../api/types'
  * Strands by skill-ID prefix, in display order. `R` (ratio) has its own bar;
  * `G` and `D` have no active skills yet and always show "Not asked".
  */
-export const STRANDS = ['N', 'F', 'R', 'A', 'G', 'D', 'P'] as const
+export const STRANDS = ['N', 'F', 'R', 'A', 'P', 'G', 'D'] as const
 export type StrandPrefix = (typeof STRANDS)[number]
 
 export type StrandTotal = { prefix: StrandPrefix; right: number; total: number }

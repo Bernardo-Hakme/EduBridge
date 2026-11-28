@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { api, DEFAULT_AGE_BAND } from '../api/client'
 import type { AnswerPayload, GraphNodeState, Question } from '../api/types'
-import { MachineTranslationBadge } from '../components/MachineTranslationBadge'
 import { useI18n } from '../i18n/useI18n'
 import { QuestionCard } from '../components/QuestionCard'
 import { SkillGraph } from '../components/SkillGraph'
@@ -130,7 +129,6 @@ export function TestPage() {
             <p className="text-xs text-slate-500">
               {t('test.placementNote')}
             </p>
-            <MachineTranslationBadge lang={uiLang} />
             <button
               className="block rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50"
               disabled={busy || !alias.trim()}

@@ -21,7 +21,8 @@ backend (shortened where marked `...`).
   session's or student's language, then `DEFAULT_LANG` (`en`). Texts missing in
   a language fall back to English. Every translated text carries
   `translation: "source" | "machine" | "reviewed"`; all `de` and `uk` content is
-  currently `machine` and must be labelled as such in the UI.
+  currently `machine`. The frontend does not show a badge for it (removed on
+  2026-11-28); the label stays in the API for when translations are reviewed.
 - **One error shape:** `{"error": {"code": "...", "message": "..."}}` for every
   4xx/5xx, including validation errors (`validation_error`) and unknown routes
   (`not_found`).

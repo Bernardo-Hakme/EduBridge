@@ -19,13 +19,15 @@ export function ClassHeatmap({
     skills.map((skill) => [skill.id, skill.name]),
   )
   return (
-    <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    // Wider than the page column, centred, with a 3rem margin to each screen
+    // edge and at most 1440px wide; scrolls sideways only on small screens.
+    <div className="relative left-1/2 w-[min(1440px,calc(100vw-6rem))] -translate-x-1/2 overflow-x-auto rounded-xl border border-slate-200 bg-white">
       <table className="w-full border-collapse text-left text-sm">
         <thead className="bg-slate-100">
           <tr>
             <th className="sticky left-0 z-10 bg-slate-100 p-3">{t('heatmap.learner')}</th>
             {skills.map((skill) => (
-              <th className="p-2 text-center" key={skill.id} title={skill.name}>
+              <th className="px-[5px] py-2 text-center" key={skill.id} title={skill.name}>
                 {skill.id}
               </th>
             ))}
@@ -57,10 +59,10 @@ export function ClassHeatmap({
                   const theme = skillStateTheme[status]
                   const label = t(`state.${status}`)
                   return (
-                    <td className="p-1 text-center" key={skill.id}>
+                    <td className="px-[5px] py-1 text-center" key={skill.id}>
                       <span
                         aria-label={`${skill.id}: ${label}`}
-                        className="inline-flex h-7 w-9 items-center justify-center rounded-md text-xs font-bold text-white"
+                        className="inline-flex h-7 w-8 items-center justify-center rounded-md text-xs font-bold text-white"
                         role="img"
                         style={
                           noSession
@@ -79,7 +81,7 @@ export function ClassHeatmap({
                   )
                 })}
                 <td className="p-3">
-                  <div className="w-64">
+                  <div className="w-40">
                     {student.root_causes.map((id) => names[id] ?? id).join(', ') ||
                       '—'}
                   </div>

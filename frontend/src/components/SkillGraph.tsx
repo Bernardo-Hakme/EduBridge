@@ -16,7 +16,6 @@ import type { UiLang } from '../lib/i18n'
 import { layoutSkillGraph, NODE_HEIGHT, NODE_WIDTH } from '../lib/skillLayout'
 import { skillStateTheme } from '../lib/skillStateColors'
 import { DagreEdge, type DagreEdgeType } from './DagreEdge'
-import { MachineTranslationBadge } from './MachineTranslationBadge'
 
 /** Stable reference (React Flow warns when edgeTypes changes identity). */
 const EDGE_TYPES = { dagre: DagreEdge }
@@ -134,11 +133,6 @@ export function SkillGraph({
                 <div className="flex items-center justify-between gap-2 text-[12px] font-bold">
                   <span>
                     {skill.id}
-                    {skill.translation === 'machine' && (
-                      <span aria-label={t('graph.machineMark')} className="ml-1 text-amber-700">
-                        ⚠
-                      </span>
-                    )}
                   </span>
                   <span className="truncate">
                     {theme.glyph && <span aria-hidden="true">{theme.glyph} </span>}
@@ -233,7 +227,6 @@ ${focus} .react-flow__edge.sg-edge.${rel} .react-flow__edge-path { stroke: ${EDG
     return <p className="p-4 text-slate-500">{t('graph.loading')}</p>
   }
 
-  const machine = skills.some((skill) => skill.translation === 'machine')
   const boxStyle: React.CSSProperties = height
     ? { height }
     : {
@@ -244,7 +237,6 @@ ${focus} .react-flow__edge.sg-edge.${rel} .react-flow__edge-path { stroke: ${EDG
   const scope = `[data-sg="${uid}"]`
   return (
     <div className="space-y-2">
-      {machine && <MachineTranslationBadge lang={response.lang} translation="machine" />}
       <style>{`
 ${scope} .sg-node, ${scope} .sg-edge { transition: opacity 120ms ease }
 ${scope} .sg-edge .react-flow__edge-path {

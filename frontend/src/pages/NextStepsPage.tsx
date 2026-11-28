@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError, api } from '../api/client'
 import type { NextStepsResponse } from '../api/types'
-import { MachineTranslationBadge } from '../components/MachineTranslationBadge'
 import { useI18n } from '../i18n/useI18n'
 import { isUiLang } from '../lib/i18n'
 
@@ -62,7 +61,6 @@ export function NextStepsPage() {
             🎉
           </p>
           <h1 className="text-3xl font-bold text-slate-900">{t('nextSteps.title')}</h1>
-          <MachineTranslationBadge lang={data.lang} />
           <p className="text-lg leading-8 text-slate-700">{data.message}</p>
           {data.next_steps.length > 0 && (
             <ol className="space-y-3">

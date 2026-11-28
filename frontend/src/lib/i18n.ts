@@ -31,10 +31,3 @@ export const AGE_BANDS: {
   { band: 5, ages: '14-16', years: '9-10', noExtraContent: true },
 ]
 
-/**
- * Fallback for responses that carry a language but no `translation` label
- * (next steps, tutor result). All `de`/`uk` content is currently machine-translated.
- */
-export function isMachineLang(lang: string): boolean {
-  return lang !== 'en'
-}

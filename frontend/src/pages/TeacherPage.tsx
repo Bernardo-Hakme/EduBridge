@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react'
 import { api, DEMO_JOIN_CODE } from '../api/client'
 import type { HeatmapResponse } from '../api/types'
 import { ClassHeatmap } from '../components/ClassHeatmap'
-import { MachineTranslationBadge } from '../components/MachineTranslationBadge'
-import { SimulatedBanner } from '../components/SimulatedBanner'
 import { StateLegend } from '../components/StateLegend'
 import { useI18n } from '../i18n/useI18n'
 import { TUTOR_STATES } from '../lib/skillStateColors'
@@ -30,9 +28,6 @@ export function TeacherPage() {
     }
   }, [uiLang])
 
-  const anySimulated = classData?.students.some((student) => student.is_simulated)
-  const machine = classData?.skills.some((skill) => skill.translation === 'machine')
-
   return (
     <main className="mx-auto max-w-7xl space-y-5 px-5 py-10">
       <div>
@@ -43,8 +38,6 @@ export function TeacherPage() {
       {!classData && error === null && <p className="text-slate-500">{t('teacher.loading')}</p>}
       {classData && (
         <>
-          {anySimulated && <SimulatedBanner>{t('teacher.simulatedNote')}</SimulatedBanner>}
-          {machine && <MachineTranslationBadge lang={classData.lang} translation="machine" />}
           <StateLegend states={TUTOR_STATES} />
           <ClassHeatmap skills={classData.skills} students={classData.students} />
         </>

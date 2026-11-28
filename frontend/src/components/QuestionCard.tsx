@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import type { AnswerPayload, Question } from '../api/types'
 import { useI18n } from '../i18n/useI18n'
-import { MachineTranslationBadge } from './MachineTranslationBadge'
 import { QuestionVisual } from './QuestionVisual'
 
 /**
@@ -46,10 +45,6 @@ export function QuestionCard({
           {question.stem}
         </legend>
         <div className="mb-4 flex flex-wrap gap-2">
-          <MachineTranslationBadge
-            lang={question.lang}
-            translation={question.translation}
-          />
           {question.fluency && (
             <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
               {t('question.noTimeLimit')}

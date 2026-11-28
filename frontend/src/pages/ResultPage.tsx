@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { api } from '../api/client'
 import type { GraphNodeState, SkillRef, TutorResultResponse } from '../api/types'
-import { MachineTranslationBadge } from '../components/MachineTranslationBadge'
 import { PlanList } from '../components/PlanList'
 import { ProfileBars } from '../components/ProfileBars'
 import { SimulatedBanner } from '../components/SimulatedBanner'
@@ -77,7 +76,6 @@ export function ResultPage() {
       {result && (
         <>
           {result.is_simulated && <SimulatedBanner />}
-          <MachineTranslationBadge lang={result.lang} />
           <section className="rounded-2xl bg-blue-50 p-6">
             <p className="text-sm font-semibold uppercase text-blue-800">
               {result.is_simulated ? t('result.simulatedPrefix') : ''}
@@ -127,10 +125,7 @@ export function ResultPage() {
             <ProfileBars profile={result.skill_states} />
           </section>
           <p className="text-xs text-slate-500">
-            {t('result.versions', {
-              content: result.content_version,
-              engine: result.engine_version,
-            })}
+            {t('result.versions', { engine: result.engine_version })}
           </p>
         </>
       )}
