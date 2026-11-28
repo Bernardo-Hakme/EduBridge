@@ -1,54 +1,163 @@
 # Content authoring guide
 
-## Skill graph source of truth
+All diagnostic content lives in `backend/data/` and is validated at startup.
+The original hand-drafted seed is archived at
+`backend/data/seed/edubridge_math_seed.json`; the files below were split from
+it and are now the source of truth.
 
-Edit `backend/data/skills.json`; it is versioned content, not database state.
-The starter contains exactly four placeholders. Expand toward roughly 20–25
-math skills covering whole-number arithmetic, division, fractions, equivalent
-fractions, fraction operations, ratios, proportions, and percentages.
+After editing `skills.json`, `items.json` or `misconceptions.json`, run
+`python -m app.content.stamp` (add `--bump minor` for meaningful changes). The
+`content_version` is a semver plus a hash of these files; the backend refuses
+to start if the hash is stale. Each session stores the version it used.
 
-Each item has this shape:
+## Years and bands
+
+Year 1 is about age 6-7 (German Klasse 1, US grade 1, Dutch groep 3). Bands
+group two school years:
+
+| Band | Years | Ages | Tier |
+|---|---|---|---|
+| 1 | 1-2 | 6-8 | MVP |
+| 2 | 3-4 | 8-10 | MVP |
+| 3 | 5-6 | 10-12 | MVP |
+| 4 | 7-8 | 12-14 | stretch |
+| 5 | 9-10 | 14-16 | stretch |
+
+A student has an **age band**; the diagnostic starts one band lower and only
+tests skills up to the age band (see `docs/ADAPTIVE_ENGINE.md`). Never place a
+child by age.
+
+## Skills (`skills.json`)
 
 ```json
 {
-  "id": "division",
-  "name": "Whole-number division",
-  "description": "Split a whole-number quantity into equal groups.",
-  "domain": "whole-number arithmetic",
-  "prerequisites": ["subtraction", "multiplication"]
+  "id": "F04",
+  "name_i18n": {"en": "Add/subtract fractions (like and unlike denominators)", "de": "...", "uk": "..."},
+  "strand": "fractions",
+  "nl_domain": "Getallen",
+  "year_intro": 5,
+  "prereqs": ["F02", "N14"],
+  "keystone": true,
+  "band": 3,
+  "tier": "mvp",
+  "active": true,
+  "i18n_review": {"de": "machine", "uk": "machine"}
 }
 ```
 
-Use stable, unique, lowercase IDs. Every prerequisite must name an existing
-skill, and the complete graph must be a DAG. Check that the prerequisite order
-matches a plausible learning progression; the engine's topological planner
-depends on it. Keep learner-specific mastery out of this file.
+- 53 skills, 23 active (the MVP slice: N01-N10, N14, F01-F08, R01, R02, A01,
+  P01). Inactive skills stay in the file and are not served.
+- `keystone: true` marks skills that need two items and whose mastery implies
+  their prerequisites.
 
-## Question templates
+Validation rules: unique IDs; prerequisites exist; the graph is acyclic; no
+prerequisite has a later `year_intro`; the active set is closed under
+prerequisites; active skills have `en` and `de` names.
 
-Question generator functions are registered by skill in
-`backend/app/content/registry.py`. The `example_addition.py` module is marked
-**EXAMPLE ONLY** and demonstrates one generator returning a prompt and a
-server-side answer. It is not a production question bank.
+## Items (`items.json`)
 
-Future templates should:
+```json
+{
+  "id": "Q-F04",
+  "skill": "F04",
+  "type": "mc",
+  "stem_i18n": {"en": "1/2 + 1/3 = ?", "de": "1/2 + 1/3 = ?", "uk": "1/2 + 1/3 = ?"},
+  "options": [
+    {"id": "Q-F04-o0", "text_i18n": {"en": "2/6", "...": "..."}, "misconception": "ADD_NUM_MULT_DEN"},
+    {"id": "Q-F04-o1", "text_i18n": {"en": "5/6", "...": "..."}, "misconception": null},
+    {"id": "Q-F04-o2", "text_i18n": {"en": "2/5", "...": "..."}, "misconception": "ADD_NUM_ADD_DEN"}
+  ],
+  "correct_option_id": "Q-F04-o1",
+  "difficulty": 3,
+  "anchor": true,
+  "band": 3,
+  "language_load": "none",
+  "needs_translation": false,
+  "i18n_review": {"de": "machine", "uk": "machine"}
+}
+```
 
-- use bounded parameters and calculate the expected answer in Python;
-- return a unique question ID, skill ID, prompt, type, optional options, and a
-  server-only expected answer;
-- avoid ambiguous wording, locale assumptions, and accidental division by
-  zero;
-- be deterministic under explicit test parameters where practical;
-- keep the answer key out of `Question` and every response sent to a client;
-- never ask an LLM to write or compute the correct answer.
+- Option IDs are `<item id>-o<k>` and stable. The seed listed the correct
+  option first everywhere; the split permuted each item's options once
+  (seeded by item ID) so the key is not always `-o0`. The server shuffles
+  again per session when serving.
+- `type` is `mc` or `numeric`. For a numeric item the options are the
+  anticipated answers: a typed value matching a distractor records its
+  misconception. No current item is numeric.
+- Optional: `fluency` (fact recall; **never timed**: do not write time limits
+  into stems), `visual` (a picture the client must draw), `pair` (the
+  verbal/non-verbal twin).
 
-Future validation should cover minimum/maximum parameters, negative values if
-supported, zero, fractions/rounding where relevant, and malformed choices.
+Validation rules: every misconception ID exists; the correct option has no
+misconception; option texts are distinct per language; every active skill has
+an item; every active keystone has at least two distinct items (static plus
+generator output); pairs point at each other and test the same skill; active
+items have `en` and `de` texts.
 
-## Contract and review
+## Misconception tagging (`misconceptions.json`)
 
-An API-visible content change should update
-`backend/app/schemas.py`, `frontend/src/api/types.ts`, and `docs/API.md` in the
-same commit when contract shapes change. Add or revise focused tests alongside
-real engine/generator behavior; current engine methods intentionally remain
-stubs.
+Each wrong option names the error that produces it, for example
+`ADD_NUM_ADD_DEN` (1/2 + 1/3 = 2/5) or `SMALLER_FROM_LARGER` (62 - 38 = 36).
+Tag a distractor only when the error reliably produces that value; leave
+`misconception: null` for near misses with no clear cause. Descriptions are
+shown to tutors (English only for now).
+
+## Language load and translation
+
+- `language_load`: `none` (symbols only), `low` (short instruction), `high`
+  (word problem). The engine serves the most language-light unserved item
+  first.
+- Keep **verbal/non-verbal pairs** (`Q-P01v` / `Q-P01n`): if the number
+  version is right and the word version wrong, the result shows a language
+  flag instead of a maths gap.
+- Texts are stored per language in `stem_i18n` / `text_i18n` / `name_i18n`.
+  `en` is the source; `de` is required for active content; `uk` is optional.
+- Notation follows the language: `×` and `÷` in English, `·` and `:` in German
+  and Ukrainian; decimal comma in `de`/`uk`; no thousands separators in
+  `de`/`uk` numbers below 10 000.
+- Every non-English text has `i18n_review`: `machine` until a native-speaking
+  maths teacher has checked it, then `reviewed`. The API passes this on and the
+  UI must label machine translations. All current `de` and `uk` texts are
+  machine translations.
+- Arabic is not offered yet: it needs right-to-left layout and a decision on
+  Western versus Eastern Arabic digits in the UI.
+
+## Question generators
+
+Generators live in `backend/app/content/generators/` and register per skill:
+
+```python
+@register_generator("F04", difficulty=3, band=3, language_load="none")
+def add_unlike_fractions(rng: random.Random, difficulty: int) -> GeneratedQuestion:
+    ...
+    return {
+        "skill_id": "F04",
+        "stem": {"en": "1/2 + 1/3 = ?", "de": "...", "uk": "..."},
+        "correct": Fraction(1, 2) + Fraction(1, 3),
+        "distractors": [
+            (add_num_add_den(left, right), "ADD_NUM_ADD_DEN"),
+            (add_num_mult_den(left, right), "ADD_NUM_MULT_DEN"),
+        ],
+        "value_style": "fraction",
+    }
+```
+
+Rules:
+
+- Compute the correct answer with integers or `fractions.Fraction`; never
+  hard-code it and never ask an LLM.
+- Every distractor comes from a **named buggy procedure** (a function whose
+  docstring names the misconception ID it models).
+- Reject parameter draws where options coincide or a buggy pick is ambiguous.
+- Items are `G-<skill>-<seed>`; the same seed gives the same item, and only the
+  seed is stored with the answer.
+- Generators exist for N02, N03, N04, N05, N06, F02, F03, F04, F06, F08, R01,
+  R02 and A01. Tests recompute every answer independently from the stem.
+
+## Resources (`resources.json`)
+
+`{skill_id, title, url, language, format, level, license, verified}`. Only
+entries with `verified: true` are served; they need a title, an `https` URL,
+a language, a format and a licence. Never add a URL that nobody has opened and
+checked. The file currently holds one `verified: false` TODO entry per active
+skill for hand curation.

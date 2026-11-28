@@ -110,6 +110,8 @@ class SimulationReport:
     seed: int
     max_questions: int
     outcomes: list[LearnerOutcome] = field(default_factory=list)
+    guess_rate: float = GUESS_RATE
+    slip_rate: float = SLIP_RATE
 
     @property
     def questions(self) -> list[int]:
@@ -143,7 +145,7 @@ class SimulationReport:
             LABEL,
             f"learners: {self.n} (seed {self.seed}, "
             f"max_questions {self.max_questions}, "
-            f"guess rate 1/3, slip rate {SLIP_RATE:.2f}, "
+            f"guess rate {self.guess_rate:.3f}, slip rate {self.slip_rate:.2f}, "
             f"ability ~ U{ABILITY_RANGE})",
             f"questions asked: mean {s['questions_mean']:.2f}, "
             f"p90 {s['questions_p90']}, max {s['questions_max']}",
@@ -204,16 +206,29 @@ def run_simulation(
     seed: int,
     max_questions: int = DEFAULT_MAX_QUESTIONS,
     content: Content | None = None,
+    guess_rate: float = GUESS_RATE,
+    slip_rate: float = SLIP_RATE,
 ) -> SimulationReport:
-    """Simulate ``n`` learners deterministically from ``seed``."""
+    """Simulate ``n`` learners deterministically from ``seed``.
+
+    ``guess_rate`` and ``slip_rate`` default to the specified 1/3 and 10%;
+    other values are for sensitivity checks only.
+    """
     content = content or get_content()
     graph = SkillGraph.from_skills(content.active_skills())
-    report = SimulationReport(n=n, seed=seed, max_questions=max_questions)
+    report = SimulationReport(
+        n=n,
+        seed=seed,
+        max_questions=max_questions,
+        guess_rate=guess_rate,
+        slip_rate=slip_rate,
+    )
     for index in range(n):
         rng = random.Random(f"sim:{seed}:{index}")
         age_band = rng.randint(1, 5)
         ability = rng.uniform(*ABILITY_RANGE)
         learner = SyntheticLearner.sample(graph, rng, ability)
+        learner.guess_rate, learner.slip_rate = guess_rate, slip_rate
         _, outcome = simulate_learner(
             content, learner, age_band, f"sim-{seed}-{index}", max_questions
         )
@@ -227,8 +242,21 @@ def main() -> None:
     parser.add_argument("--n", type=int, default=500, help="number of learners")
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--max-questions", type=int, default=DEFAULT_MAX_QUESTIONS)
+    parser.add_argument(
+        "--guess-rate", type=float, default=GUESS_RATE, help="sensitivity checks only"
+    )
+    parser.add_argument(
+        "--slip-rate", type=float, default=SLIP_RATE, help="sensitivity checks only"
+    )
     args = parser.parse_args()
-    print(run_simulation(args.n, args.seed, args.max_questions).render())
+    report = run_simulation(
+        args.n,
+        args.seed,
+        args.max_questions,
+        guess_rate=args.guess_rate,
+        slip_rate=args.slip_rate,
+    )
+    print(report.render())
 
 
 if __name__ == "__main__":

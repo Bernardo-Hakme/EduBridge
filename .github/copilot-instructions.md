@@ -11,9 +11,10 @@ EduBridge is a hackaTUM 2026, IMC Trading Charity Challenge starter project. It 
 
 ## Scope and conventions
 
-- This repository is a boilerplate: do not implement the adaptive algorithm, mastery computation, recovery planner, or question-bank logic. Keep such domain functions typed, documented stubs that raise `NotImplementedError`, with `TODO(owner A/B):` markers.
-- Mock route responses and the single-digit addition example are the only intentional behavior beyond wiring. Mark mock/example behavior clearly.
-- The versioned `backend/data/skills.json` file is the skill graph source of truth; do not move it into the database.
-- Never send correct answers to the client. Never use an LLM to produce question answers. Optional teacher explanations must have a hard-coded fallback and must not be needed to run the application.
-- Keep dependencies pinned and minimal. Do not add authentication, multi-language UI, progress tracking, mobile UI, gamification, or Docker unless the project scope changes.
+- The adaptive engine (`backend/app/engine/`), question generators, session service and API are implemented. Rules are documented in `docs/ADAPTIVE_ENGINE.md`; change them only deliberately and bump `ENGINE_VERSION` when you do.
+- Content lives in versioned JSON under `backend/data/` (skills, items, misconceptions, resources) and is validated at startup; run `python -m app.content.stamp` after editing it. Do not move content into the database.
+- Never send answer keys, correctness or misconception IDs to student-facing responses. Correct answers are computed in Python (integers or `Fraction`), never by an LLM. The optional teacher explanation must keep its offline template fallback.
+- Label simulated or machine-translated material as such in code, API, docs and UI. Do not invent URLs, statistics or results.
+- No real personal data: students are aliases with an age band and UI language.
+- Keep dependencies pinned and minimal. Content-level multilingual items are in scope; do not add authentication, full UI localization, progress tracking, mobile UI, gamification, or Docker unless the project scope changes.
 - Add purpose/input/output/error docstrings to Python modules, classes, and functions; give each TS component a concise JSDoc header.

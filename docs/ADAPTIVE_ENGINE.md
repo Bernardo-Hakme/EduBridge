@@ -123,13 +123,52 @@ Walk-through:
   cause), then `F01` (blocked by `N06`), then `F02` (blocked by `N06`, `F01`).
   Blocked: `N10`, `N14`, `F03`-`F08`, `R01`, `R02`.
 
+## Simulation (SIMULATED, not results with children)
+
+`python -m app.sim --n 500 --seed 1` runs the real engine against synthetic
+learners (model in `backend/app/sim.py`: age band uniform 1-5, ability uniform
+in [0.5, 1.0], mastery set closed under prerequisites, guess rate 1/3 on
+unmastered and slip rate 10% on mastered skills). Output, unedited:
+
+```text
+SIMULATED, not results with children
+learners: 500 (seed 1, max_questions 24, guess rate 0.333, slip rate 0.10, ability ~ U(0.5, 1.0))
+questions asked: mean 17.44, p90 24, max 24
+runs stopped by max_questions: 17.8%
+root-cause precision: 0.279 (1321 predicted)
+root-cause recall: 0.483 (762 true frontier skills; 57 learners had none in scope)
+misdiagnosed in-scope skills per learner: mean 3.48
+undecided (unknown) in-scope skills per learner: mean 0.27
+SIMULATED, not results with children
+```
+
+The thresholds were not tuned to improve these numbers. To see where the
+errors come from, the same 500 learners were rerun with the noise switched
+off (`--guess-rate` / `--slip-rate`, for sensitivity checks only):
+
+| Guess rate | Slip rate | Mean questions | Precision | Recall | Misdiagnosed per learner |
+|---|---|---|---|---|---|
+| 1/3 | 0.10 | 17.44 | 0.279 | 0.483 | 3.48 |
+| 1/3 | 0 | 17.15 | 0.318 | 0.505 | 3.14 |
+| 0 | 0.10 | 15.76 | 0.844 | 0.940 | 0.37 |
+| 0 | 0 | 15.43 | 1.000 | 0.984 | 0.00 |
+
+Reading: with no noise the rules recover the true frontier (recall below 1
+only where the 24-question budget ran out). Most of the error comes from
+**guessing**: a one-item decision on a non-keystone accepts a lucky guess on a
+3-option item as mastery one time in three, and the engine then reports a
+root cause above the real one. The slip rate costs much less. Whether to
+change the evidence rule (for example two items for every skill, or
+four-option items) is a design decision for the team; it has not been made
+here.
+
 ## Known limitations
 
 - Confidence values (0.5/0.6/0.7/0.9) are fixed heuristics, not calibrated
   probabilities.
-- A non-keystone is decided by one item, so a single slip on it blocks all of
-  its dependents. The simulation (`python -m app.sim`) measures how often the
-  rules misdiagnose synthetic learners; those numbers are simulated, not
-  results with children.
+- A non-keystone is decided by one item, so a lucky guess passes it and a
+  single slip blocks all of its dependents (see the simulation above).
+- The learner model in the simulation is a simple statistical assumption, not
+  data about real children.
 - The graph, items and thresholds need review by a maths teacher before real
   use.
