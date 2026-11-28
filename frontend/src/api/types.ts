@@ -75,6 +75,23 @@ export type AnswerOption = {
   text: string
 }
 
+/**
+ * Known `question.visual` payloads (backend/data/items.json). The backend
+ * declares `visual` as `dict[str, Any]`, so `Question.visual` stays untyped
+ * and is narrowed at runtime by `parseVisual` (lib/visual.ts).
+ */
+export type DotsVisual = { type: 'dots'; count: number }
+export type PartsVisual = { type: 'parts'; total: number; shaded: number }
+export type GridVisual = { type: 'grid'; points: Record<string, [number, number]> }
+export type BarChartVisual = { type: 'bar_chart'; data: Record<string, number> }
+export type ShapesVisual = { type: 'shapes'; options: string[] }
+export type QuestionVisualSpec =
+  | DotsVisual
+  | PartsVisual
+  | GridVisual
+  | BarChartVisual
+  | ShapesVisual
+
 /** Client-safe question: no answer key, no misconception tags. */
 export type Question = {
   item_id: string
