@@ -166,8 +166,8 @@ Rules:
 - Reject parameter draws where options coincide or a buggy pick is ambiguous.
 - Items are `G-<skill>-<seed>`; the same seed gives the same item, and only the
   seed is stored with the answer.
-- Generators exist for N02, N03, N04, N05, N06, F02, F03, F04, F06, F08, R01,
-  R02 and A01. Tests recompute every answer independently from the stem.
+- Generators exist for every active skill except F05 and P01 (they use static
+  items). Tests recompute every answer independently from the stem.
 
 ## Resources (`resources.json`)
 
@@ -201,6 +201,13 @@ work in any German-speaking country.
   unchecked. Unverified **TODOs** have `url: null` and a `todo`.
 - All URLs must be `https`. Curation metadata (`notes`, `checked_by`, ...) is
   never sent to clients.
-- Never add a URL nobody has opened. The current candidates (PhET, Serlo,
-  Illustrative Mathematics via AccessIM) were found by an automated fetch on
-  2026-11-28; see each entry's `notes` for what it could not see.
+- Never add a URL nobody has opened. The current 131 candidates (Serlo, PhET,
+  Khan Academy, Illustrative Mathematics via AccessIM) were opened in a
+  rendering browser on 2026-11-28 by an AI review (`checked_by:
+  claude-browser-review`); each entry's `notes` say what was seen. None is
+  verified yet. The review and the sign-off steps are in
+  [`RESOURCE_REVIEW.md`](RESOURCE_REVIEW.md).
+- Link to the most specific page: an exercise set or article, a PhET build in
+  the right language (`..._de.html`), a single IM lesson. Not a topic hub.
+- Order matters: within one language and region, entries are served in file
+  order, so put the best pick for a skill first.

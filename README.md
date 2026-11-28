@@ -291,7 +291,7 @@ FROM skillstate WHERE session_id = '<session id>' ORDER BY skill_id;
 | `backend/data/skills.json` | Skill graph (53 skills, 23 active), `content_version`, metadata. |
 | `backend/data/items.json` | Static items with per-language stems/options, option IDs, answer keys. |
 | `backend/data/misconceptions.json` | Misconception IDs and descriptions. |
-| `backend/data/resources.json` | Practice-resource skeleton; only `verified` entries are served (none yet). |
+| `backend/data/resources.json` | 131 practice-resource candidates (Serlo, PhET, Khan Academy, Illustrative Mathematics); only `verified` entries are served (none yet, see `docs/RESOURCE_REVIEW.md`). |
 | `backend/data/seed/edubridge_math_seed.json` | Archived hand-drafted seed the content files were split from. |
 | `backend/app/main.py` | FastAPI factory, routers, shared error shape, startup checks, optional SPA serving. |
 | `backend/app/config.py` | `.env` and environment-based settings. |
@@ -443,7 +443,7 @@ sessions.
   *SIMULATED, not results with children*.
 - The skill graph, items and engine thresholds need review by a maths teacher;
   translations need native-speaker review.
-- `backend/data/resources.json` has no verified resources yet (curation TODOs).
+- `backend/data/resources.json` has no verified resources yet: all 131 candidates were reviewed by AI on 2026-11-28 and wait for a person's sign-off (`docs/RESOURCE_REVIEW.md`).
 - The frontend does not yet draw item visuals (dots, shaded parts), so a few
   questions cannot be answered in the UI; see `docs/CHANGES_FOR_FRONTEND.md`.
 - Bands 4-5 (years 7-10) have no active skills yet.
