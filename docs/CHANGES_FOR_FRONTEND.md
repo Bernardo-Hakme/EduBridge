@@ -167,3 +167,7 @@ Still to do on the frontend:
 - The brief adds notes for `floor_reached` and `wrong_streak`.
 - Generated items for `N01` and `F01` carry `visual` (`dots`, `parts`), so
   drawing visuals matters more now.
+
+- Update: the default engine is now `2.1.0`, which has no floor and no
+  wrong-streak stop. `floor_reached` stays in the API but is false for new
+  sessions; `wrong_streak` only appears for old `2.0.0` sessions.

@@ -36,7 +36,7 @@ backend (shortened where marked `...`).
 {
   "status": "ok",
   "content_version": "0.2.0+5c94cc3a18e8",
-  "engine_version": "2.0.0",
+  "engine_version": "2.1.0",
   "active_skills": 23,
   "active_items": 25,
   "generators": 13,
@@ -264,7 +264,7 @@ session language:
   "student_alias": "Lion-7",
   "is_simulated": false,
   "content_version": "0.2.0+5c94cc3a18e8",
-  "engine_version": "2.0.0",
+  "engine_version": "2.1.0",
   "lang": "en",
   "region": "DE",
   "questions_asked": 16,
@@ -336,11 +336,10 @@ session language:
 }
 ```
 
-- `stopped_reason`: `complete`, `max_questions`, or `wrong_streak` (engine
-  v2 stops after six wrong answers in a row).
-- `floor_reached` / `floor_band` (engine v2): gaps reach below `floor_band`
-  (two bands under the start band) and the foundations below were not
-  checked; they appear in `unverified`. Suggest a foundations diagnostic.
+- `stopped_reason`: `complete` or `max_questions` (`wrong_streak` only for
+  sessions run with engine `2.0.0`).
+- `floor_reached` / `floor_band`: only engine `2.0.0` had a floor; with the
+  default `2.1.0`, `floor_reached` is always false and `floor_band` is 1.
 - `secure_up_to`: per strand, `{strand, secure, first_gap}`, the highest
   skill the learner is secure in and the first gap ("fractions: secure up to
   unit fractions, gap from equivalence").

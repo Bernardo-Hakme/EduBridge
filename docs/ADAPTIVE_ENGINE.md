@@ -1,8 +1,9 @@
 # SecondChance adaptive engine
 
 Implementation: `backend/app/engine/graph.py`, `adaptive.py`, `planner.py`.
-Two rule sets exist: **v1** (`1.0.0`, described in "Rules" below) and **v2**
-(`2.0.0`, the default for new sessions, see "Engine v2"). `ENGINE_RULES=v1|v2`
+Rule sets: **v1** (`1.0.0`, described in "Rules" below) and **v2**
+(`2.1.0`, the default for new sessions, see "Engine v2"). `2.0.0` is kept
+only to replay sessions started with it. `ENGINE_RULES=v1|v2`
 selects the set for new sessions; every session stores its version and is
 always replayed with the same rules. Tests:
 `backend/tests/test_engine.py`.
@@ -165,7 +166,7 @@ change the evidence rule (for example two items for every skill, or
 four-option items) is a design decision for the team; it has not been made
 here.
 
-## Engine v2 (`2.0.0`)
+## Engine v2 (`2.1.0`)
 
 Goal: find the root cause more reliably, especially for older learners with
 long prerequisite chains, without asking everything. Changes to v1:
@@ -179,15 +180,18 @@ long prerequisite chains, without asking everything. Changes to v1:
    case: mastered settles it and its candidate prerequisites, a gap settles it
    and its candidate dependents (they become blocked). On a chain this tests
    the middle first. The same rule orders the remaining in-scope skills.
-4. **Floor rule.** Below a gap, the engine does not go further than two bands
-   under the start band. Prerequisites of a gap below that band are not
-   tested; they are listed as `unverified`, with `floor_reached: true`.
-5. **Wrong streak.** After six wrong answers in a row the run stops
-   (`stopped_reason: wrong_streak`).
-6. **"Secure up to here".** Results report, per strand, the highest secure
+4. **"Secure up to here".** Results report, per strand, the highest secure
    skill and the first gap (`secure_up_to`).
 
 ### v1 versus v2 (SIMULATED, not results with children)
+
+Version `2.0.0` also had a **floor rule** (no probing more than two bands
+below the start band; prerequisites below listed as `unverified` with
+`floor_reached`) and a **wrong-streak stop** (end after six wrong answers in
+a row, `stopped_reason: wrong_streak`). The comparison below showed both cost
+recall without real savings, so `2.1.0` switches them off. Both remain
+fields of `EngineRules` for future experiments, and the API fields stay
+(`floor_reached` is then always false).
 
 Same 500 synthetic learners per row (`python -m app.sim --n 500 --seed 1
 --engine v1|v2 --population default|older`; "older" = age bands 4-5,
@@ -197,12 +201,12 @@ show what each one does; they are measurements, not shipped settings.
 | Population | Engine | Mean questions | Precision | Recall | Misdiagnosed / learner | Undecided / learner |
 |---|---|---|---|---|---|---|
 | default | v1 | 17.44 | 0.279 | 0.483 | 3.48 | 0.27 |
-| default | v2 | 16.76 | 0.313 | 0.394 | 2.62 | 1.40 |
-| default | variant: v2 without wrong streak and floor | 17.69 | 0.334 | 0.495 | 2.49 | 0.49 |
+| default | v2.0 (with floor and wrong streak) | 16.76 | 0.313 | 0.394 | 2.62 | 1.40 |
+| default | **v2.1 (default)** | 17.69 | 0.334 | 0.495 | 2.49 | 0.49 |
 | default | variant: v2 without halving | 16.57 | 0.251 | 0.318 | 3.28 | 2.21 |
 | older | v1 | 22.20 | 0.167 | 0.366 | 6.28 | 0.47 |
-| older | v2 | 17.43 | 0.182 | 0.231 | 4.28 | 3.22 |
-| older | variant: v2 without wrong streak and floor | 19.29 | 0.260 | 0.440 | 3.83 | 0.52 |
+| older | v2.0 (with floor and wrong streak) | 17.43 | 0.182 | 0.231 | 4.28 | 3.22 |
+| older | **v2.1 (default)** | 19.29 | 0.260 | 0.440 | 3.83 | 0.52 |
 | older | variant: v2 without halving | 18.33 | 0.094 | 0.131 | 5.93 | 5.21 |
 
 Reading:
@@ -218,9 +222,11 @@ Reading:
 - Recall counts root causes below the floor as misses, although the result
   says honestly that the foundations were not checked.
 
-Whether to keep the two stop rules is a product decision (shorter, gentler
-sessions versus finding deeper roots); they are separate fields in
-`EngineRules`, so each can be switched off without touching the other rules.
+Decision (2026-11-28): keep two items per skill, inference and halving;
+switch the floor and wrong-streak rules off (`2.1.0`). The 24-question
+budget remains the only stop besides "nothing left to test". The v2.1 rows
+reproduce with `python -m app.sim --n 500 --seed 1 --engine v2 --population
+default|older`.
 
 ## Known limitations
 

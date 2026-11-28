@@ -21,7 +21,8 @@ with and is always replayed with it. Engine v1 (``1.0.0``):
     4. Response times are stored by the caller but never used here.
     5. Stop when no in-scope unknown skill remains, or after ``max_questions``.
 
-Engine v2 (``2.0.0``) changes:
+Engine v2 (``2.1.0``; ``2.0.0`` additionally had the floor and wrong-streak
+rules, now off by default but still available in ``EngineRules``) changes:
     * Every skill is decided like a keystone: 2/2 mastered, 0/2 gap, 1/2 gets
       a third item and the majority decides.
     * Any mastered skill (not only keystones) infers its prerequisites.
@@ -29,11 +30,9 @@ Engine v2 (``2.0.0``) changes:
       settles the most candidates in the worse case (mastered settles it and
       its prerequisites, a gap settles it and its dependents). On a chain this
       tests the middle first.
-    * Floor rule: gap-driven probing does not go more than
-      ``floor_bands_below_start`` bands below the start band; skills below are
-      reported as unverified with ``floor_reached``.
-    * Wrong streak: after ``wrong_streak_stop`` wrong answers in a row the run
-      stops (``stopped_reason: wrong_streak``).
+    * Optional (2.0.0 only): a floor ``floor_bands_below_start`` bands below
+      the start band, and a stop after ``wrong_streak_stop`` wrong answers in
+      a row.
     * Results report, per strand, the highest secure skill and the first gap.
 
 Errors:
@@ -67,8 +66,12 @@ class EngineRules:
 
 
 RULES_V1 = EngineRules("1.0.0", False, False, False, None, None)
-RULES_V2 = EngineRules("2.0.0", True, True, True, 2, 6)
-RULES = {rules.version: rules for rules in (RULES_V1, RULES_V2)}
+# 2.0.0 had a floor two bands below the start and a stop after six wrong
+# answers in a row; the simulation showed both cost root-cause recall, so
+# 2.1.0 switches them off. 2.0.0 stays registered to replay its sessions.
+RULES_V2_0 = EngineRules("2.0.0", True, True, True, 2, 6)
+RULES_V2 = EngineRules("2.1.0", True, True, True, None, None)
+RULES = {rules.version: rules for rules in (RULES_V1, RULES_V2_0, RULES_V2)}
 RULES_BY_NAME = {"v1": RULES_V1, "v2": RULES_V2}
 
 

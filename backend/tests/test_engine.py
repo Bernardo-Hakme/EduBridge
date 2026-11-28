@@ -11,6 +11,7 @@ from app.content.models import ItemDef, ResourceDef
 from app.engine.adaptive import (
     RULES_V1,
     RULES_V2,
+    RULES_V2_0,
     DiagnosticRun,
     SkillStatus,
     replay,
@@ -621,8 +622,8 @@ def test_v2_halves_the_chain_below_a_gap() -> None:
         assert run.next_skill() == expected, rules.version
 
 
-def test_v2_floor_stops_descending_two_bands_below_start() -> None:
-    v2 = DiagnosticRun(_content(other_items=3), 5, "s", 24, RULES_V2)
+def test_v2_0_floor_stops_descending_two_bands_below_start() -> None:
+    v2 = DiagnosticRun(_content(other_items=3), 5, "s", 24, RULES_V2_0)
     assert v2.start_band == 4 and v2.floor_band == 2
     while (item := v2.next_item()) is not None:
         v2.record(item, False)
@@ -632,11 +633,11 @@ def test_v2_floor_stops_descending_two_bands_below_start() -> None:
     assert {e.skill_id for e in v2.evidence} <= {"D", "E", "F"}
 
 
-def test_v2_wrong_streak_stops_the_run() -> None:
-    run = _v2()
+def test_v2_0_wrong_streak_stops_the_run() -> None:
+    run = DiagnosticRun(_content(other_items=3), 3, "s", 24, RULES_V2_0)
     while (item := run.next_item()) is not None:
         run.record(item, False)
-    assert run.questions_asked == RULES_V2.wrong_streak_stop
+    assert run.questions_asked == RULES_V2_0.wrong_streak_stop
     assert run.result()["stopped_reason"] == "wrong_streak"
 
 
@@ -676,10 +677,21 @@ def test_v2_replay_reproduces_the_run() -> None:
         rules=RULES_V2,
     )
     assert rebuilt.result() == original.result()
-    assert original.result()["engine_version"] == "2.0.0"
+    assert original.result()["engine_version"] == "2.1.0"
+
+
+def test_v2_1_has_no_floor_or_streak() -> None:
+    run = _v2()
+    while (item := run.next_item()) is not None:
+        run.record(item, False)
+    result = run.result()
+    assert result["stopped_reason"] != "wrong_streak"
+    assert result["floor_reached"] is False and run.floor_band == 1
+    assert result["unverified"] == []
 
 
 def test_rules_lookup() -> None:
     assert rules_for("v2") is RULES_V2 and rules_for("1.0.0") is RULES_V1
+    assert rules_for("2.0.0") is RULES_V2_0
     with pytest.raises(ValueError):
         rules_for("v9")
