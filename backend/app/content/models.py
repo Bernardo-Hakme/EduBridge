@@ -89,6 +89,15 @@ class ItemDef(ContentModel):
         """Return the option with ``option_id`` or ``None`` if it does not exist."""
         return next((opt for opt in self.options if opt.id == option_id), None)
 
+    def signature(self) -> tuple[str, tuple[str, ...]]:
+        """Return the English stem and sorted option texts.
+
+        Two items with the same signature are the same question for the
+        learner, whatever their IDs; used for coverage and "no repeats".
+        """
+        texts = sorted(option.text_i18n.get("en", "") for option in self.options)
+        return self.stem_i18n.get("en", ""), tuple(texts)
+
 
 class MisconceptionDef(ContentModel):
     """A named, diagnosable error pattern."""

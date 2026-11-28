@@ -35,10 +35,6 @@ CONTENT_FILES = ("skills.json", "items.json", "misconceptions.json")
 VERSION_PATTERN = re.compile(r"^(\d+\.\d+\.\d+)\+([0-9a-f]{12})$")
 GENERATOR_PROBE_SEEDS = range(10)
 
-# TODO(phase 3): remove once the keystone generators are registered. Until then
-# the real content cannot satisfy the ">= 2 items per active keystone" rule.
-ENFORCE_KEYSTONE_ITEMS = False
-
 ItemFactory = Callable[[int], ItemDef]
 
 
@@ -200,7 +196,7 @@ def parse_content(
     misconceptions_doc: Mapping[str, Any],
     resources_doc: Mapping[str, Any],
     generators: Mapping[str, ItemFactory] | None = None,
-    enforce_keystone_items: bool | None = None,
+    enforce_keystone_items: bool = True,
     check_version: bool = True,
 ) -> Content:
     """Validate raw content documents and build a :class:`Content`.
@@ -211,7 +207,7 @@ def parse_content(
         misconceptions_doc: Parsed misconceptions.json.
         resources_doc: Parsed resources.json.
         generators: Item factories by skill ID.
-        enforce_keystone_items: Override for the keystone coverage rule.
+        enforce_keystone_items: Check the ">= 2 items per active keystone" rule.
         check_version: Verify that ``content_version`` matches the content hash.
 
     Returns:
@@ -221,8 +217,6 @@ def parse_content(
         ContentError: With one line per violated rule.
     """
     generators = dict(generators or {})
-    if enforce_keystone_items is None:
-        enforce_keystone_items = ENFORCE_KEYSTONE_ITEMS
     try:
         skills = [SkillDef.model_validate(raw) for raw in skills_doc["skills"]]
         items = [ItemDef.model_validate(raw) for raw in items_doc["items"]]
@@ -269,14 +263,14 @@ def parse_content(
         errors.extend(_check_item(item, misconception_ids, languages, langs_needed))
     errors.extend(_check_pairs(items, item_by_id))
 
-    generated_stems: dict[str, set[str]] = {}
+    generated_signatures: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for skill_id, factory in generators.items():
         skill = skill_by_id.get(skill_id)
         if skill is None:
             errors.append(f"generator for unknown skill {skill_id}")
             continue
         langs_needed = required if skill.active else ("en",)
-        stems: set[str] = set()
+        signatures: set[tuple[str, tuple[str, ...]]] = set()
         for seed in GENERATOR_PROBE_SEEDS:
             try:
                 generated = factory(seed)
@@ -288,11 +282,11 @@ def parse_content(
             errors.extend(
                 _check_item(generated, misconception_ids, languages, langs_needed)
             )
-            stems.add(generated.stem_i18n.get("en", ""))
-        generated_stems[skill_id] = stems
+            signatures.add(generated.signature())
+        generated_signatures[skill_id] = signatures
 
     errors.extend(
-        _check_coverage(skills, items, generated_stems, enforce_keystone_items)
+        _check_coverage(skills, items, generated_signatures, enforce_keystone_items)
     )
     errors.extend(_check_resources(resources, skill_by_id, languages))
 
@@ -483,7 +477,7 @@ def _check_pairs(items: list[ItemDef], item_by_id: dict[str, ItemDef]) -> list[s
 def _check_coverage(
     skills: list[SkillDef],
     items: list[ItemDef],
-    generated_stems: Mapping[str, set[str]],
+    generated_signatures: Mapping[str, set[tuple[str, tuple[str, ...]]]],
     enforce_keystone_items: bool,
 ) -> list[str]:
     """Check items per active skill (>= 1) and per active keystone (>= 2)."""
@@ -491,13 +485,11 @@ def _check_coverage(
     for skill in skills:
         if not skill.active:
             continue
-        stems = {
-            item.stem_i18n.get("en", "") for item in items if item.skill == skill.id
-        }
-        stems |= generated_stems.get(skill.id, set())
-        if not stems:
+        signatures = {item.signature() for item in items if item.skill == skill.id}
+        signatures |= generated_signatures.get(skill.id, set())
+        if not signatures:
             errors.append(f"active skill {skill.id} has no items")
-        elif enforce_keystone_items and skill.keystone and len(stems) < 2:
+        elif enforce_keystone_items and skill.keystone and len(signatures) < 2:
             errors.append(
                 f"active keystone {skill.id} has fewer than 2 distinct items "
                 "(static items plus generator output)"

@@ -19,3 +19,9 @@ newest phase last. `frontend/src/api/types.ts` mirrors `backend/app/schemas.py`;
   states). Not used by the current UI.
 - `python -m app.seed` now creates the fictional `DEMO` cohort with students
   `Demo-01` ... `Demo-12`. Sessions for them arrive with the simulator (Phase 5).
+
+## Phase 3: generators
+
+- No contract change yet. Generated questions have item IDs like `G-F04-123`
+  and option IDs like `G-F04-123-o2`; treat both as opaque strings.
+- The `EXAMPLE ONLY` addition generator is gone.
