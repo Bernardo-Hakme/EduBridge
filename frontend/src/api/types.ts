@@ -210,6 +210,12 @@ export type LanguageFlag = {
   nonverbal_item_id: string
 }
 
+export type StrandProgress = {
+  strand: string
+  secure: SkillRef | null
+  first_gap: SkillRef | null
+}
+
 export type TutorResultResponse = {
   session_id: string
   student_alias: string
@@ -219,11 +225,16 @@ export type TutorResultResponse = {
   lang: string
   region: string | null
   questions_asked: number
-  stopped_reason: 'complete' | 'max_questions'
+  stopped_reason: 'complete' | 'max_questions' | 'wrong_streak'
   root_causes: SkillRef[]
   plan: PlanStep[]
   blocked: SkillRef[]
   unverified: SkillRef[]
+  /** Engine v2: gaps reach below floor_band; foundations not fully checked. */
+  floor_reached: boolean
+  floor_band: number | null
+  /** Per strand: highest secure skill and first gap ("secure up to here"). */
+  secure_up_to: StrandProgress[]
   misconceptions: ObservedMisconception[]
   skill_states: SkillStateOut[]
   answers: AnswerReview[]

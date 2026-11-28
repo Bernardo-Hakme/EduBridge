@@ -18,11 +18,17 @@ from dataclasses import dataclass
 from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session, delete, select
 
+from app.config import settings
 from app.content.loader import Content
 from app.content.models import ItemDef
 from app.content.numbers import parse_number
-from app.engine import ENGINE_VERSION
-from app.engine.adaptive import DiagnosticRun, SkillAssessment, replay, resolve_item
+from app.engine.adaptive import (
+    DiagnosticRun,
+    SkillAssessment,
+    replay,
+    resolve_item,
+    rules_for,
+)
 from app.errors import ApiError
 from app.models import Answer, SkillState, Student, TestSession, new_id, utc_now
 
@@ -79,6 +85,7 @@ def load_run(
             session_key=session.id,
             max_questions=max_questions,
             answers=rows,
+            rules=rules_for(session.engine_version),
         )
     except ValueError as error:
         raise ApiError(409, "content_changed", str(error)) from error
@@ -115,7 +122,8 @@ def start_session(
         ApiError: 409 ``no_items`` if no skill in scope has an item.
     """
     session_id = new_id()
-    run = DiagnosticRun(content, student.age_band, session_id, max_questions)
+    rules = rules_for(settings.engine_rules)
+    run = DiagnosticRun(content, student.age_band, session_id, max_questions, rules)
     item = run.next_item()
     if item is None:
         raise ApiError(409, "no_items", "No active skill in scope has an item")
@@ -125,7 +133,7 @@ def start_session(
         start_band=run.start_band,
         ui_lang=ui_lang,
         content_version=content.version,
-        engine_version=ENGINE_VERSION,
+        engine_version=rules.version,
         current_item_id=item.id,
         option_order_json=json.dumps(option_order(session_id, item)),
     )

@@ -703,6 +703,26 @@
     {
       "id": "SQUARE_AS_DOUBLE",
       "description": "Reads x^2 as 2x."
+    },
+    {
+      "id": "COUNTS_UNSHADED",
+      "description": "Names the unshaded part instead of the shaded part.",
+      "learner_i18n": {
+        "en": "Check which part the question asks about. If 2 of 7 parts are coloured, the coloured fraction is 2/7, not 5/7.",
+        "de": "Prüfe, nach welchem Teil gefragt ist. Sind 2 von 7 Teilen gefärbt, ist der gefärbte Bruchteil 2/7, nicht 5/7.",
+        "uk": "Перевір, про яку частину питають. Якщо зафарбовано 2 з 7 частин, зафарбована частина — 2/7, а не 5/7."
+      },
+      "tutor_i18n": {
+        "en": "The learner counts the unshaded parts. Ask them to point to the shaded parts first and say 'shaded out of all parts' before writing the fraction.",
+        "de": "Das Kind zählt die ungefärbten Teile. Lassen Sie zuerst auf die gefärbten Teile zeigen und 'gefärbt von allen Teilen' sagen, bevor der Bruch notiert wird.",
+        "uk": "Учень рахує незафарбовані частини. Попросіть спершу показати зафарбовані частини й сказати «зафарбовано з усіх частин», перш ніж записувати дріб."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
     }
   ]
 }

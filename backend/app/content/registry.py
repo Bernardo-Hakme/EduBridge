@@ -19,7 +19,7 @@ import random
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import Any, NotRequired, TypedDict
 
 from app.content.models import ItemDef, LanguageLoad, OptionDef
 from app.content.numbers import Number, ValueStyle, format_value, to_fraction
@@ -42,6 +42,7 @@ class GeneratedQuestion(TypedDict):
     correct: Number
     distractors: list[tuple[Number, str]]
     value_style: ValueStyle
+    visual: NotRequired[dict[str, Any]]
 
 
 Generator = Callable[[random.Random, int], GeneratedQuestion]
@@ -193,6 +194,7 @@ def build_item(skill_id: str, seed: int) -> ItemDef:
         language_load=spec.language_load,
         needs_translation=spec.language_load != "none",
         fluency=spec.fluency,
+        visual=question.get("visual"),
         i18n_review={lang: "machine" for lang in GENERATOR_LANGUAGES if lang != "en"},
         seed=seed,
     )

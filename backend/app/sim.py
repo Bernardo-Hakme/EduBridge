@@ -35,13 +35,25 @@ from statistics import mean
 
 from app.content.loader import Content, get_content
 from app.content.models import ItemDef
-from app.engine.adaptive import DiagnosticRun, SkillStatus
+from app.engine.adaptive import (
+    RULES_V1,
+    DiagnosticRun,
+    EngineRules,
+    SkillStatus,
+    rules_for,
+)
 from app.engine.graph import SkillGraph
 
 LABEL = "SIMULATED, not results with children"
 GUESS_RATE = 1 / 3
 SLIP_RATE = 0.10
 ABILITY_RANGE = (0.5, 1.0)
+# Populations: (age bands, ability range). "older" models older learners with
+# interrupted schooling: age bands 4-5 and many gaps.
+POPULATIONS = {
+    "default": ((1, 2, 3, 4, 5), ABILITY_RANGE),
+    "older": ((4, 5), (0.3, 0.8)),
+}
 DEFAULT_MAX_QUESTIONS = 24
 
 
@@ -112,6 +124,8 @@ class SimulationReport:
     outcomes: list[LearnerOutcome] = field(default_factory=list)
     guess_rate: float = GUESS_RATE
     slip_rate: float = SLIP_RATE
+    engine_version: str = RULES_V1.version
+    population: str = "default"
 
     @property
     def questions(self) -> list[int]:
@@ -146,10 +160,12 @@ class SimulationReport:
             f"learners: {self.n} (seed {self.seed}, "
             f"max_questions {self.max_questions}, "
             f"guess rate {self.guess_rate:.3f}, slip rate {self.slip_rate:.2f}, "
-            f"ability ~ U{ABILITY_RANGE})",
+            f"population {self.population}: age bands "
+            f"{POPULATIONS[self.population][0]}, ability ~ "
+            f"U{POPULATIONS[self.population][1]}, engine {self.engine_version})",
             f"questions asked: mean {s['questions_mean']:.2f}, "
             f"p90 {s['questions_p90']}, max {s['questions_max']}",
-            f"runs stopped by max_questions: {s['hit_max_share']:.1%}",
+            f"runs stopped early (budget or wrong streak): {s['hit_max_share']:.1%}",
             f"root-cause precision: {s['root_cause_precision']:.3f} "
             f"({s['predicted_root_causes']} predicted)",
             f"root-cause recall: {s['root_cause_recall']:.3f} "
@@ -170,9 +186,10 @@ def simulate_learner(
     age_band: int,
     session_key: str,
     max_questions: int,
+    rules: EngineRules = RULES_V1,
 ) -> tuple[DiagnosticRun, LearnerOutcome]:
     """Run one diagnostic for ``learner`` and score it against the truth."""
-    run = DiagnosticRun(content, age_band, session_key, max_questions)
+    run = DiagnosticRun(content, age_band, session_key, max_questions, rules)
     while (item := run.next_item()) is not None:
         chosen = item.option(learner.answer(item))
         correct = chosen.id == item.correct_option_id
@@ -192,7 +209,7 @@ def simulate_learner(
             misdiagnosed += 1
     outcome = LearnerOutcome(
         questions=run.questions_asked,
-        hit_max=result["stopped_reason"] == "max_questions",
+        hit_max=result["stopped_reason"] != "complete",
         predicted_roots=set(result["root_causes"]),
         true_roots=true_frontier(run.graph, learner.mastered, scope),
         misdiagnosed=misdiagnosed,
@@ -208,6 +225,8 @@ def run_simulation(
     content: Content | None = None,
     guess_rate: float = GUESS_RATE,
     slip_rate: float = SLIP_RATE,
+    engine: str = "v1",
+    population: str = "default",
 ) -> SimulationReport:
     """Simulate ``n`` learners deterministically from ``seed``.
 
@@ -222,15 +241,23 @@ def run_simulation(
         max_questions=max_questions,
         guess_rate=guess_rate,
         slip_rate=slip_rate,
+        engine_version=rules_for(engine).version,
+        population=population,
     )
+    age_bands, ability_range = POPULATIONS[population]
     for index in range(n):
         rng = random.Random(f"sim:{seed}:{index}")
-        age_band = rng.randint(1, 5)
-        ability = rng.uniform(*ABILITY_RANGE)
+        age_band = rng.choice(age_bands)
+        ability = rng.uniform(*ability_range)
         learner = SyntheticLearner.sample(graph, rng, ability)
         learner.guess_rate, learner.slip_rate = guess_rate, slip_rate
         _, outcome = simulate_learner(
-            content, learner, age_band, f"sim-{seed}-{index}", max_questions
+            content,
+            learner,
+            age_band,
+            f"sim-{seed}-{index}",
+            max_questions,
+            rules_for(engine),
         )
         report.outcomes.append(outcome)
     return report
@@ -248,6 +275,8 @@ def main() -> None:
     parser.add_argument(
         "--slip-rate", type=float, default=SLIP_RATE, help="sensitivity checks only"
     )
+    parser.add_argument("--engine", choices=["v1", "v2"], default="v2")
+    parser.add_argument("--population", choices=list(POPULATIONS), default="default")
     args = parser.parse_args()
     report = run_simulation(
         args.n,
@@ -255,6 +284,8 @@ def main() -> None:
         args.max_questions,
         guess_rate=args.guess_rate,
         slip_rate=args.slip_rate,
+        engine=args.engine,
+        population=args.population,
     )
     print(report.render())
 

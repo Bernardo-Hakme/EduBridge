@@ -8,11 +8,13 @@ import pytest
 
 from app.content.loader import Content, load_content, parse_content
 from app.content.models import ItemDef, ResourceDef
-from app.engine import ENGINE_VERSION
 from app.engine.adaptive import (
+    RULES_V1,
+    RULES_V2,
     DiagnosticRun,
     SkillStatus,
     replay,
+    rules_for,
     start_band_for,
 )
 from app.engine.graph import GraphError, SkillGraph
@@ -58,7 +60,11 @@ def _item(item_id: str, skill: str, n: int, **extra) -> dict:
     return item
 
 
-def _content(keystone_items: int = 3, extra_items: list[dict] | None = None) -> Content:
+def _content(
+    keystone_items: int = 3,
+    extra_items: list[dict] | None = None,
+    other_items: int = 1,
+) -> Content:
     skills = [
         {
             "id": skill_id,
@@ -76,7 +82,7 @@ def _content(keystone_items: int = 3, extra_items: list[dict] | None = None) -> 
     ]
     items = []
     for skill_id, (_, _, keystone) in SKILLS.items():
-        for n in range(keystone_items if keystone else 1):
+        for n in range(keystone_items if keystone else other_items):
             items.append(_item(f"Q{skill_id}{n}", skill_id, 10 * n))
     items.extend(extra_items or [])
     return parse_content(
@@ -446,7 +452,7 @@ def test_result_contains_required_fields() -> None:
     ):
         assert key in result
     assert result["is_simulated"] is True
-    assert result["engine_version"] == ENGINE_VERSION
+    assert result["engine_version"] == RULES_V1.version
 
 
 def test_replay_reproduces_the_run() -> None:
@@ -571,3 +577,109 @@ def test_plan_uses_tutor_language_for_tutor_and_session_language_for_learner() -
     )
     plan = build_plan(content, run.result(), "de", learner_lang="uk", region="DE")
     assert [r["title"] for r in plan[0]["resources"]] == ["tutor-de", "learner-uk"]
+
+
+# --- Engine v2 -----
+
+
+def _v2(age_band: int = 3, other_items: int = 3) -> DiagnosticRun:
+    return DiagnosticRun(_content(other_items=other_items), age_band, "s", 24, RULES_V2)
+
+
+def test_v2_decides_every_skill_with_two_items() -> None:
+    run = _v2()
+    run.record(run.item_for("B"), True)
+    assert run.assessments()["B"].status is SkillStatus.UNKNOWN  # one is not enough
+    run.record(run.item_for("B"), True)
+    state = run.assessments()["B"]
+    assert (state.status, state.confidence, state.n_items) == (
+        SkillStatus.MASTERED,
+        0.9,
+        2,
+    )
+
+
+def test_v2_any_mastered_skill_infers_prerequisites() -> None:
+    run = _v2()
+    for _ in range(2):
+        run.record(run.item_for("B"), True)
+    assert run.assessments()["A"].status is SkillStatus.INFERRED_MASTERED
+
+
+def test_v2_falls_back_to_one_item_when_no_second_exists() -> None:
+    run = _v2(other_items=1)
+    run.record(run.item_for("B"), False)
+    state = run.assessments()["B"]
+    assert (state.status, state.confidence) == (SkillStatus.GAP, 0.6)
+
+
+def test_v2_halves_the_chain_below_a_gap() -> None:
+    for rules, expected in ((RULES_V1, "C"), (RULES_V2, "B")):
+        run = DiagnosticRun(_content(other_items=3), 3, "s", 24, rules)
+        for _ in range(2):
+            run.record(run.item_for("D"), False)
+        assert run.next_skill() == expected, rules.version
+
+
+def test_v2_floor_stops_descending_two_bands_below_start() -> None:
+    v2 = DiagnosticRun(_content(other_items=3), 5, "s", 24, RULES_V2)
+    assert v2.start_band == 4 and v2.floor_band == 2
+    while (item := v2.next_item()) is not None:
+        v2.record(item, False)
+    result = v2.result()
+    assert result["floor_reached"] is True
+    assert set(result["unverified"]) == {"A", "B", "C"}
+    assert {e.skill_id for e in v2.evidence} <= {"D", "E", "F"}
+
+
+def test_v2_wrong_streak_stops_the_run() -> None:
+    run = _v2()
+    while (item := run.next_item()) is not None:
+        run.record(item, False)
+    assert run.questions_asked == RULES_V2.wrong_streak_stop
+    assert run.result()["stopped_reason"] == "wrong_streak"
+
+
+def test_v1_has_no_floor_or_streak() -> None:
+    run = _run(lambda item: False, age_band=3)
+    result = run.result()
+    assert (
+        result["floor_reached"] is False and result["stopped_reason"] != "wrong_streak"
+    )
+
+
+def test_v2_secure_up_to_per_strand() -> None:
+    content = load_content()
+    known = {"N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "A01", "P01"}
+    run = DiagnosticRun(content, 3, "secure", 24, RULES_V2)
+    while (item := run.next_item()) is not None:
+        run.record(item, item.skill in known)
+    secure = run.result()["secure_up_to"]
+    assert secure["number"]["first_gap"] == "N06"
+    assert secure["number"]["secure"] in known
+    assert secure["fractions"]["secure"] is None
+
+
+def test_v2_replay_reproduces_the_run() -> None:
+    content = load_content()
+    original = DiagnosticRun(content, 4, "replay-v2", 24, RULES_V2)
+    known = {"N01", "N02", "N03", "N05"}
+    while (item := original.next_item()) is not None:
+        original.record(item, item.skill in known)
+    rows = [(e.item.id, e.correct, e.misconception_id) for e in original.evidence]
+    rebuilt = replay(
+        content,
+        age_band=4,
+        session_key="replay-v2",
+        max_questions=24,
+        answers=rows,
+        rules=RULES_V2,
+    )
+    assert rebuilt.result() == original.result()
+    assert original.result()["engine_version"] == "2.0.0"
+
+
+def test_rules_lookup() -> None:
+    assert rules_for("v2") is RULES_V2 and rules_for("1.0.0") is RULES_V1
+    with pytest.raises(ValueError):
+        rules_for("v9")

@@ -33,6 +33,7 @@ from app.schemas import (
     Resource,
     Skill,
     SkillRef,
+    StrandProgress,
     TutorResultResponse,
 )
 
@@ -116,6 +117,12 @@ def graph_state(
         else:
             result[skill_id] = GraphNodeState(state.status.value)
     return result
+
+
+def _ref(content: Content, skill_id: str | None, lang: str) -> SkillRef | None:
+    if skill_id is None:
+        return None
+    return SkillRef(skill_id=skill_id, name=skill_name(content, skill_id, lang))
 
 
 def _refs(content: Content, skill_ids: list[str], lang: str) -> list[SkillRef]:
@@ -241,6 +248,16 @@ def tutor_result(
         plan=plan,
         blocked=_refs(content, result["blocked"], lang),
         unverified=_refs(content, result["unverified"], lang),
+        floor_reached=result.get("floor_reached", False),
+        floor_band=result.get("floor_band"),
+        secure_up_to=[
+            StrandProgress(
+                strand=strand,
+                secure=_ref(content, entry["secure"], lang),
+                first_gap=_ref(content, entry["first_gap"], lang),
+            )
+            for strand, entry in result.get("secure_up_to", {}).items()
+        ],
         misconceptions=misconceptions,
         skill_states=skill_states,
         answers=answer_reviews(content, answers or [], lang),

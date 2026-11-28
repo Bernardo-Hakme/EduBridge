@@ -65,6 +65,10 @@ TEXTS = {
         "unverified": "Not checked yet (question limit reached): {skills}. "
         "Consider a short follow-up diagnostic.",
         "simulated": "Simulated learner: this brief is for demonstration only.",
+        "floor": "Gaps reach below band {band}; the foundations were not fully "
+        "checked. Start with a short foundations diagnostic.",
+        "streak": "The diagnostic stopped after many wrong answers in a row to "
+        "avoid frustration; keep the next session short and encouraging.",
     },
     "de": {
         "warm_up": "Aufwärmen: {skill}",
@@ -93,6 +97,11 @@ TEXTS = {
         "unverified": "Noch nicht geprüft (Fragenzahl erreicht): {skills}. "
         "Eine kurze Nachdiagnose ist sinnvoll.",
         "simulated": "Simuliertes Kind: Dieser Plan dient nur zur Demonstration.",
+        "floor": "Die Lücken reichen unter Stufe {band}; die Grundlagen wurden "
+        "nicht vollständig geprüft. Beginnen Sie mit einer kurzen Grundlagendiagnose.",
+        "streak": "Die Diagnose wurde nach vielen falschen Antworten in Folge "
+        "beendet, um Frust zu vermeiden; halten Sie die nächste Einheit kurz und "
+        "ermutigend.",
     },
     "uk": {
         "warm_up": "Розминка: {skill}",
@@ -120,6 +129,11 @@ TEXTS = {
         "unverified": "Ще не перевірено (досягнуто ліміту запитань): {skills}. "
         "Варто провести коротку додаткову діагностику.",
         "simulated": "Симульований учень: цей план лише для демонстрації.",
+        "floor": "Прогалини сягають нижче рівня {band}; основи перевірено не "
+        "повністю. Почніть з короткої діагностики основ.",
+        "streak": "Діагностику зупинено після багатьох неправильних відповідей "
+        "поспіль, щоб уникнути розчарування; зробіть наступне заняття коротким і "
+        "підбадьорливим.",
     },
 }
 
@@ -324,6 +338,10 @@ def build_brief(
     unverified = [skill_name(content, s, lang) for s in result["unverified"]]
     if unverified:
         notes.append(texts["unverified"].format(skills=", ".join(unverified)))
+    if result.get("floor_reached"):
+        notes.append(texts["floor"].format(band=result["floor_band"]))
+    if result.get("stopped_reason") == "wrong_streak":
+        notes.append(texts["streak"])
 
     focus = [SkillRef(skill_id=s["skill_id"], name=s["name"]) for s in focus_steps]
     later = [

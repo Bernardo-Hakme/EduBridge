@@ -308,14 +308,14 @@ FROM skillstate WHERE session_id = '<session id>' ORDER BY skill_id;
 | `backend/app/sim.py` | `python -m app.sim`: engine simulation on synthetic learners. |
 | `backend/app/routers/*.py` | Health, skills, cohorts, students, sessions, deprecated teacher redirect. |
 | `backend/app/engine/graph.py` | Topological order, prerequisites/dependents, depth. |
-| `backend/app/engine/adaptive.py` | Adaptive rules, skill states, root causes, result JSON. |
+| `backend/app/engine/adaptive.py` | Versioned adaptive rules (v1, v2), skill states, root causes, result JSON. |
 | `backend/app/engine/planner.py` | Recovery plan with reasons, misconceptions, resources. |
 | `backend/app/content/loader.py` | Loads and validates all content files at startup. |
 | `backend/app/content/models.py` | Typed content records. |
 | `backend/app/content/numbers.py` | Exact number parsing (`,`/`.`) and per-language formatting. |
 | `backend/app/content/registry.py` | Generator registry and reproducible generated items. |
 | `backend/app/content/stamp.py` | `python -m app.content.stamp`: refresh `content_version`. |
-| `backend/app/content/generators/*.py` | Generators for 13 keystones; distractors from named buggy procedures. |
+| `backend/app/content/generators/*.py` | Generators for all 23 active skills; distractors from named buggy procedures. |
 | `backend/tests/` | Content, generators, engine, simulation, database, API flow, LLM, health. |
 | `frontend/package.json`, `package-lock.json` | Pinned JavaScript dependencies and reproducible dependency lock. |
 | `frontend/vite.config.ts` | Vite plugins, development port, and `/api` proxy. |

@@ -1,7 +1,10 @@
 # SecondChance adaptive engine
 
-Implementation: `backend/app/engine/graph.py`, `adaptive.py`, `planner.py`
-(engine version `1.0.0`, see `app/engine/__init__.py`). Tests:
+Implementation: `backend/app/engine/graph.py`, `adaptive.py`, `planner.py`.
+Two rule sets exist: **v1** (`1.0.0`, described in "Rules" below) and **v2**
+(`2.0.0`, the default for new sessions, see "Engine v2"). `ENGINE_RULES=v1|v2`
+selects the set for new sessions; every session stores its version and is
+always replayed with the same rules. Tests:
 `backend/tests/test_engine.py`.
 
 The engine looks for the root-cause gap, not a score. It works on the 23
@@ -161,6 +164,63 @@ root cause above the real one. The slip rate costs much less. Whether to
 change the evidence rule (for example two items for every skill, or
 four-option items) is a design decision for the team; it has not been made
 here.
+
+## Engine v2 (`2.0.0`)
+
+Goal: find the root cause more reliably, especially for older learners with
+long prerequisite chains, without asking everything. Changes to v1:
+
+1. **Two items for every skill.** 2/2 mastered (0.9), 0/2 gap (0.9), 1/2 a
+   third item and the majority decides (0.7). Every active skill now has a
+   generator, so a second item always exists (if not, one item decides, 0.6).
+2. **Any mastered skill infers its prerequisites**, not only keystones.
+3. **Halving instead of stepping down.** Among the candidate skills, the
+   engine picks the one whose answer settles the most candidates in the worse
+   case: mastered settles it and its candidate prerequisites, a gap settles it
+   and its candidate dependents (they become blocked). On a chain this tests
+   the middle first. The same rule orders the remaining in-scope skills.
+4. **Floor rule.** Below a gap, the engine does not go further than two bands
+   under the start band. Prerequisites of a gap below that band are not
+   tested; they are listed as `unverified`, with `floor_reached: true`.
+5. **Wrong streak.** After six wrong answers in a row the run stops
+   (`stopped_reason: wrong_streak`).
+6. **"Secure up to here".** Results report, per strand, the highest secure
+   skill and the first gap (`secure_up_to`).
+
+### v1 versus v2 (SIMULATED, not results with children)
+
+Same 500 synthetic learners per row (`python -m app.sim --n 500 --seed 1
+--engine v1|v2 --population default|older`; "older" = age bands 4-5,
+ability U(0.3, 0.8)). Rows marked "variant" switch single v2 rules off to
+show what each one does; they are measurements, not shipped settings.
+
+| Population | Engine | Mean questions | Precision | Recall | Misdiagnosed / learner | Undecided / learner |
+|---|---|---|---|---|---|---|
+| default | v1 | 17.44 | 0.279 | 0.483 | 3.48 | 0.27 |
+| default | v2 | 16.76 | 0.313 | 0.394 | 2.62 | 1.40 |
+| default | variant: v2 without wrong streak and floor | 17.69 | 0.334 | 0.495 | 2.49 | 0.49 |
+| default | variant: v2 without halving | 16.57 | 0.251 | 0.318 | 3.28 | 2.21 |
+| older | v1 | 22.20 | 0.167 | 0.366 | 6.28 | 0.47 |
+| older | v2 | 17.43 | 0.182 | 0.231 | 4.28 | 3.22 |
+| older | variant: v2 without wrong streak and floor | 19.29 | 0.260 | 0.440 | 3.83 | 0.52 |
+| older | variant: v2 without halving | 18.33 | 0.094 | 0.131 | 5.93 | 5.21 |
+
+Reading:
+
+- Two items per skill plus halving is what improves accuracy: fewer
+  misdiagnosed skills and better precision in both groups, and about 3 fewer
+  questions for older learners. Without halving, v2 is worse than v1.
+- The wrong-streak stop and the floor rule save questions and spare weak
+  learners, but they cost recall: they often stop just above the root cause.
+  With no guessing and no slips, v2 with the streak stop finds 53% of root
+  causes; without it (floor kept) 63%; the remaining misses are below the
+  floor by design and are reported as `unverified`.
+- Recall counts root causes below the floor as misses, although the result
+  says honestly that the foundations were not checked.
+
+Whether to keep the two stop rules is a product decision (shorter, gentler
+sessions versus finding deeper roots); they are separate fields in
+`EngineRules`, so each can be switched off without touching the other rules.
 
 ## Known limitations
 

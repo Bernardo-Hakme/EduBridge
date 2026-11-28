@@ -156,3 +156,14 @@ Still to do on the frontend:
   `notes`, and `coach_note`.
 - Label blocks with `ai_drafted: true` and de/uk briefs (`translation:
   "machine"`) as not yet reviewed; show "simulated" when `is_simulated`.
+
+## Engine v2
+
+- New sessions use engine `2.0.0` (more questions per skill; the question
+  flow itself is unchanged for the UI). Old sessions keep `1.0.0`.
+- Tutor result: `stopped_reason` can be `wrong_streak`; new `floor_reached`,
+  `floor_band` and `secure_up_to` (`StrandProgress[]`). Show "secure up to
+  X, gap from Y" per strand, and a hint when `floor_reached` is true.
+- The brief adds notes for `floor_reached` and `wrong_streak`.
+- Generated items for `N01` and `F01` carry `visual` (`dots`, `parts`), so
+  drawing visuals matters more now.

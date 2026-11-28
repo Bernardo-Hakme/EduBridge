@@ -56,9 +56,21 @@ def _numbers(text: str) -> list[int]:
 
 def _independent_answer(skill_id: str, stem: str, option_values: list[Fraction]):
     """Recompute the answer from the English stem without the generator code."""
-    if skill_id in {"N03", "N04", "N05", "N06", "F04"}:
+    if skill_id in {"N03", "N04", "N05", "N06", "N08", "N09", "N10", "F04"}:
         expression = stem.removesuffix(" = ?").replace("×", "*").replace("÷", "/")
         return _evaluate(expression)
+    if skill_id == "F07":
+        left, right = stem.removesuffix(" = ?").split(" + ")
+        return parse_number(left) + parse_number(right)
+    if skill_id == "N07":
+        (number,) = _numbers(stem)
+        hundreds, rest = divmod(number, 100)
+        return Fraction((hundreds + (rest >= 50)) * 100)
+    if skill_id == "N14":
+        a, b = _numbers(stem)
+        return Fraction(
+            next(n for n in range(1, a * b + 1) if n % a == 0 and n % b == 0)
+        )
     if skill_id == "N02":
         number, digit = _numbers(stem)
         position = len(str(number)) - 1 - str(number).index(str(digit))
@@ -92,7 +104,12 @@ def test_correct_answer_matches_independent_computation(skill_id: str) -> None:
         item = build_item(skill_id, seed)
         values = [_option_value(opt.text_i18n["en"]) for opt in item.options]
         correct = item.option(item.correct_option_id)
-        expected = _independent_answer(skill_id, item.stem_i18n["en"], values)
+        if item.visual and item.visual["type"] == "dots":
+            expected = Fraction(item.visual["count"])
+        elif item.visual and item.visual["type"] == "parts":
+            expected = Fraction(item.visual["shaded"], item.visual["total"])
+        else:
+            expected = _independent_answer(skill_id, item.stem_i18n["en"], values)
         assert _option_value(correct.text_i18n["en"]) == expected, item
 
 

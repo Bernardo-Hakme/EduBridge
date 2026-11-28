@@ -325,6 +325,14 @@ class Explanation(BaseModel):
     source: Literal["template", "llm"]
 
 
+class StrandProgress(BaseModel):
+    """Per strand: highest secure skill and the first gap (either may be null)."""
+
+    strand: str
+    secure: SkillRef | None
+    first_gap: SkillRef | None
+
+
 class TutorResultResponse(BaseModel):
     """Tutor-facing result of a finished session."""
 
@@ -336,11 +344,14 @@ class TutorResultResponse(BaseModel):
     lang: str
     region: str | None
     questions_asked: int
-    stopped_reason: Literal["complete", "max_questions"]
+    stopped_reason: Literal["complete", "max_questions", "wrong_streak"]
     root_causes: list[SkillRef]
     plan: list[PlanStep]
     blocked: list[SkillRef]
     unverified: list[SkillRef]
+    floor_reached: bool
+    floor_band: int | None
+    secure_up_to: list[StrandProgress]
     misconceptions: list[ObservedMisconception]
     skill_states: list[SkillStateOut]
     answers: list[AnswerReview]

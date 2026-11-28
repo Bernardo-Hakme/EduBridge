@@ -1,6 +1,7 @@
 """Application settings loaded from environment variables and a local .env file."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -19,6 +20,7 @@ class Settings(BaseSettings):
         content_dir: Folder with the content JSON files; empty means backend/data.
         default_lang: Content language when a request names none.
         engine_max_questions: Hard question budget per diagnostic session.
+        engine_rules: Rule set for new sessions, ``v1`` or ``v2``.
         session_cookie_hours: How long a browser remembers its last session.
         session_cookie_secure: Send the session cookie over HTTPS only.
     """
@@ -30,6 +32,7 @@ class Settings(BaseSettings):
     content_dir: str = ""
     default_lang: str = "en"
     engine_max_questions: int = Field(default=24, ge=1, le=200)
+    engine_rules: Literal["v1", "v2"] = "v2"
     session_cookie_hours: int = Field(default=24, ge=1, le=24 * 30)
     session_cookie_secure: bool = False
 
