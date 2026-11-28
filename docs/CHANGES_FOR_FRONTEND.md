@@ -25,3 +25,10 @@ newest phase last. `frontend/src/api/types.ts` mirrors `backend/app/schemas.py`;
 - No contract change yet. Generated questions have item IDs like `G-F04-123`
   and option IDs like `G-F04-123-o2`; treat both as opaque strings.
 - The `EXAMPLE ONLY` addition generator is gone.
+
+## Phase 5: simulation
+
+- After `python -m app.seed`, each `Demo-xx` student has one finished session
+  produced by a synthetic learner through the real engine. Their results carry
+  `is_simulated: true`; the UI must label them as simulated, not as real
+  learner outcomes.

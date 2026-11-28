@@ -1,20 +1,30 @@
 """Idempotent fictional demo data: ``python -m app.seed [--reset]``.
 
 Creates one cohort with join code ``DEMO`` and twelve fictional students
-``Demo-01`` ... ``Demo-12``. Running it again adds nothing that already exists.
-``--reset`` deletes the local SQLite file first (demo data only).
+``Demo-01`` ... ``Demo-12``. Each student gets one finished diagnostic whose
+answers come from a synthetic learner (``app.sim``) run through the real
+engine and session service, so the cohort heatmap shows real engine output on
+SIMULATED learners. Results are stored with ``is_simulated: true``.
+
+Running it again adds nothing that already exists. ``--reset`` deletes the
+local SQLite file first (demo data only).
 
 No real person is represented. Aliases, age bands and languages are made up.
 """
 
 import argparse
+import random
 from dataclasses import dataclass
 
 from sqlmodel import Session, select
 
 from app.config import settings
+from app.content.loader import Content, get_content
 from app.db import create_db_and_tables, engine, sqlite_file
-from app.models import Cohort, Student
+from app.diagnostic import current_item, start_session, submit_answer
+from app.engine.graph import SkillGraph
+from app.models import Cohort, Student, TestSession
+from app.sim import ABILITY_RANGE, SyntheticLearner
 
 DEMO_JOIN_CODE = "DEMO"
 DEMO_COHORT_NAME = "Demo cohort (fictional learners, simulated answers)"
@@ -41,6 +51,7 @@ class SeedReport:
 
     cohort_created: bool = False
     students_created: int = 0
+    sessions_simulated: int = 0
 
 
 def seed_demo_data(db: Session) -> SeedReport:
@@ -72,7 +83,66 @@ def seed_demo_data(db: Session) -> SeedReport:
         )
         report.students_created += 1
     db.commit()
+    content = get_content()
+    students = db.exec(select(Student).where(Student.cohort_id == cohort.id)).all()
+    for student in sorted(students, key=lambda row: row.alias):
+        if _has_finished_session(db, student):
+            continue
+        simulate_session(db, content, student)
+        report.sessions_simulated += 1
     return report
+
+
+def _has_finished_session(db: Session, student: Student) -> bool:
+    """Return whether ``student`` already has a finished session."""
+    statement = select(TestSession).where(
+        TestSession.student_id == student.id, TestSession.status == "finished"
+    )
+    return db.exec(statement).first() is not None
+
+
+def simulate_session(db: Session, content: Content, student: Student) -> TestSession:
+    """Run one diagnostic for ``student`` with a synthetic learner.
+
+    The learner's true mastery set and answers are seeded from the alias, so
+    the demo data is reproducible. Unfinished sessions are marked abandoned.
+
+    Returns:
+        TestSession: The finished, simulated session.
+    """
+    for stale in db.exec(
+        select(TestSession).where(
+            TestSession.student_id == student.id,
+            TestSession.status == "in_progress",
+        )
+    ).all():
+        stale.status = "abandoned"
+        db.add(stale)
+    db.commit()
+    rng = random.Random(f"demo:{student.alias}")
+    graph = SkillGraph.from_skills(content.active_skills())
+    learner = SyntheticLearner.sample(graph, rng, rng.uniform(*ABILITY_RANGE))
+    outcome = start_session(
+        db,
+        content,
+        student,
+        ui_lang=student.ui_lang,
+        max_questions=settings.engine_max_questions,
+    )
+    session = outcome.session
+    while (item := current_item(content, session)) is not None:
+        outcome = submit_answer(
+            db,
+            content,
+            session,
+            student,
+            item_id=item.id,
+            chosen_option_id=learner.answer(item),
+            max_questions=settings.engine_max_questions,
+            is_simulated=True,
+        )
+        session = outcome.session
+    return session
 
 
 def reset_database() -> None:
@@ -105,7 +175,8 @@ def main() -> None:
     print(
         f"Demo cohort {DEMO_JOIN_CODE}: "
         f"{'created' if report.cohort_created else 'already present'}; "
-        f"{report.students_created} fictional student(s) added."
+        f"{report.students_created} fictional student(s) added; "
+        f"{report.sessions_simulated} SIMULATED session(s) added."
     )
 
 

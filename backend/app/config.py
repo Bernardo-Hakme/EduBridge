@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
@@ -15,12 +16,16 @@ class Settings(BaseSettings):
         llm_enabled: Whether optional teacher-explanation integration is requested.
         llm_api_key: Optional provider key; it is never required for app startup.
         content_dir: Folder with the content JSON files; empty means backend/data.
+        default_lang: Content language when a request names none.
+        engine_max_questions: Hard question budget per diagnostic session.
     """
 
     database_url: str = "sqlite:///./data/edubridge.db"
     llm_enabled: bool = False
     llm_api_key: str = ""
     content_dir: str = ""
+    default_lang: str = "en"
+    engine_max_questions: int = Field(default=24, ge=1, le=200)
 
     model_config = SettingsConfigDict(
         env_file="../.env",
