@@ -1,6 +1,10 @@
 """Application settings loaded from environment variables and a local .env file."""
 
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
 
 
 class Settings(BaseSettings):
@@ -10,17 +14,27 @@ class Settings(BaseSettings):
         database_url: SQLModel-compatible database connection URL.
         llm_enabled: Whether optional teacher-explanation integration is requested.
         llm_api_key: Optional provider key; it is never required for app startup.
+        content_dir: Folder with the content JSON files; empty means backend/data.
     """
 
     database_url: str = "sqlite:///./data/edubridge.db"
     llm_enabled: bool = False
     llm_api_key: str = ""
+    content_dir: str = ""
 
     model_config = SettingsConfigDict(
         env_file="../.env",
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def content_path(self) -> Path:
+        """Return the content folder; relative paths resolve against backend/."""
+        if not self.content_dir:
+            return BACKEND_DIR / "data"
+        path = Path(self.content_dir)
+        return path if path.is_absolute() else BACKEND_DIR / path
 
 
 settings = Settings()

@@ -1,0 +1,2387 @@
+{
+  "items": [
+    {
+      "id": "Q-N02",
+      "skill": "N02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "In the number 4,705, what is the value of the digit 7?",
+        "de": "Welchen Wert hat die Ziffer 7 in der Zahl 4705?",
+        "uk": "Яке значення має цифра 7 у числі 4705?"
+      },
+      "options": [
+        {
+          "id": "Q-N02-o0",
+          "text_i18n": {
+            "en": "7",
+            "de": "7",
+            "uk": "7"
+          },
+          "misconception": "DIGIT_VALUE_AS_FACE"
+        },
+        {
+          "id": "Q-N02-o1",
+          "text_i18n": {
+            "en": "700",
+            "de": "700",
+            "uk": "700"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N02-o2",
+          "text_i18n": {
+            "en": "70",
+            "de": "70",
+            "uk": "70"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        }
+      ],
+      "correct_option_id": "Q-N02-o1",
+      "difficulty": 1,
+      "anchor": true,
+      "band": 1,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N03",
+      "skill": "N03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "7 + 8 = ?",
+        "de": "7 + 8 = ?",
+        "uk": "7 + 8 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N03-o0",
+          "text_i18n": {
+            "en": "16",
+            "de": "16",
+            "uk": "16"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N03-o1",
+          "text_i18n": {
+            "en": "15",
+            "de": "15",
+            "uk": "15"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N03-o2",
+          "text_i18n": {
+            "en": "14",
+            "de": "14",
+            "uk": "14"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N03-o1",
+      "difficulty": 1,
+      "anchor": true,
+      "band": 1,
+      "language_load": "none",
+      "needs_translation": false,
+      "fluency": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N04",
+      "skill": "N04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "62 - 38 = ?",
+        "de": "62 - 38 = ?",
+        "uk": "62 - 38 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N04-o0",
+          "text_i18n": {
+            "en": "34",
+            "de": "34",
+            "uk": "34"
+          },
+          "misconception": "NO_REDUCE_AFTER_BORROW"
+        },
+        {
+          "id": "Q-N04-o1",
+          "text_i18n": {
+            "en": "36",
+            "de": "36",
+            "uk": "36"
+          },
+          "misconception": "SMALLER_FROM_LARGER"
+        },
+        {
+          "id": "Q-N04-o2",
+          "text_i18n": {
+            "en": "24",
+            "de": "24",
+            "uk": "24"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N04-o2",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 1,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N05",
+      "skill": "N05",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "7 × 8 = ?",
+        "de": "7 · 8 = ?",
+        "uk": "7 · 8 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N05-o0",
+          "text_i18n": {
+            "en": "54",
+            "de": "54",
+            "uk": "54"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N05-o1",
+          "text_i18n": {
+            "en": "56",
+            "de": "56",
+            "uk": "56"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N05-o2",
+          "text_i18n": {
+            "en": "15",
+            "de": "15",
+            "uk": "15"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        }
+      ],
+      "correct_option_id": "Q-N05-o1",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 1,
+      "language_load": "none",
+      "needs_translation": false,
+      "fluency": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N10",
+      "skill": "N10",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "156 ÷ 12 = ?",
+        "de": "156 : 12 = ?",
+        "uk": "156 : 12 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N10-o0",
+          "text_i18n": {
+            "en": "103",
+            "de": "103",
+            "uk": "103"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N10-o1",
+          "text_i18n": {
+            "en": "13",
+            "de": "13",
+            "uk": "13"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N10-o2",
+          "text_i18n": {
+            "en": "168",
+            "de": "168",
+            "uk": "168"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        }
+      ],
+      "correct_option_id": "Q-N10-o1",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N11",
+      "skill": "N11",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "3 + 4 x 2 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N11-o0",
+          "text_i18n": {
+            "en": "11"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N11-o1",
+          "text_i18n": {
+            "en": "14"
+          },
+          "misconception": "LEFT_TO_RIGHT_ORDER"
+        },
+        {
+          "id": "Q-N11-o2",
+          "text_i18n": {
+            "en": "24"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N11-o0",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "none",
+      "needs_translation": false
+    },
+    {
+      "id": "Q-N13",
+      "skill": "N13",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "-3 - 5 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N13-o0",
+          "text_i18n": {
+            "en": "8"
+          },
+          "misconception": "IGNORES_SIGNS"
+        },
+        {
+          "id": "Q-N13-o1",
+          "text_i18n": {
+            "en": "-8"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N13-o2",
+          "text_i18n": {
+            "en": "2"
+          },
+          "misconception": "IGNORES_SIGNS"
+        }
+      ],
+      "correct_option_id": "Q-N13-o1",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 3,
+      "language_load": "none",
+      "needs_translation": false
+    },
+    {
+      "id": "Q-N14",
+      "skill": "N14",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "What is the smallest number that both 4 and 6 divide into?",
+        "de": "Welche ist die kleinste Zahl, die durch 4 und durch 6 teilbar ist?",
+        "uk": "Яке найменше число ділиться і на 4, і на 6?"
+      },
+      "options": [
+        {
+          "id": "Q-N14-o0",
+          "text_i18n": {
+            "en": "12",
+            "de": "12",
+            "uk": "12"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N14-o1",
+          "text_i18n": {
+            "en": "24",
+            "de": "24",
+            "uk": "24"
+          },
+          "misconception": "LCM_GCD_CONFUSION"
+        },
+        {
+          "id": "Q-N14-o2",
+          "text_i18n": {
+            "en": "2",
+            "de": "2",
+            "uk": "2"
+          },
+          "misconception": "LCM_GCD_CONFUSION"
+        }
+      ],
+      "correct_option_id": "Q-N14-o0",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "high",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N15",
+      "skill": "N15",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "2^3 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N15-o0",
+          "text_i18n": {
+            "en": "6"
+          },
+          "misconception": "EXPONENT_AS_MULTIPLY"
+        },
+        {
+          "id": "Q-N15-o1",
+          "text_i18n": {
+            "en": "9"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N15-o2",
+          "text_i18n": {
+            "en": "8"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N15-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 4,
+      "language_load": "none",
+      "needs_translation": false
+    },
+    {
+      "id": "Q-F02",
+      "skill": "F02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which is larger: 1/3 or 1/5?",
+        "de": "Was ist größer: 1/3 oder 1/5?",
+        "uk": "Що більше: 1/3 чи 1/5?"
+      },
+      "options": [
+        {
+          "id": "Q-F02-o0",
+          "text_i18n": {
+            "en": "They are equal",
+            "de": "Beide sind gleich groß",
+            "uk": "Вони рівні"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F02-o1",
+          "text_i18n": {
+            "en": "1/3",
+            "de": "1/3",
+            "uk": "1/3"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F02-o2",
+          "text_i18n": {
+            "en": "1/5",
+            "de": "1/5",
+            "uk": "1/5"
+          },
+          "misconception": "BIGGER_DENOM_BIGGER_FRAC"
+        }
+      ],
+      "correct_option_id": "Q-F02-o1",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F03",
+      "skill": "F03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which is larger: 3/4 or 5/8?",
+        "de": "Was ist größer: 3/4 oder 5/8?",
+        "uk": "Що більше: 3/4 чи 5/8?"
+      },
+      "options": [
+        {
+          "id": "Q-F03-o0",
+          "text_i18n": {
+            "en": "5/8",
+            "de": "5/8",
+            "uk": "5/8"
+          },
+          "misconception": "WHOLE_NUMBER_BIAS"
+        },
+        {
+          "id": "Q-F03-o1",
+          "text_i18n": {
+            "en": "3/4",
+            "de": "3/4",
+            "uk": "3/4"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F03-o2",
+          "text_i18n": {
+            "en": "They are equal",
+            "de": "Beide sind gleich groß",
+            "uk": "Вони рівні"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F03-o1",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F04",
+      "skill": "F04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "1/2 + 1/3 = ?",
+        "de": "1/2 + 1/3 = ?",
+        "uk": "1/2 + 1/3 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-F04-o0",
+          "text_i18n": {
+            "en": "2/6",
+            "de": "2/6",
+            "uk": "2/6"
+          },
+          "misconception": "ADD_NUM_MULT_DEN"
+        },
+        {
+          "id": "Q-F04-o1",
+          "text_i18n": {
+            "en": "5/6",
+            "de": "5/6",
+            "uk": "5/6"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F04-o2",
+          "text_i18n": {
+            "en": "2/5",
+            "de": "2/5",
+            "uk": "2/5"
+          },
+          "misconception": "ADD_NUM_ADD_DEN"
+        }
+      ],
+      "correct_option_id": "Q-F04-o1",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 3,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F05a",
+      "skill": "F05",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "2/3 × 3/4 = ?",
+        "de": "2/3 · 3/4 = ?",
+        "uk": "2/3 · 3/4 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-F05a-o0",
+          "text_i18n": {
+            "en": "8/9",
+            "de": "8/9",
+            "uk": "8/9"
+          },
+          "misconception": "RECIPROCAL_ERROR"
+        },
+        {
+          "id": "Q-F05a-o1",
+          "text_i18n": {
+            "en": "1/2",
+            "de": "1/2",
+            "uk": "1/2"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F05a-o2",
+          "text_i18n": {
+            "en": "17/12",
+            "de": "17/12",
+            "uk": "17/12"
+          },
+          "misconception": "ADD_INSTEAD_OF_MULTIPLY_FRAC"
+        }
+      ],
+      "correct_option_id": "Q-F05a-o1",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 3,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F05b",
+      "skill": "F05",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "How many quarters fit into one half? (1/2 ÷ 1/4)",
+        "de": "Wie oft passt ein Viertel in ein Halbes? (1/2 : 1/4)",
+        "uk": "Скільки чвертей уміщується в половині? (1/2 : 1/4)"
+      },
+      "options": [
+        {
+          "id": "Q-F05b-o0",
+          "text_i18n": {
+            "en": "1/4",
+            "de": "1/4",
+            "uk": "1/4"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F05b-o1",
+          "text_i18n": {
+            "en": "1/8",
+            "de": "1/8",
+            "uk": "1/8"
+          },
+          "misconception": "MULTIPLY_INSTEAD_OF_DIVIDE_FRAC"
+        },
+        {
+          "id": "Q-F05b-o2",
+          "text_i18n": {
+            "en": "2",
+            "de": "2",
+            "uk": "2"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F05b-o2",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F06",
+      "skill": "F06",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which is larger: 0.3 or 0.25?",
+        "de": "Was ist größer: 0,3 oder 0,25?",
+        "uk": "Що більше: 0,3 чи 0,25?"
+      },
+      "options": [
+        {
+          "id": "Q-F06-o0",
+          "text_i18n": {
+            "en": "0.3",
+            "de": "0,3",
+            "uk": "0,3"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F06-o1",
+          "text_i18n": {
+            "en": "0.25",
+            "de": "0,25",
+            "uk": "0,25"
+          },
+          "misconception": "WHOLE_NUMBER_BIAS"
+        },
+        {
+          "id": "Q-F06-o2",
+          "text_i18n": {
+            "en": "They are equal",
+            "de": "Beide sind gleich groß",
+            "uk": "Вони рівні"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F06-o0",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F08",
+      "skill": "F08",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "What is 25% of 80?",
+        "de": "Wie viel sind 25 % von 80?",
+        "uk": "Скільки становлять 25 % від 80?"
+      },
+      "options": [
+        {
+          "id": "Q-F08-o0",
+          "text_i18n": {
+            "en": "55",
+            "de": "55",
+            "uk": "55"
+          },
+          "misconception": "SUBTRACTS_PERCENT"
+        },
+        {
+          "id": "Q-F08-o1",
+          "text_i18n": {
+            "en": "25",
+            "de": "25",
+            "uk": "25"
+          },
+          "misconception": "PERCENT_AS_NUMBER"
+        },
+        {
+          "id": "Q-F08-o2",
+          "text_i18n": {
+            "en": "20",
+            "de": "20",
+            "uk": "20"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F08-o3",
+          "text_i18n": {
+            "en": "3.2",
+            "de": "3,2",
+            "uk": "3,2"
+          },
+          "misconception": "DIVIDES_BY_PERCENT_NUMBER"
+        }
+      ],
+      "correct_option_id": "Q-F08-o2",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F09",
+      "skill": "F09",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A price of 50 EUR goes up 20%, then down 20%. What is the final price?"
+      },
+      "options": [
+        {
+          "id": "Q-F09-o0",
+          "text_i18n": {
+            "en": "48 EUR"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F09-o1",
+          "text_i18n": {
+            "en": "50 EUR"
+          },
+          "misconception": "SYMMETRIC_PERCENT_FALLACY"
+        },
+        {
+          "id": "Q-F09-o2",
+          "text_i18n": {
+            "en": "40 EUR"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F09-o0",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-R01",
+      "skill": "R01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A recipe uses 2 cups of flour for 3 people. How many cups for 9 people?",
+        "de": "Ein Rezept braucht 2 Tassen Mehl für 3 Personen. Wie viele Tassen braucht man für 9 Personen?",
+        "uk": "За рецептом на 3 людей потрібно 2 склянки борошна. Скільки склянок потрібно на 9 людей?"
+      },
+      "options": [
+        {
+          "id": "Q-R01-o0",
+          "text_i18n": {
+            "en": "6",
+            "de": "6",
+            "uk": "6"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-R01-o1",
+          "text_i18n": {
+            "en": "8",
+            "de": "8",
+            "uk": "8"
+          },
+          "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+        },
+        {
+          "id": "Q-R01-o2",
+          "text_i18n": {
+            "en": "11",
+            "de": "11",
+            "uk": "11"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-R01-o0",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 3,
+      "language_load": "high",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-R02",
+      "skill": "R02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "3 notebooks cost 4.50 EUR. How much do 7 notebooks cost?",
+        "de": "3 Hefte kosten 4,50 EUR. Wie viel kosten 7 Hefte?",
+        "uk": "3 зошити коштують 4,50 EUR. Скільки коштують 7 зошитів?"
+      },
+      "options": [
+        {
+          "id": "Q-R02-o0",
+          "text_i18n": {
+            "en": "31.50 EUR",
+            "de": "31,50 EUR",
+            "uk": "31,50 EUR"
+          },
+          "misconception": "FORGOT_UNIT_RATE"
+        },
+        {
+          "id": "Q-R02-o1",
+          "text_i18n": {
+            "en": "10.50 EUR",
+            "de": "10,50 EUR",
+            "uk": "10,50 EUR"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-R02-o2",
+          "text_i18n": {
+            "en": "8.50 EUR",
+            "de": "8,50 EUR",
+            "uk": "8,50 EUR"
+          },
+          "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+        }
+      ],
+      "correct_option_id": "Q-R02-o1",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-A01",
+      "skill": "A01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "8 + 4 = [ ] + 5.  What number goes in the box?",
+        "de": "8 + 4 = [ ] + 5. Welche Zahl gehört in das Kästchen?",
+        "uk": "8 + 4 = [ ] + 5. Яке число треба вписати в клітинку?"
+      },
+      "options": [
+        {
+          "id": "Q-A01-o0",
+          "text_i18n": {
+            "en": "12",
+            "de": "12",
+            "uk": "12"
+          },
+          "misconception": "EQUALS_AS_OPERATOR"
+        },
+        {
+          "id": "Q-A01-o1",
+          "text_i18n": {
+            "en": "7",
+            "de": "7",
+            "uk": "7"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A01-o2",
+          "text_i18n": {
+            "en": "17",
+            "de": "17",
+            "uk": "17"
+          },
+          "misconception": "ADDS_ALL_NUMBERS"
+        }
+      ],
+      "correct_option_id": "Q-A01-o1",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 1,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-A03",
+      "skill": "A03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which expression means '5 more than twice a number n'?"
+      },
+      "options": [
+        {
+          "id": "Q-A03-o0",
+          "text_i18n": {
+            "en": "5n + 2"
+          },
+          "misconception": "REVERSAL_ERROR"
+        },
+        {
+          "id": "Q-A03-o1",
+          "text_i18n": {
+            "en": "2n + 5"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A03-o2",
+          "text_i18n": {
+            "en": "7n"
+          },
+          "misconception": "CONJOINING_UNLIKE_TERMS"
+        }
+      ],
+      "correct_option_id": "Q-A03-o1",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A04",
+      "skill": "A04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Simplify 3(x + 4)."
+      },
+      "options": [
+        {
+          "id": "Q-A04-o0",
+          "text_i18n": {
+            "en": "3x + 12"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A04-o1",
+          "text_i18n": {
+            "en": "7x"
+          },
+          "misconception": "CONJOINING_UNLIKE_TERMS"
+        },
+        {
+          "id": "Q-A04-o2",
+          "text_i18n": {
+            "en": "3x + 4"
+          },
+          "misconception": "DISTRIBUTE_FIRST_TERM_ONLY"
+        }
+      ],
+      "correct_option_id": "Q-A04-o0",
+      "difficulty": 3,
+      "anchor": true,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A05",
+      "skill": "A05",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Solve 2x + 5 = 17."
+      },
+      "options": [
+        {
+          "id": "Q-A05-o0",
+          "text_i18n": {
+            "en": "x = 12"
+          },
+          "misconception": "STOPPED_BEFORE_DIVIDING"
+        },
+        {
+          "id": "Q-A05-o1",
+          "text_i18n": {
+            "en": "x = 11"
+          },
+          "misconception": "SIGN_ERROR_ON_TRANSPOSE"
+        },
+        {
+          "id": "Q-A05-o2",
+          "text_i18n": {
+            "en": "x = 6"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-A05-o2",
+      "difficulty": 4,
+      "anchor": true,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A06",
+      "skill": "A06",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "What is the slope of the line through (1, 2) and (3, 6)?"
+      },
+      "options": [
+        {
+          "id": "Q-A06-o0",
+          "text_i18n": {
+            "en": "4"
+          },
+          "misconception": "SLOPE_RISE_ONLY"
+        },
+        {
+          "id": "Q-A06-o1",
+          "text_i18n": {
+            "en": "1/2"
+          },
+          "misconception": "SLOPE_INVERTED"
+        },
+        {
+          "id": "Q-A06-o2",
+          "text_i18n": {
+            "en": "2"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-A06-o2",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A08",
+      "skill": "A08",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Expand (x + 3)^2."
+      },
+      "options": [
+        {
+          "id": "Q-A08-o0",
+          "text_i18n": {
+            "en": "x^2 + 6x + 9"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A08-o1",
+          "text_i18n": {
+            "en": "x^2 + 6"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A08-o2",
+          "text_i18n": {
+            "en": "x^2 + 9"
+          },
+          "misconception": "FRESHMAN_DREAM"
+        }
+      ],
+      "correct_option_id": "Q-A08-o0",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 5,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G02",
+      "skill": "G02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "2.5 m = ? cm"
+      },
+      "options": [
+        {
+          "id": "Q-G02-o0",
+          "text_i18n": {
+            "en": "25"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        },
+        {
+          "id": "Q-G02-o1",
+          "text_i18n": {
+            "en": "2500"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        },
+        {
+          "id": "Q-G02-o2",
+          "text_i18n": {
+            "en": "250"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G02-o2",
+      "difficulty": 2,
+      "anchor": false,
+      "band": 1,
+      "language_load": "none",
+      "needs_translation": false
+    },
+    {
+      "id": "Q-G03",
+      "skill": "G03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A rectangle is 6 cm by 4 cm. What is its perimeter?"
+      },
+      "options": [
+        {
+          "id": "Q-G03-o0",
+          "text_i18n": {
+            "en": "24 cm"
+          },
+          "misconception": "AREA_PERIMETER_CONFUSION"
+        },
+        {
+          "id": "Q-G03-o1",
+          "text_i18n": {
+            "en": "10 cm"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G03-o2",
+          "text_i18n": {
+            "en": "20 cm"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G03-o2",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G05",
+      "skill": "G05",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A triangle has base 10 cm and height 6 cm. What is its area?"
+      },
+      "options": [
+        {
+          "id": "Q-G05-o0",
+          "text_i18n": {
+            "en": "60 cm2"
+          },
+          "misconception": "FORGOT_HALF"
+        },
+        {
+          "id": "Q-G05-o1",
+          "text_i18n": {
+            "en": "30 cm2"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G05-o2",
+          "text_i18n": {
+            "en": "16 cm2"
+          },
+          "misconception": "ADDS_DIMENSIONS"
+        }
+      ],
+      "correct_option_id": "Q-G05-o1",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G07",
+      "skill": "G07",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A box is 2 cm x 3 cm x 4 cm. What is its volume?"
+      },
+      "options": [
+        {
+          "id": "Q-G07-o0",
+          "text_i18n": {
+            "en": "24 cm3"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G07-o1",
+          "text_i18n": {
+            "en": "9 cm3"
+          },
+          "misconception": "ADDS_DIMENSIONS"
+        },
+        {
+          "id": "Q-G07-o2",
+          "text_i18n": {
+            "en": "52 cm3"
+          },
+          "misconception": "SURFACE_FOR_VOLUME"
+        }
+      ],
+      "correct_option_id": "Q-G07-o0",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G08",
+      "skill": "G08",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A right triangle has legs 3 and 4. How long is the hypotenuse?"
+      },
+      "options": [
+        {
+          "id": "Q-G08-o0",
+          "text_i18n": {
+            "en": "7"
+          },
+          "misconception": "ADDS_LEGS"
+        },
+        {
+          "id": "Q-G08-o1",
+          "text_i18n": {
+            "en": "25"
+          },
+          "misconception": "FORGOT_SQRT"
+        },
+        {
+          "id": "Q-G08-o2",
+          "text_i18n": {
+            "en": "5"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G08-o2",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-D02",
+      "skill": "D02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "What is the median of 7, 2, 9, 3, 5?"
+      },
+      "options": [
+        {
+          "id": "Q-D02-o0",
+          "text_i18n": {
+            "en": "5.2"
+          },
+          "misconception": "MEAN_FOR_MEDIAN"
+        },
+        {
+          "id": "Q-D02-o1",
+          "text_i18n": {
+            "en": "9"
+          },
+          "misconception": "MEDIAN_NOT_SORTED"
+        },
+        {
+          "id": "Q-D02-o2",
+          "text_i18n": {
+            "en": "5"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-D02-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-D03",
+      "skill": "D03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A bag has 3 red and 5 blue marbles. What is the probability of drawing red?"
+      },
+      "options": [
+        {
+          "id": "Q-D03-o0",
+          "text_i18n": {
+            "en": "3/5"
+          },
+          "misconception": "PART_TO_PART_AS_PROB"
+        },
+        {
+          "id": "Q-D03-o1",
+          "text_i18n": {
+            "en": "1/2"
+          },
+          "misconception": "EQUIPROBABILITY_BIAS"
+        },
+        {
+          "id": "Q-D03-o2",
+          "text_i18n": {
+            "en": "3/8"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-D03-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-N01",
+      "skill": "N01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "How many dots are there?",
+        "de": "Wie viele Punkte sind es?",
+        "uk": "Скільки тут крапок?"
+      },
+      "options": [
+        {
+          "id": "Q-N01-o0",
+          "text_i18n": {
+            "en": "8",
+            "de": "8",
+            "uk": "8"
+          },
+          "misconception": "OFF_BY_ONE_COUNT"
+        },
+        {
+          "id": "Q-N01-o1",
+          "text_i18n": {
+            "en": "7",
+            "de": "7",
+            "uk": "7"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N01-o2",
+          "text_i18n": {
+            "en": "6",
+            "de": "6",
+            "uk": "6"
+          },
+          "misconception": "OFF_BY_ONE_COUNT"
+        }
+      ],
+      "correct_option_id": "Q-N01-o1",
+      "difficulty": 1,
+      "anchor": true,
+      "band": 1,
+      "language_load": "low",
+      "needs_translation": true,
+      "visual": {
+        "type": "dots",
+        "count": 7
+      },
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N06",
+      "skill": "N06",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "48 ÷ 6 = ?",
+        "de": "48 : 6 = ?",
+        "uk": "48 : 6 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N06-o0",
+          "text_i18n": {
+            "en": "54",
+            "de": "54",
+            "uk": "54"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        },
+        {
+          "id": "Q-N06-o1",
+          "text_i18n": {
+            "en": "8",
+            "de": "8",
+            "uk": "8"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N06-o2",
+          "text_i18n": {
+            "en": "288",
+            "de": "288",
+            "uk": "288"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        }
+      ],
+      "correct_option_id": "Q-N06-o1",
+      "difficulty": 2,
+      "anchor": false,
+      "band": 2,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N07",
+      "skill": "N07",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Round 3,649 to the nearest hundred.",
+        "de": "Runde 3649 auf Hunderter.",
+        "uk": "Округли число 3649 до сотень."
+      },
+      "options": [
+        {
+          "id": "Q-N07-o0",
+          "text_i18n": {
+            "en": "3,600",
+            "de": "3600",
+            "uk": "3600"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N07-o1",
+          "text_i18n": {
+            "en": "3,700",
+            "de": "3700",
+            "uk": "3700"
+          },
+          "misconception": "ROUNDING_CASCADE"
+        },
+        {
+          "id": "Q-N07-o2",
+          "text_i18n": {
+            "en": "4,000",
+            "de": "4000",
+            "uk": "4000"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        }
+      ],
+      "correct_option_id": "Q-N07-o0",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N08",
+      "skill": "N08",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "457 + 285 = ?",
+        "de": "457 + 285 = ?",
+        "uk": "457 + 285 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N08-o0",
+          "text_i18n": {
+            "en": "732",
+            "de": "732",
+            "uk": "732"
+          },
+          "misconception": "FORGOT_CARRY"
+        },
+        {
+          "id": "Q-N08-o1",
+          "text_i18n": {
+            "en": "742",
+            "de": "742",
+            "uk": "742"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-N08-o2",
+          "text_i18n": {
+            "en": "632",
+            "de": "632",
+            "uk": "632"
+          },
+          "misconception": "FORGOT_CARRY"
+        }
+      ],
+      "correct_option_id": "Q-N08-o1",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N09",
+      "skill": "N09",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "23 × 14 = ?",
+        "de": "23 · 14 = ?",
+        "uk": "23 · 14 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-N09-o0",
+          "text_i18n": {
+            "en": "92",
+            "de": "92",
+            "uk": "92"
+          },
+          "misconception": "PARTIAL_PRODUCT_ONLY"
+        },
+        {
+          "id": "Q-N09-o1",
+          "text_i18n": {
+            "en": "115",
+            "de": "115",
+            "uk": "115"
+          },
+          "misconception": "NO_PLACE_SHIFT"
+        },
+        {
+          "id": "Q-N09-o2",
+          "text_i18n": {
+            "en": "322",
+            "de": "322",
+            "uk": "322"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N09-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-N12",
+      "skill": "N12",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which number is smaller: -7 or -2?"
+      },
+      "options": [
+        {
+          "id": "Q-N12-o0",
+          "text_i18n": {
+            "en": "-2"
+          },
+          "misconception": "NEGATIVE_MAGNITUDE_BIAS"
+        },
+        {
+          "id": "Q-N12-o1",
+          "text_i18n": {
+            "en": "-7"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-N12-o1",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-F01",
+      "skill": "F01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "What fraction of the shape is shaded?",
+        "de": "Welcher Bruchteil der Form ist gefärbt?",
+        "uk": "Яка частина фігури зафарбована?"
+      },
+      "options": [
+        {
+          "id": "Q-F01-o0",
+          "text_i18n": {
+            "en": "3/4",
+            "de": "3/4",
+            "uk": "3/4"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-F01-o1",
+          "text_i18n": {
+            "en": "1/3",
+            "de": "1/3",
+            "uk": "1/3"
+          },
+          "misconception": "PART_TO_PART_FRACTION"
+        },
+        {
+          "id": "Q-F01-o2",
+          "text_i18n": {
+            "en": "1/4",
+            "de": "1/4",
+            "uk": "1/4"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F01-o2",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true,
+      "visual": {
+        "type": "parts",
+        "total": 4,
+        "shaded": 1
+      },
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-F07",
+      "skill": "F07",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "0.6 + 0.25 = ?",
+        "de": "0,6 + 0,25 = ?",
+        "uk": "0,6 + 0,25 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-F07-o0",
+          "text_i18n": {
+            "en": "0.31",
+            "de": "0,31",
+            "uk": "0,31"
+          },
+          "misconception": "DECIMAL_ALIGN_ERROR"
+        },
+        {
+          "id": "Q-F07-o1",
+          "text_i18n": {
+            "en": "8.5",
+            "de": "8,5",
+            "uk": "8,5"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        },
+        {
+          "id": "Q-F07-o2",
+          "text_i18n": {
+            "en": "0.85",
+            "de": "0,85",
+            "uk": "0,85"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-F07-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "none",
+      "needs_translation": false,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-G01",
+      "skill": "G01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which of these is a triangle?"
+      },
+      "options": [
+        {
+          "id": "Q-G01-o0",
+          "text_i18n": {
+            "en": "The trapezoid"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G01-o1",
+          "text_i18n": {
+            "en": "The triangle (shown rotated)"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G01-o2",
+          "text_i18n": {
+            "en": "The circle"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G01-o1",
+      "difficulty": 1,
+      "anchor": true,
+      "band": 1,
+      "language_load": "low",
+      "needs_translation": true,
+      "visual": {
+        "type": "shapes",
+        "options": [
+          "triangle_rotated",
+          "trapezoid",
+          "circle"
+        ]
+      }
+    },
+    {
+      "id": "Q-G04",
+      "skill": "G04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Two angles of a triangle are 50 and 60 degrees. What is the third angle?"
+      },
+      "options": [
+        {
+          "id": "Q-G04-o0",
+          "text_i18n": {
+            "en": "70 degrees"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G04-o1",
+          "text_i18n": {
+            "en": "110 degrees"
+          },
+          "misconception": "ANGLE_SUM_ERROR"
+        },
+        {
+          "id": "Q-G04-o2",
+          "text_i18n": {
+            "en": "130 degrees"
+          },
+          "misconception": "ANGLE_SUM_ERROR"
+        }
+      ],
+      "correct_option_id": "Q-G04-o0",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G06",
+      "skill": "G06",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Which point is (2, 5): 2 across, then 5 up?"
+      },
+      "options": [
+        {
+          "id": "Q-G06-o0",
+          "text_i18n": {
+            "en": "C"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G06-o1",
+          "text_i18n": {
+            "en": "B"
+          },
+          "misconception": "AXES_SWAPPED"
+        },
+        {
+          "id": "Q-G06-o2",
+          "text_i18n": {
+            "en": "A"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G06-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true,
+      "visual": {
+        "type": "grid",
+        "points": {
+          "A": [
+            2,
+            5
+          ],
+          "B": [
+            5,
+            2
+          ],
+          "C": [
+            2,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q-D01",
+      "skill": "D01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "How many more pears than bananas are there?"
+      },
+      "options": [
+        {
+          "id": "Q-D01-o0",
+          "text_i18n": {
+            "en": "10"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        },
+        {
+          "id": "Q-D01-o1",
+          "text_i18n": {
+            "en": "7"
+          },
+          "misconception": "READS_ONE_VALUE"
+        },
+        {
+          "id": "Q-D01-o2",
+          "text_i18n": {
+            "en": "4"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-D01-o2",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 1,
+      "language_load": "low",
+      "needs_translation": true,
+      "visual": {
+        "type": "bar_chart",
+        "data": {
+          "apples": 5,
+          "bananas": 3,
+          "pears": 7
+        }
+      }
+    },
+    {
+      "id": "Q-A02",
+      "skill": "A02",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "[ ] - 7 = 12.  What number goes in the box?"
+      },
+      "options": [
+        {
+          "id": "Q-A02-o0",
+          "text_i18n": {
+            "en": "5"
+          },
+          "misconception": "INVERSE_OPERATION_ERROR"
+        },
+        {
+          "id": "Q-A02-o1",
+          "text_i18n": {
+            "en": "84"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A02-o2",
+          "text_i18n": {
+            "en": "19"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-A02-o2",
+      "difficulty": 3,
+      "anchor": false,
+      "band": 2,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-R03",
+      "skill": "R03",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A car drives 90 km in 1.5 hours. What is its speed in km/h?"
+      },
+      "options": [
+        {
+          "id": "Q-R03-o0",
+          "text_i18n": {
+            "en": "135"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        },
+        {
+          "id": "Q-R03-o1",
+          "text_i18n": {
+            "en": "60"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-R03-o2",
+          "text_i18n": {
+            "en": "91.5"
+          },
+          "misconception": "OPERATION_CONFUSION"
+        }
+      ],
+      "correct_option_id": "Q-R03-o1",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 3,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-R04",
+      "skill": "R04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "4 workers finish a job in 6 days. How many days do 8 workers need (same speed)?"
+      },
+      "options": [
+        {
+          "id": "Q-R04-o0",
+          "text_i18n": {
+            "en": "12"
+          },
+          "misconception": "DIRECT_FOR_INVERSE"
+        },
+        {
+          "id": "Q-R04-o1",
+          "text_i18n": {
+            "en": "2"
+          },
+          "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+        },
+        {
+          "id": "Q-R04-o2",
+          "text_i18n": {
+            "en": "3"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-R04-o2",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G09",
+      "skill": "G09",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A map has scale 1:50,000. Two towns are 3 cm apart on the map. How far apart are they in real life?"
+      },
+      "options": [
+        {
+          "id": "Q-G09-o0",
+          "text_i18n": {
+            "en": "0.15 km"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        },
+        {
+          "id": "Q-G09-o1",
+          "text_i18n": {
+            "en": "1.5 km"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-G09-o2",
+          "text_i18n": {
+            "en": "15 km"
+          },
+          "misconception": "PLACE_VALUE_SLIP"
+        }
+      ],
+      "correct_option_id": "Q-G09-o1",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A10",
+      "skill": "A10",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Solve 3 - 2x > 7."
+      },
+      "options": [
+        {
+          "id": "Q-A10-o0",
+          "text_i18n": {
+            "en": "x < 2"
+          },
+          "misconception": "IGNORES_SIGNS"
+        },
+        {
+          "id": "Q-A10-o1",
+          "text_i18n": {
+            "en": "x < -2"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A10-o2",
+          "text_i18n": {
+            "en": "x > -2"
+          },
+          "misconception": "INEQUALITY_NOT_FLIPPED"
+        }
+      ],
+      "correct_option_id": "Q-A10-o1",
+      "difficulty": 4,
+      "anchor": false,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A07",
+      "skill": "A07",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "x + y = 5 and x - y = 1.  Find x and y."
+      },
+      "options": [
+        {
+          "id": "Q-A07-o0",
+          "text_i18n": {
+            "en": "x = 2, y = 3"
+          },
+          "misconception": "CHECKS_ONE_EQUATION"
+        },
+        {
+          "id": "Q-A07-o1",
+          "text_i18n": {
+            "en": "x = 1, y = 4"
+          },
+          "misconception": "CHECKS_ONE_EQUATION"
+        },
+        {
+          "id": "Q-A07-o2",
+          "text_i18n": {
+            "en": "x = 3, y = 2"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-A07-o2",
+      "difficulty": 5,
+      "anchor": false,
+      "band": 4,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-A09",
+      "skill": "A09",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Solve x^2 = 9."
+      },
+      "options": [
+        {
+          "id": "Q-A09-o0",
+          "text_i18n": {
+            "en": "x = 4.5"
+          },
+          "misconception": "SQUARE_AS_DOUBLE"
+        },
+        {
+          "id": "Q-A09-o1",
+          "text_i18n": {
+            "en": "x = 3 or x = -3"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-A09-o2",
+          "text_i18n": {
+            "en": "x = 3 only"
+          },
+          "misconception": "ONLY_POSITIVE_ROOT"
+        }
+      ],
+      "correct_option_id": "Q-A09-o1",
+      "difficulty": 5,
+      "anchor": false,
+      "band": 5,
+      "language_load": "low",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-D04",
+      "skill": "D04",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Two fair coins are tossed. What is the probability of two heads?"
+      },
+      "options": [
+        {
+          "id": "Q-D04-o0",
+          "text_i18n": {
+            "en": "1/2"
+          },
+          "misconception": "ADD_INSTEAD_OF_MULTIPLY_PROB"
+        },
+        {
+          "id": "Q-D04-o1",
+          "text_i18n": {
+            "en": "1/4"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-D04-o2",
+          "text_i18n": {
+            "en": "1/3"
+          },
+          "misconception": "UNORDERED_OUTCOMES"
+        }
+      ],
+      "correct_option_id": "Q-D04-o1",
+      "difficulty": 5,
+      "anchor": false,
+      "band": 4,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-G10",
+      "skill": "G10",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "A right triangle has hypotenuse 10 and an angle of 30 degrees. How long is the side opposite that angle? (sin 30 = 0.5, cos 30 = 0.87)"
+      },
+      "options": [
+        {
+          "id": "Q-G10-o0",
+          "text_i18n": {
+            "en": "8.7"
+          },
+          "misconception": "SIN_COS_CONFUSION"
+        },
+        {
+          "id": "Q-G10-o1",
+          "text_i18n": {
+            "en": "20"
+          },
+          "misconception": "RATIO_INVERTED"
+        },
+        {
+          "id": "Q-G10-o2",
+          "text_i18n": {
+            "en": "5"
+          },
+          "misconception": null
+        }
+      ],
+      "correct_option_id": "Q-G10-o2",
+      "difficulty": 5,
+      "anchor": false,
+      "band": 5,
+      "language_load": "high",
+      "needs_translation": true
+    },
+    {
+      "id": "Q-P01v",
+      "skill": "P01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "Sam has 12 stickers. He gives 5 to Mia, then gets 3 more from Tom. How many stickers does Sam have now?",
+        "de": "Sam hat 12 Sticker. Er gibt Mia 5 davon und bekommt dann 3 weitere von Tom. Wie viele Sticker hat Sam jetzt?",
+        "uk": "У Сема 12 наліпок. Він дає Мії 5 наліпок, а потім отримує ще 3 від Тома. Скільки наліпок тепер у Сема?"
+      },
+      "options": [
+        {
+          "id": "Q-P01v-o0",
+          "text_i18n": {
+            "en": "10",
+            "de": "10",
+            "uk": "10"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-P01v-o1",
+          "text_i18n": {
+            "en": "20",
+            "de": "20",
+            "uk": "20"
+          },
+          "misconception": "ADDS_ALL_NUMBERS"
+        },
+        {
+          "id": "Q-P01v-o2",
+          "text_i18n": {
+            "en": "4",
+            "de": "4",
+            "uk": "4"
+          },
+          "misconception": "SUBTRACTS_ALL_NUMBERS"
+        }
+      ],
+      "correct_option_id": "Q-P01v-o0",
+      "difficulty": 2,
+      "anchor": true,
+      "band": 1,
+      "language_load": "high",
+      "needs_translation": true,
+      "pair": "Q-P01n",
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "Q-P01n",
+      "skill": "P01",
+      "type": "mc",
+      "stem_i18n": {
+        "en": "12 - 5 + 3 = ?",
+        "de": "12 - 5 + 3 = ?",
+        "uk": "12 - 5 + 3 = ?"
+      },
+      "options": [
+        {
+          "id": "Q-P01n-o0",
+          "text_i18n": {
+            "en": "20",
+            "de": "20",
+            "uk": "20"
+          },
+          "misconception": "ADDS_ALL_NUMBERS"
+        },
+        {
+          "id": "Q-P01n-o1",
+          "text_i18n": {
+            "en": "10",
+            "de": "10",
+            "uk": "10"
+          },
+          "misconception": null
+        },
+        {
+          "id": "Q-P01n-o2",
+          "text_i18n": {
+            "en": "4",
+            "de": "4",
+            "uk": "4"
+          },
+          "misconception": "SUBTRACTS_ALL_NUMBERS"
+        }
+      ],
+      "correct_option_id": "Q-P01n-o1",
+      "difficulty": 2,
+      "anchor": false,
+      "band": 1,
+      "language_load": "none",
+      "needs_translation": false,
+      "pair": "Q-P01v",
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    }
+  ]
+}

@@ -2,7 +2,8 @@
 
 from fastapi import APIRouter
 
-from app.content.loader import load_skills
+from app.content.loader import get_content
+from app.routers.skills import public_skills
 from app.schemas import TeacherClassResponse, TeacherStudent
 
 router = APIRouter(tags=["teacher"])
@@ -16,7 +17,7 @@ def get_teacher_class() -> TeacherClassResponse:
         TeacherClassResponse: Skills and mastery percentages for demo students.
     """
     return TeacherClassResponse(
-        skills=load_skills(),
+        skills=public_skills(get_content()),
         students=[
             TeacherStudent(
                 id="demo-ada",

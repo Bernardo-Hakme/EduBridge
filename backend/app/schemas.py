@@ -16,14 +16,19 @@ class Skill(BaseModel):
 
     id: str
     name: str
-    description: str
-    domain: str
+    strand: str
+    nl_domain: str
+    year_intro: int
+    band: int
+    keystone: bool
+    active: bool
     prerequisites: list[str]
 
 
 class SkillsResponse(BaseModel):
-    """Response containing all versioned skill definitions."""
+    """Response containing the versioned skill graph."""
 
+    content_version: str
     skills: list[Skill]
 
 

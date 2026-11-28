@@ -1,0 +1,2505 @@
+{
+ "meta": {
+  "version": "0.1-seed",
+  "scope": "mathematics, school years 1-10",
+  "year_convention": "year 1 ~ age 6-7 = German Klasse 1 = US grade 1 = Dutch groep 3. Dutch groep = year + 2; Dutch VO leerjaar = year - 6.",
+  "bands": [
+   {
+    "band": 1,
+    "years": "1-2",
+    "age": "6-8",
+    "tier": "mvp"
+   },
+   {
+    "band": 2,
+    "years": "3-4",
+    "age": "8-10",
+    "tier": "mvp"
+   },
+   {
+    "band": 3,
+    "years": "5-6",
+    "age": "10-12",
+    "tier": "mvp"
+   },
+   {
+    "band": 4,
+    "years": "7-8",
+    "age": "12-14",
+    "tier": "stretch"
+   },
+   {
+    "band": 5,
+    "years": "9-10",
+    "age": "14-16",
+    "tier": "stretch"
+   }
+  ],
+  "placement_rule": "Never place by age. Start the adaptive run one band below the child's age band and move down on failure; refugee children with interrupted schooling can have gaps that sit several years below age.",
+  "design_requirements": [
+   "Fluency items (fluency=true) are UNTIMED by default; offer timing only as an opt-in for teachers.",
+   "Items with language_load 'none' need no translation; items with 'low'/'high' need UI translation and audio; pair verbal/non-verbal items (field 'pair') to separate language barrier from maths gap.",
+   "Accept both ',' and '.' as decimal separator; offer a numeral-style toggle (e.g. Western / Eastern Arabic digits).",
+   "Collect the minimum data: pseudonymous student ID, no names or origin required for the maths result.",
+   "Frame results as 'next steps', not scores."
+  ],
+  "note": "Hand-drafted seed. Skill graph and item bank need review by a maths teacher and alignment to the target curriculum (NL referentiekader / Bavarian LehrplanPLUS / etc.) before real use."
+ },
+ "misconceptions": [
+  {
+   "id": "SMALLER_FROM_LARGER",
+   "description": "Subtracts the smaller digit from the larger in each column, ignoring order."
+  },
+  {
+   "id": "NO_REDUCE_AFTER_BORROW",
+   "description": "Borrows into the ones but forgets to reduce the tens."
+  },
+  {
+   "id": "OPERATION_CONFUSION",
+   "description": "Picks the wrong operation (adds instead of divides/multiplies, etc.)."
+  },
+  {
+   "id": "DIGIT_VALUE_AS_FACE",
+   "description": "Reads a digit's face value instead of its place value."
+  },
+  {
+   "id": "PLACE_VALUE_SLIP",
+   "description": "Off by a power of ten (place value or unit conversion)."
+  },
+  {
+   "id": "BIGGER_DENOM_BIGGER_FRAC",
+   "description": "Thinks a larger denominator means a larger fraction."
+  },
+  {
+   "id": "WHOLE_NUMBER_BIAS",
+   "description": "Compares fraction/decimal parts as if they were whole numbers."
+  },
+  {
+   "id": "ADD_NUM_ADD_DEN",
+   "description": "Adds numerators and denominators separately (1/2+1/3=2/5)."
+  },
+  {
+   "id": "ADD_NUM_MULT_DEN",
+   "description": "Adds numerators, multiplies denominators."
+  },
+  {
+   "id": "ADD_INSTEAD_OF_MULTIPLY_FRAC",
+   "description": "Adds fractions when asked to multiply them."
+  },
+  {
+   "id": "MULTIPLY_INSTEAD_OF_DIVIDE_FRAC",
+   "description": "Multiplies when asked how many fit (division of fractions)."
+  },
+  {
+   "id": "RECIPROCAL_ERROR",
+   "description": "Inverts the wrong fraction / mixes up the reciprocal step."
+  },
+  {
+   "id": "PERCENT_AS_NUMBER",
+   "description": "Treats the percent value as a plain amount (25% of 80 = 25)."
+  },
+  {
+   "id": "DIVIDES_BY_PERCENT_NUMBER",
+   "description": "Divides by the percent number (80 / 25)."
+  },
+  {
+   "id": "SUBTRACTS_PERCENT",
+   "description": "Subtracts the percent number from the amount."
+  },
+  {
+   "id": "SYMMETRIC_PERCENT_FALLACY",
+   "description": "Believes +20% then -20% returns to the original value."
+  },
+  {
+   "id": "ADDITIVE_NOT_MULTIPLICATIVE",
+   "description": "Uses additive reasoning in a proportional situation."
+  },
+  {
+   "id": "FORGOT_UNIT_RATE",
+   "description": "Multiplies by the target quantity without first finding the unit rate."
+  },
+  {
+   "id": "EQUALS_AS_OPERATOR",
+   "description": "Reads '=' as 'the answer comes next', not as 'same value on both sides'."
+  },
+  {
+   "id": "ADDS_ALL_NUMBERS",
+   "description": "Adds every number in the problem."
+  },
+  {
+   "id": "SUBTRACTS_ALL_NUMBERS",
+   "description": "Subtracts every number in the problem."
+  },
+  {
+   "id": "REVERSAL_ERROR",
+   "description": "Swaps the quantities when translating words to an expression."
+  },
+  {
+   "id": "CONJOINING_UNLIKE_TERMS",
+   "description": "Combines unlike terms (2n+5 = 7n)."
+  },
+  {
+   "id": "DISTRIBUTE_FIRST_TERM_ONLY",
+   "description": "Applies the distributive law to the first term only."
+  },
+  {
+   "id": "FRESHMAN_DREAM",
+   "description": "Squares a binomial term by term ((x+3)^2 = x^2+9)."
+  },
+  {
+   "id": "STOPPED_BEFORE_DIVIDING",
+   "description": "Isolates the variable term but forgets the final division."
+  },
+  {
+   "id": "SIGN_ERROR_ON_TRANSPOSE",
+   "description": "Moves a term across '=' without changing its sign."
+  },
+  {
+   "id": "IGNORES_SIGNS",
+   "description": "Works with magnitudes only and drops negative signs."
+  },
+  {
+   "id": "LEFT_TO_RIGHT_ORDER",
+   "description": "Evaluates strictly left to right, ignoring operation precedence."
+  },
+  {
+   "id": "LCM_GCD_CONFUSION",
+   "description": "Confuses LCM with GCD or with the plain product."
+  },
+  {
+   "id": "EXPONENT_AS_MULTIPLY",
+   "description": "Reads 2^3 as 2x3."
+  },
+  {
+   "id": "AREA_PERIMETER_CONFUSION",
+   "description": "Confuses area with perimeter."
+  },
+  {
+   "id": "FORGOT_HALF",
+   "description": "Forgets the factor 1/2 in triangle area."
+  },
+  {
+   "id": "ADDS_DIMENSIONS",
+   "description": "Adds the given lengths instead of combining them correctly."
+  },
+  {
+   "id": "FORGOT_SQRT",
+   "description": "Stops at a^2+b^2 without taking the square root."
+  },
+  {
+   "id": "ADDS_LEGS",
+   "description": "Adds the legs instead of using Pythagoras."
+  },
+  {
+   "id": "SURFACE_FOR_VOLUME",
+   "description": "Computes surface area when volume is asked."
+  },
+  {
+   "id": "MEDIAN_NOT_SORTED",
+   "description": "Takes the middle element without ordering the data."
+  },
+  {
+   "id": "MEAN_FOR_MEDIAN",
+   "description": "Gives the mean when asked for the median."
+  },
+  {
+   "id": "PART_TO_PART_AS_PROB",
+   "description": "Uses part:part odds as the probability."
+  },
+  {
+   "id": "EQUIPROBABILITY_BIAS",
+   "description": "Assumes all outcomes equally likely (1/2) regardless of counts."
+  },
+  {
+   "id": "SLOPE_INVERTED",
+   "description": "Inverts rise/run."
+  },
+  {
+   "id": "SLOPE_RISE_ONLY",
+   "description": "Gives only the vertical change as the slope."
+  },
+  {
+   "id": "OFF_BY_ONE_COUNT",
+   "description": "Skips or double-counts an object when counting."
+  },
+  {
+   "id": "ROUNDING_CASCADE",
+   "description": "Rounds the tens up, then rounds the result up again."
+  },
+  {
+   "id": "FORGOT_CARRY",
+   "description": "Forgets to carry in column addition."
+  },
+  {
+   "id": "PARTIAL_PRODUCT_ONLY",
+   "description": "Multiplies by the ones digit only."
+  },
+  {
+   "id": "NO_PLACE_SHIFT",
+   "description": "Does not shift the second partial product one place left."
+  },
+  {
+   "id": "NEGATIVE_MAGNITUDE_BIAS",
+   "description": "Thinks -7 is larger than -2 because 7 > 2."
+  },
+  {
+   "id": "PART_TO_PART_FRACTION",
+   "description": "Names a fraction as shaded:unshaded instead of shaded:whole."
+  },
+  {
+   "id": "DECIMAL_ALIGN_ERROR",
+   "description": "Does not align decimal places when adding."
+  },
+  {
+   "id": "ANGLE_SUM_ERROR",
+   "description": "Gets the triangle angle sum wrong (adds the angles, or subtracts only one)."
+  },
+  {
+   "id": "AXES_SWAPPED",
+   "description": "Swaps x and y when reading a coordinate."
+  },
+  {
+   "id": "READS_ONE_VALUE",
+   "description": "Reads a single value from a chart instead of comparing two."
+  },
+  {
+   "id": "INVERSE_OPERATION_ERROR",
+   "description": "Applies the same operation instead of the inverse to find the unknown."
+  },
+  {
+   "id": "CHECKS_ONE_EQUATION",
+   "description": "Checks a solution against only one of the two equations."
+  },
+  {
+   "id": "ONLY_POSITIVE_ROOT",
+   "description": "Gives only the positive root of x^2 = c."
+  },
+  {
+   "id": "INEQUALITY_NOT_FLIPPED",
+   "description": "Forgets to flip the inequality when dividing by a negative."
+  },
+  {
+   "id": "ADD_INSTEAD_OF_MULTIPLY_PROB",
+   "description": "Adds probabilities of independent events instead of multiplying."
+  },
+  {
+   "id": "UNORDERED_OUTCOMES",
+   "description": "Counts HT and TH as one outcome."
+  },
+  {
+   "id": "SIN_COS_CONFUSION",
+   "description": "Uses cosine where sine is needed (or vice versa)."
+  },
+  {
+   "id": "RATIO_INVERTED",
+   "description": "Divides by the trig ratio instead of multiplying."
+  },
+  {
+   "id": "DIRECT_FOR_INVERSE",
+   "description": "Treats an inverse relationship as direct proportion."
+  },
+  {
+   "id": "SQUARE_AS_DOUBLE",
+   "description": "Reads x^2 as 2x."
+  }
+ ],
+ "skills": [
+  {
+   "id": "N01",
+   "name": "Counting and cardinality to 20",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 1,
+   "prereqs": [],
+   "keystone": false,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "N02",
+   "name": "Place value to 100 (tens and ones)",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 1,
+   "prereqs": [
+    "N01"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "N03",
+   "name": "Add/subtract within 20, fact fluency",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 1,
+   "prereqs": [
+    "N01"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "N04",
+   "name": "Add/subtract within 100 with regrouping",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 2,
+   "prereqs": [
+    "N02",
+    "N03"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "N05",
+   "name": "Multiplication concept and tables to 10x10",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 2,
+   "prereqs": [
+    "N03"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "N06",
+   "name": "Division as sharing/grouping, fact families",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 3,
+   "prereqs": [
+    "N05"
+   ],
+   "keystone": true,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "N07",
+   "name": "Place value to 1,000,000 and rounding",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 3,
+   "prereqs": [
+    "N02"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "N08",
+   "name": "Multi-digit addition and subtraction",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 3,
+   "prereqs": [
+    "N04",
+    "N07"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "N09",
+   "name": "Multi-digit multiplication",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 4,
+   "prereqs": [
+    "N05",
+    "N07"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "N10",
+   "name": "Long division, remainders",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 4,
+   "prereqs": [
+    "N06",
+    "N09"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "N11",
+   "name": "Order of operations, mental strategies",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 5,
+   "prereqs": [
+    "N08",
+    "N09"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "N12",
+   "name": "Negative numbers on the number line",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 5,
+   "prereqs": [
+    "N08"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "N13",
+   "name": "Integer operations",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 6,
+   "prereqs": [
+    "N12"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "N14",
+   "name": "Factors, multiples, primes, GCD/LCM",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 5,
+   "prereqs": [
+    "N05",
+    "N06"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "N15",
+   "name": "Powers, roots, scientific notation",
+   "strand": "number",
+   "nl_domain": "Getallen",
+   "year_intro": 7,
+   "prereqs": [
+    "N09",
+    "N13"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "F01",
+   "name": "Unit fractions and equal partitioning",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 3,
+   "prereqs": [
+    "N06"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "F02",
+   "name": "Fractions on the number line, equivalence",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 3,
+   "prereqs": [
+    "F01"
+   ],
+   "keystone": true,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "F03",
+   "name": "Compare and order fractions",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 4,
+   "prereqs": [
+    "F02"
+   ],
+   "keystone": true,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "F04",
+   "name": "Add/subtract fractions (like and unlike denominators)",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 5,
+   "prereqs": [
+    "F02",
+    "N14"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "F05",
+   "name": "Multiply and divide fractions",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 6,
+   "prereqs": [
+    "F04",
+    "N09",
+    "N10"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "F06",
+   "name": "Decimal notation (tenths, hundredths)",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 4,
+   "prereqs": [
+    "N07",
+    "F02"
+   ],
+   "keystone": true,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "F07",
+   "name": "Decimal operations",
+   "strand": "fractions",
+   "nl_domain": "Getallen",
+   "year_intro": 5,
+   "prereqs": [
+    "F06",
+    "N09",
+    "N10"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "F08",
+   "name": "Percent concept and basic percent of an amount",
+   "strand": "fractions",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 5,
+   "prereqs": [
+    "F02",
+    "F06"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "F09",
+   "name": "Percent change, discounts, interest",
+   "strand": "fractions",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 7,
+   "prereqs": [
+    "F08",
+    "R02"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "R01",
+   "name": "Multiplicative reasoning, ratio tables",
+   "strand": "ratio",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 5,
+   "prereqs": [
+    "N05",
+    "F02"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "R02",
+   "name": "Proportional relationships, unit rate / rule of three",
+   "strand": "ratio",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 6,
+   "prereqs": [
+    "R01",
+    "F05"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "R03",
+   "name": "Rates and unit conversion",
+   "strand": "ratio",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 6,
+   "prereqs": [
+    "R01",
+    "G02"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "R04",
+   "name": "Direct vs inverse proportion",
+   "strand": "ratio",
+   "nl_domain": "Verhoudingen",
+   "year_intro": 8,
+   "prereqs": [
+    "R02"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "A01",
+   "name": "Patterns, number sentences, '=' as equivalence",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 1,
+   "prereqs": [
+    "N03"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "A02",
+   "name": "Unknown in an equation (missing number)",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 3,
+   "prereqs": [
+    "A01",
+    "N06"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "A03",
+   "name": "Variables and expressions (write, evaluate)",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 6,
+   "prereqs": [
+    "A02",
+    "N11"
+   ],
+   "keystone": true,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "A04",
+   "name": "Simplify expressions, distributive law",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 7,
+   "prereqs": [
+    "A03",
+    "N13"
+   ],
+   "keystone": true,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "A05",
+   "name": "Linear equations in one variable",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 7,
+   "prereqs": [
+    "A04",
+    "N13",
+    "F05"
+   ],
+   "keystone": true,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "A06",
+   "name": "Linear functions, slope, graphs",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 8,
+   "prereqs": [
+    "A05",
+    "G06"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "A07",
+   "name": "Systems of linear equations",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 8,
+   "prereqs": [
+    "A06"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "A08",
+   "name": "Expanding and factorising quadratics",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 9,
+   "prereqs": [
+    "A04"
+   ],
+   "keystone": false,
+   "band": 5,
+   "tier": "stretch"
+  },
+  {
+   "id": "A09",
+   "name": "Quadratic equations",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 9,
+   "prereqs": [
+    "A08",
+    "N15"
+   ],
+   "keystone": false,
+   "band": 5,
+   "tier": "stretch"
+  },
+  {
+   "id": "A10",
+   "name": "Inequalities",
+   "strand": "algebra",
+   "nl_domain": "Verbanden",
+   "year_intro": 8,
+   "prereqs": [
+    "A05"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "G01",
+   "name": "2D/3D shapes and their properties",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 1,
+   "prereqs": [],
+   "keystone": false,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "G02",
+   "name": "Measurement: length, mass, time, money, unit conversion",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 2,
+   "prereqs": [
+    "N04"
+   ],
+   "keystone": false,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "G03",
+   "name": "Perimeter and area of rectangles",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 3,
+   "prereqs": [
+    "N05",
+    "G01"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "G04",
+   "name": "Angles and angle sums",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 4,
+   "prereqs": [
+    "G01"
+   ],
+   "keystone": false,
+   "band": 2,
+   "tier": "mvp"
+  },
+  {
+   "id": "G05",
+   "name": "Area of triangles, parallelograms, circles",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 6,
+   "prereqs": [
+    "G03",
+    "F07"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "G06",
+   "name": "Coordinate plane",
+   "strand": "geometry",
+   "nl_domain": "Verbanden",
+   "year_intro": 5,
+   "prereqs": [
+    "N07"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "G07",
+   "name": "Volume and surface area",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 6,
+   "prereqs": [
+    "G03",
+    "N09"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "G08",
+   "name": "Pythagorean theorem",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 8,
+   "prereqs": [
+    "N15",
+    "G05"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "G09",
+   "name": "Similarity, scale, congruence",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 7,
+   "prereqs": [
+    "R02",
+    "G04"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "G10",
+   "name": "Basic trigonometry",
+   "strand": "geometry",
+   "nl_domain": "Meten en Meetkunde",
+   "year_intro": 9,
+   "prereqs": [
+    "G08",
+    "G09"
+   ],
+   "keystone": false,
+   "band": 5,
+   "tier": "stretch"
+  },
+  {
+   "id": "D01",
+   "name": "Reading tables and charts",
+   "strand": "data",
+   "nl_domain": "Verbanden",
+   "year_intro": 2,
+   "prereqs": [
+    "N04"
+   ],
+   "keystone": false,
+   "band": 1,
+   "tier": "mvp"
+  },
+  {
+   "id": "D02",
+   "name": "Mean, median, mode, range",
+   "strand": "data",
+   "nl_domain": "Verbanden",
+   "year_intro": 5,
+   "prereqs": [
+    "N10",
+    "D01"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "D03",
+   "name": "Basic probability",
+   "strand": "data",
+   "nl_domain": "Verbanden",
+   "year_intro": 6,
+   "prereqs": [
+    "F02",
+    "F08"
+   ],
+   "keystone": false,
+   "band": 3,
+   "tier": "mvp"
+  },
+  {
+   "id": "D04",
+   "name": "Compound probability, counting",
+   "strand": "data",
+   "nl_domain": "Verbanden",
+   "year_intro": 8,
+   "prereqs": [
+    "D03",
+    "F05"
+   ],
+   "keystone": false,
+   "band": 4,
+   "tier": "stretch"
+  },
+  {
+   "id": "P01",
+   "name": "Translating word problems into math (cross-cutting)",
+   "strand": "meta",
+   "nl_domain": "Getallen",
+   "year_intro": 1,
+   "prereqs": [
+    "N03"
+   ],
+   "keystone": true,
+   "band": 1,
+   "tier": "mvp"
+  }
+ ],
+ "items": [
+  {
+   "id": "Q-N02",
+   "skill": "N02",
+   "type": "mc",
+   "stem": "In the number 4,705, what is the value of the digit 7?",
+   "options": [
+    {
+     "text": "700",
+     "misconception": null
+    },
+    {
+     "text": "7",
+     "misconception": "DIGIT_VALUE_AS_FACE"
+    },
+    {
+     "text": "70",
+     "misconception": "PLACE_VALUE_SLIP"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 1,
+   "anchor": true,
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N03",
+   "skill": "N03",
+   "type": "mc",
+   "stem": "7 + 8 = ?  (answer within 5 seconds)",
+   "options": [
+    {
+     "text": "15",
+     "misconception": null
+    },
+    {
+     "text": "14",
+     "misconception": null
+    },
+    {
+     "text": "16",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 1,
+   "anchor": true,
+   "fluency": true,
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N04",
+   "skill": "N04",
+   "type": "mc",
+   "stem": "62 - 38 = ?",
+   "options": [
+    {
+     "text": "24",
+     "misconception": null
+    },
+    {
+     "text": "36",
+     "misconception": "SMALLER_FROM_LARGER"
+    },
+    {
+     "text": "34",
+     "misconception": "NO_REDUCE_AFTER_BORROW"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "band": 1,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N05",
+   "skill": "N05",
+   "type": "mc",
+   "stem": "7 x 8 = ?  (answer within 5 seconds)",
+   "options": [
+    {
+     "text": "56",
+     "misconception": null
+    },
+    {
+     "text": "54",
+     "misconception": null
+    },
+    {
+     "text": "15",
+     "misconception": "OPERATION_CONFUSION"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "fluency": true,
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N10",
+   "skill": "N10",
+   "type": "mc",
+   "stem": "156 / 12 = ?",
+   "options": [
+    {
+     "text": "13",
+     "misconception": null
+    },
+    {
+     "text": "168",
+     "misconception": "OPERATION_CONFUSION"
+    },
+    {
+     "text": "103",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N11",
+   "skill": "N11",
+   "type": "mc",
+   "stem": "3 + 4 x 2 = ?",
+   "options": [
+    {
+     "text": "11",
+     "misconception": null
+    },
+    {
+     "text": "14",
+     "misconception": "LEFT_TO_RIGHT_ORDER"
+    },
+    {
+     "text": "24",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N13",
+   "skill": "N13",
+   "type": "mc",
+   "stem": "-3 - 5 = ?",
+   "options": [
+    {
+     "text": "-8",
+     "misconception": null
+    },
+    {
+     "text": "2",
+     "misconception": "IGNORES_SIGNS"
+    },
+    {
+     "text": "8",
+     "misconception": "IGNORES_SIGNS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 3,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N14",
+   "skill": "N14",
+   "type": "mc",
+   "stem": "What is the smallest number that both 4 and 6 divide into?",
+   "options": [
+    {
+     "text": "12",
+     "misconception": null
+    },
+    {
+     "text": "24",
+     "misconception": "LCM_GCD_CONFUSION"
+    },
+    {
+     "text": "2",
+     "misconception": "LCM_GCD_CONFUSION"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N15",
+   "skill": "N15",
+   "type": "mc",
+   "stem": "2^3 = ?",
+   "options": [
+    {
+     "text": "8",
+     "misconception": null
+    },
+    {
+     "text": "6",
+     "misconception": "EXPONENT_AS_MULTIPLY"
+    },
+    {
+     "text": "9",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 4,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-F02",
+   "skill": "F02",
+   "type": "mc",
+   "stem": "Which is larger: 1/3 or 1/5?",
+   "options": [
+    {
+     "text": "1/3",
+     "misconception": null
+    },
+    {
+     "text": "1/5",
+     "misconception": "BIGGER_DENOM_BIGGER_FRAC"
+    },
+    {
+     "text": "They are equal",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F03",
+   "skill": "F03",
+   "type": "mc",
+   "stem": "Which is larger: 3/4 or 5/8?",
+   "options": [
+    {
+     "text": "3/4",
+     "misconception": null
+    },
+    {
+     "text": "5/8",
+     "misconception": "WHOLE_NUMBER_BIAS"
+    },
+    {
+     "text": "They are equal",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F04",
+   "skill": "F04",
+   "type": "mc",
+   "stem": "1/2 + 1/3 = ?",
+   "options": [
+    {
+     "text": "5/6",
+     "misconception": null
+    },
+    {
+     "text": "2/5",
+     "misconception": "ADD_NUM_ADD_DEN"
+    },
+    {
+     "text": "2/6",
+     "misconception": "ADD_NUM_MULT_DEN"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 3,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-F05a",
+   "skill": "F05",
+   "type": "mc",
+   "stem": "2/3 x 3/4 = ?",
+   "options": [
+    {
+     "text": "1/2",
+     "misconception": null
+    },
+    {
+     "text": "17/12",
+     "misconception": "ADD_INSTEAD_OF_MULTIPLY_FRAC"
+    },
+    {
+     "text": "8/9",
+     "misconception": "RECIPROCAL_ERROR"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 3,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-F05b",
+   "skill": "F05",
+   "type": "mc",
+   "stem": "How many quarters fit into one half? (1/2 / 1/4)",
+   "options": [
+    {
+     "text": "2",
+     "misconception": null
+    },
+    {
+     "text": "1/8",
+     "misconception": "MULTIPLY_INSTEAD_OF_DIVIDE_FRAC"
+    },
+    {
+     "text": "1/4",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F06",
+   "skill": "F06",
+   "type": "mc",
+   "stem": "Which is larger: 0.3 or 0.25?",
+   "options": [
+    {
+     "text": "0.3",
+     "misconception": null
+    },
+    {
+     "text": "0.25",
+     "misconception": "WHOLE_NUMBER_BIAS"
+    },
+    {
+     "text": "They are equal",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F08",
+   "skill": "F08",
+   "type": "mc",
+   "stem": "What is 25% of 80?",
+   "options": [
+    {
+     "text": "20",
+     "misconception": null
+    },
+    {
+     "text": "25",
+     "misconception": "PERCENT_AS_NUMBER"
+    },
+    {
+     "text": "3.2",
+     "misconception": "DIVIDES_BY_PERCENT_NUMBER"
+    },
+    {
+     "text": "55",
+     "misconception": "SUBTRACTS_PERCENT"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F09",
+   "skill": "F09",
+   "type": "mc",
+   "stem": "A price of 50 EUR goes up 20%, then down 20%. What is the final price?",
+   "options": [
+    {
+     "text": "48 EUR",
+     "misconception": null
+    },
+    {
+     "text": "50 EUR",
+     "misconception": "SYMMETRIC_PERCENT_FALLACY"
+    },
+    {
+     "text": "40 EUR",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-R01",
+   "skill": "R01",
+   "type": "mc",
+   "stem": "A recipe uses 2 cups of flour for 3 people. How many cups for 9 people?",
+   "options": [
+    {
+     "text": "6",
+     "misconception": null
+    },
+    {
+     "text": "8",
+     "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+    },
+    {
+     "text": "11",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 3,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-R02",
+   "skill": "R02",
+   "type": "mc",
+   "stem": "3 notebooks cost 4.50 EUR. How much do 7 notebooks cost?",
+   "options": [
+    {
+     "text": "10.50 EUR",
+     "misconception": null
+    },
+    {
+     "text": "8.50 EUR",
+     "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+    },
+    {
+     "text": "31.50 EUR",
+     "misconception": "FORGOT_UNIT_RATE"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A01",
+   "skill": "A01",
+   "type": "mc",
+   "stem": "8 + 4 = [ ] + 5.  What number goes in the box?",
+   "options": [
+    {
+     "text": "7",
+     "misconception": null
+    },
+    {
+     "text": "12",
+     "misconception": "EQUALS_AS_OPERATOR"
+    },
+    {
+     "text": "17",
+     "misconception": "ADDS_ALL_NUMBERS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A03",
+   "skill": "A03",
+   "type": "mc",
+   "stem": "Which expression means '5 more than twice a number n'?",
+   "options": [
+    {
+     "text": "2n + 5",
+     "misconception": null
+    },
+    {
+     "text": "5n + 2",
+     "misconception": "REVERSAL_ERROR"
+    },
+    {
+     "text": "7n",
+     "misconception": "CONJOINING_UNLIKE_TERMS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A04",
+   "skill": "A04",
+   "type": "mc",
+   "stem": "Simplify 3(x + 4).",
+   "options": [
+    {
+     "text": "3x + 12",
+     "misconception": null
+    },
+    {
+     "text": "3x + 4",
+     "misconception": "DISTRIBUTE_FIRST_TERM_ONLY"
+    },
+    {
+     "text": "7x",
+     "misconception": "CONJOINING_UNLIKE_TERMS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": true,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A05",
+   "skill": "A05",
+   "type": "mc",
+   "stem": "Solve 2x + 5 = 17.",
+   "options": [
+    {
+     "text": "x = 6",
+     "misconception": null
+    },
+    {
+     "text": "x = 12",
+     "misconception": "STOPPED_BEFORE_DIVIDING"
+    },
+    {
+     "text": "x = 11",
+     "misconception": "SIGN_ERROR_ON_TRANSPOSE"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": true,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A06",
+   "skill": "A06",
+   "type": "mc",
+   "stem": "What is the slope of the line through (1, 2) and (3, 6)?",
+   "options": [
+    {
+     "text": "2",
+     "misconception": null
+    },
+    {
+     "text": "1/2",
+     "misconception": "SLOPE_INVERTED"
+    },
+    {
+     "text": "4",
+     "misconception": "SLOPE_RISE_ONLY"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A08",
+   "skill": "A08",
+   "type": "mc",
+   "stem": "Expand (x + 3)^2.",
+   "options": [
+    {
+     "text": "x^2 + 6x + 9",
+     "misconception": null
+    },
+    {
+     "text": "x^2 + 9",
+     "misconception": "FRESHMAN_DREAM"
+    },
+    {
+     "text": "x^2 + 6",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 5,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G02",
+   "skill": "G02",
+   "type": "mc",
+   "stem": "2.5 m = ? cm",
+   "options": [
+    {
+     "text": "250",
+     "misconception": null
+    },
+    {
+     "text": "25",
+     "misconception": "PLACE_VALUE_SLIP"
+    },
+    {
+     "text": "2500",
+     "misconception": "PLACE_VALUE_SLIP"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": false,
+   "band": 1,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-G03",
+   "skill": "G03",
+   "type": "mc",
+   "stem": "A rectangle is 6 cm by 4 cm. What is its perimeter?",
+   "options": [
+    {
+     "text": "20 cm",
+     "misconception": null
+    },
+    {
+     "text": "24 cm",
+     "misconception": "AREA_PERIMETER_CONFUSION"
+    },
+    {
+     "text": "10 cm",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G05",
+   "skill": "G05",
+   "type": "mc",
+   "stem": "A triangle has base 10 cm and height 6 cm. What is its area?",
+   "options": [
+    {
+     "text": "30 cm2",
+     "misconception": null
+    },
+    {
+     "text": "60 cm2",
+     "misconception": "FORGOT_HALF"
+    },
+    {
+     "text": "16 cm2",
+     "misconception": "ADDS_DIMENSIONS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G07",
+   "skill": "G07",
+   "type": "mc",
+   "stem": "A box is 2 cm x 3 cm x 4 cm. What is its volume?",
+   "options": [
+    {
+     "text": "24 cm3",
+     "misconception": null
+    },
+    {
+     "text": "52 cm3",
+     "misconception": "SURFACE_FOR_VOLUME"
+    },
+    {
+     "text": "9 cm3",
+     "misconception": "ADDS_DIMENSIONS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G08",
+   "skill": "G08",
+   "type": "mc",
+   "stem": "A right triangle has legs 3 and 4. How long is the hypotenuse?",
+   "options": [
+    {
+     "text": "5",
+     "misconception": null
+    },
+    {
+     "text": "7",
+     "misconception": "ADDS_LEGS"
+    },
+    {
+     "text": "25",
+     "misconception": "FORGOT_SQRT"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-D02",
+   "skill": "D02",
+   "type": "mc",
+   "stem": "What is the median of 7, 2, 9, 3, 5?",
+   "options": [
+    {
+     "text": "5",
+     "misconception": null
+    },
+    {
+     "text": "9",
+     "misconception": "MEDIAN_NOT_SORTED"
+    },
+    {
+     "text": "5.2",
+     "misconception": "MEAN_FOR_MEDIAN"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-D03",
+   "skill": "D03",
+   "type": "mc",
+   "stem": "A bag has 3 red and 5 blue marbles. What is the probability of drawing red?",
+   "options": [
+    {
+     "text": "3/8",
+     "misconception": null
+    },
+    {
+     "text": "3/5",
+     "misconception": "PART_TO_PART_AS_PROB"
+    },
+    {
+     "text": "1/2",
+     "misconception": "EQUIPROBABILITY_BIAS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N01",
+   "skill": "N01",
+   "type": "mc",
+   "stem": "How many dots are there?",
+   "options": [
+    {
+     "text": "7",
+     "misconception": null
+    },
+    {
+     "text": "6",
+     "misconception": "OFF_BY_ONE_COUNT"
+    },
+    {
+     "text": "8",
+     "misconception": "OFF_BY_ONE_COUNT"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 1,
+   "anchor": true,
+   "visual": {
+    "type": "dots",
+    "count": 7
+   },
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N06",
+   "skill": "N06",
+   "type": "mc",
+   "stem": "48 / 6 = ?",
+   "options": [
+    {
+     "text": "8",
+     "misconception": null
+    },
+    {
+     "text": "54",
+     "misconception": "OPERATION_CONFUSION"
+    },
+    {
+     "text": "288",
+     "misconception": "OPERATION_CONFUSION"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": false,
+   "band": 2,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N07",
+   "skill": "N07",
+   "type": "mc",
+   "stem": "Round 3,649 to the nearest hundred.",
+   "options": [
+    {
+     "text": "3,600",
+     "misconception": null
+    },
+    {
+     "text": "3,700",
+     "misconception": "ROUNDING_CASCADE"
+    },
+    {
+     "text": "4,000",
+     "misconception": "PLACE_VALUE_SLIP"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-N08",
+   "skill": "N08",
+   "type": "mc",
+   "stem": "457 + 285 = ?",
+   "options": [
+    {
+     "text": "742",
+     "misconception": null
+    },
+    {
+     "text": "632",
+     "misconception": "FORGOT_CARRY"
+    },
+    {
+     "text": "732",
+     "misconception": "FORGOT_CARRY"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N09",
+   "skill": "N09",
+   "type": "mc",
+   "stem": "23 x 14 = ?",
+   "options": [
+    {
+     "text": "322",
+     "misconception": null
+    },
+    {
+     "text": "92",
+     "misconception": "PARTIAL_PRODUCT_ONLY"
+    },
+    {
+     "text": "115",
+     "misconception": "NO_PLACE_SHIFT"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-N12",
+   "skill": "N12",
+   "type": "mc",
+   "stem": "Which number is smaller: -7 or -2?",
+   "options": [
+    {
+     "text": "-7",
+     "misconception": null
+    },
+    {
+     "text": "-2",
+     "misconception": "NEGATIVE_MAGNITUDE_BIAS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F01",
+   "skill": "F01",
+   "type": "mc",
+   "stem": "What fraction of the shape is shaded?",
+   "options": [
+    {
+     "text": "1/4",
+     "misconception": null
+    },
+    {
+     "text": "1/3",
+     "misconception": "PART_TO_PART_FRACTION"
+    },
+    {
+     "text": "3/4",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "visual": {
+    "type": "parts",
+    "total": 4,
+    "shaded": 1
+   },
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-F07",
+   "skill": "F07",
+   "type": "mc",
+   "stem": "0.6 + 0.25 = ?",
+   "options": [
+    {
+     "text": "0.85",
+     "misconception": null
+    },
+    {
+     "text": "0.31",
+     "misconception": "DECIMAL_ALIGN_ERROR"
+    },
+    {
+     "text": "8.5",
+     "misconception": "PLACE_VALUE_SLIP"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 3,
+   "language_load": "none",
+   "needs_translation": false
+  },
+  {
+   "id": "Q-G01",
+   "skill": "G01",
+   "type": "mc",
+   "stem": "Which of these is a triangle?",
+   "options": [
+    {
+     "text": "The triangle (shown rotated)",
+     "misconception": null
+    },
+    {
+     "text": "The trapezoid",
+     "misconception": null
+    },
+    {
+     "text": "The circle",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 1,
+   "anchor": true,
+   "visual": {
+    "type": "shapes",
+    "options": [
+     "triangle_rotated",
+     "trapezoid",
+     "circle"
+    ]
+   },
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G04",
+   "skill": "G04",
+   "type": "mc",
+   "stem": "Two angles of a triangle are 50 and 60 degrees. What is the third angle?",
+   "options": [
+    {
+     "text": "70 degrees",
+     "misconception": null
+    },
+    {
+     "text": "110 degrees",
+     "misconception": "ANGLE_SUM_ERROR"
+    },
+    {
+     "text": "130 degrees",
+     "misconception": "ANGLE_SUM_ERROR"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G06",
+   "skill": "G06",
+   "type": "mc",
+   "stem": "Which point is (2, 5): 2 across, then 5 up?",
+   "options": [
+    {
+     "text": "A",
+     "misconception": null
+    },
+    {
+     "text": "B",
+     "misconception": "AXES_SWAPPED"
+    },
+    {
+     "text": "C",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "visual": {
+    "type": "grid",
+    "points": {
+     "A": [
+      2,
+      5
+     ],
+     "B": [
+      5,
+      2
+     ],
+     "C": [
+      2,
+      2
+     ]
+    }
+   },
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-D01",
+   "skill": "D01",
+   "type": "mc",
+   "stem": "How many more pears than bananas are there?",
+   "options": [
+    {
+     "text": "4",
+     "misconception": null
+    },
+    {
+     "text": "10",
+     "misconception": "OPERATION_CONFUSION"
+    },
+    {
+     "text": "7",
+     "misconception": "READS_ONE_VALUE"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "visual": {
+    "type": "bar_chart",
+    "data": {
+     "apples": 5,
+     "bananas": 3,
+     "pears": 7
+    }
+   },
+   "band": 1,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A02",
+   "skill": "A02",
+   "type": "mc",
+   "stem": "[ ] - 7 = 12.  What number goes in the box?",
+   "options": [
+    {
+     "text": "19",
+     "misconception": null
+    },
+    {
+     "text": "5",
+     "misconception": "INVERSE_OPERATION_ERROR"
+    },
+    {
+     "text": "84",
+     "misconception": null
+    }
+   ],
+   "correct": 0,
+   "difficulty": 3,
+   "anchor": false,
+   "band": 2,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-R03",
+   "skill": "R03",
+   "type": "mc",
+   "stem": "A car drives 90 km in 1.5 hours. What is its speed in km/h?",
+   "options": [
+    {
+     "text": "60",
+     "misconception": null
+    },
+    {
+     "text": "135",
+     "misconception": "OPERATION_CONFUSION"
+    },
+    {
+     "text": "91.5",
+     "misconception": "OPERATION_CONFUSION"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 3,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-R04",
+   "skill": "R04",
+   "type": "mc",
+   "stem": "4 workers finish a job in 6 days. How many days do 8 workers need (same speed)?",
+   "options": [
+    {
+     "text": "3",
+     "misconception": null
+    },
+    {
+     "text": "12",
+     "misconception": "DIRECT_FOR_INVERSE"
+    },
+    {
+     "text": "2",
+     "misconception": "ADDITIVE_NOT_MULTIPLICATIVE"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G09",
+   "skill": "G09",
+   "type": "mc",
+   "stem": "A map has scale 1:50,000. Two towns are 3 cm apart on the map. How far apart are they in real life?",
+   "options": [
+    {
+     "text": "1.5 km",
+     "misconception": null
+    },
+    {
+     "text": "15 km",
+     "misconception": "PLACE_VALUE_SLIP"
+    },
+    {
+     "text": "0.15 km",
+     "misconception": "PLACE_VALUE_SLIP"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A10",
+   "skill": "A10",
+   "type": "mc",
+   "stem": "Solve 3 - 2x > 7.",
+   "options": [
+    {
+     "text": "x < -2",
+     "misconception": null
+    },
+    {
+     "text": "x > -2",
+     "misconception": "INEQUALITY_NOT_FLIPPED"
+    },
+    {
+     "text": "x < 2",
+     "misconception": "IGNORES_SIGNS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 4,
+   "anchor": false,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A07",
+   "skill": "A07",
+   "type": "mc",
+   "stem": "x + y = 5 and x - y = 1.  Find x and y.",
+   "options": [
+    {
+     "text": "x = 3, y = 2",
+     "misconception": null
+    },
+    {
+     "text": "x = 2, y = 3",
+     "misconception": "CHECKS_ONE_EQUATION"
+    },
+    {
+     "text": "x = 1, y = 4",
+     "misconception": "CHECKS_ONE_EQUATION"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 5,
+   "anchor": false,
+   "band": 4,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-A09",
+   "skill": "A09",
+   "type": "mc",
+   "stem": "Solve x^2 = 9.",
+   "options": [
+    {
+     "text": "x = 3 or x = -3",
+     "misconception": null
+    },
+    {
+     "text": "x = 3 only",
+     "misconception": "ONLY_POSITIVE_ROOT"
+    },
+    {
+     "text": "x = 4.5",
+     "misconception": "SQUARE_AS_DOUBLE"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 5,
+   "anchor": false,
+   "band": 5,
+   "language_load": "low",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-D04",
+   "skill": "D04",
+   "type": "mc",
+   "stem": "Two fair coins are tossed. What is the probability of two heads?",
+   "options": [
+    {
+     "text": "1/4",
+     "misconception": null
+    },
+    {
+     "text": "1/2",
+     "misconception": "ADD_INSTEAD_OF_MULTIPLY_PROB"
+    },
+    {
+     "text": "1/3",
+     "misconception": "UNORDERED_OUTCOMES"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 5,
+   "anchor": false,
+   "band": 4,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-G10",
+   "skill": "G10",
+   "type": "mc",
+   "stem": "A right triangle has hypotenuse 10 and an angle of 30 degrees. How long is the side opposite that angle? (sin 30 = 0.5, cos 30 = 0.87)",
+   "options": [
+    {
+     "text": "5",
+     "misconception": null
+    },
+    {
+     "text": "8.7",
+     "misconception": "SIN_COS_CONFUSION"
+    },
+    {
+     "text": "20",
+     "misconception": "RATIO_INVERTED"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 5,
+   "anchor": false,
+   "band": 5,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-P01v",
+   "skill": "P01",
+   "type": "mc",
+   "stem": "Sam has 12 stickers. He gives 5 to Mia, then gets 3 more from Tom. How many stickers does Sam have now?",
+   "options": [
+    {
+     "text": "10",
+     "misconception": null
+    },
+    {
+     "text": "20",
+     "misconception": "ADDS_ALL_NUMBERS"
+    },
+    {
+     "text": "4",
+     "misconception": "SUBTRACTS_ALL_NUMBERS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": true,
+   "pair": "Q-P01n",
+   "band": 1,
+   "language_load": "high",
+   "needs_translation": true
+  },
+  {
+   "id": "Q-P01n",
+   "skill": "P01",
+   "type": "mc",
+   "stem": "12 - 5 + 3 = ?",
+   "options": [
+    {
+     "text": "10",
+     "misconception": null
+    },
+    {
+     "text": "20",
+     "misconception": "ADDS_ALL_NUMBERS"
+    },
+    {
+     "text": "4",
+     "misconception": "SUBTRACTS_ALL_NUMBERS"
+    }
+   ],
+   "correct": 0,
+   "difficulty": 2,
+   "anchor": false,
+   "pair": "Q-P01v",
+   "band": 1,
+   "language_load": "none",
+   "needs_translation": false
+  }
+ ]
+}

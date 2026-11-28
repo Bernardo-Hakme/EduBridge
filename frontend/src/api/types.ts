@@ -2,12 +2,17 @@
 export type Skill = {
   id: string
   name: string
-  description: string
-  domain: string
+  strand: string
+  nl_domain: string
+  year_intro: number
+  band: number
+  keystone: boolean
+  active: boolean
   prerequisites: string[]
 }
 
 export type SkillsResponse = {
+  content_version: string
   skills: Skill[]
 }
 

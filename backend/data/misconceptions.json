@@ -1,0 +1,260 @@
+{
+  "misconceptions": [
+    {
+      "id": "SMALLER_FROM_LARGER",
+      "description": "Subtracts the smaller digit from the larger in each column, ignoring order."
+    },
+    {
+      "id": "NO_REDUCE_AFTER_BORROW",
+      "description": "Borrows into the ones but forgets to reduce the tens."
+    },
+    {
+      "id": "OPERATION_CONFUSION",
+      "description": "Picks the wrong operation (adds instead of divides/multiplies, etc.)."
+    },
+    {
+      "id": "DIGIT_VALUE_AS_FACE",
+      "description": "Reads a digit's face value instead of its place value."
+    },
+    {
+      "id": "PLACE_VALUE_SLIP",
+      "description": "Off by a power of ten (place value or unit conversion)."
+    },
+    {
+      "id": "BIGGER_DENOM_BIGGER_FRAC",
+      "description": "Thinks a larger denominator means a larger fraction."
+    },
+    {
+      "id": "WHOLE_NUMBER_BIAS",
+      "description": "Compares fraction/decimal parts as if they were whole numbers."
+    },
+    {
+      "id": "ADD_NUM_ADD_DEN",
+      "description": "Adds numerators and denominators separately (1/2+1/3=2/5)."
+    },
+    {
+      "id": "ADD_NUM_MULT_DEN",
+      "description": "Adds numerators, multiplies denominators."
+    },
+    {
+      "id": "ADD_INSTEAD_OF_MULTIPLY_FRAC",
+      "description": "Adds fractions when asked to multiply them."
+    },
+    {
+      "id": "MULTIPLY_INSTEAD_OF_DIVIDE_FRAC",
+      "description": "Multiplies when asked how many fit (division of fractions)."
+    },
+    {
+      "id": "RECIPROCAL_ERROR",
+      "description": "Inverts the wrong fraction / mixes up the reciprocal step."
+    },
+    {
+      "id": "PERCENT_AS_NUMBER",
+      "description": "Treats the percent value as a plain amount (25% of 80 = 25)."
+    },
+    {
+      "id": "DIVIDES_BY_PERCENT_NUMBER",
+      "description": "Divides by the percent number (80 / 25)."
+    },
+    {
+      "id": "SUBTRACTS_PERCENT",
+      "description": "Subtracts the percent number from the amount."
+    },
+    {
+      "id": "SYMMETRIC_PERCENT_FALLACY",
+      "description": "Believes +20% then -20% returns to the original value."
+    },
+    {
+      "id": "ADDITIVE_NOT_MULTIPLICATIVE",
+      "description": "Uses additive reasoning in a proportional situation."
+    },
+    {
+      "id": "FORGOT_UNIT_RATE",
+      "description": "Multiplies by the target quantity without first finding the unit rate."
+    },
+    {
+      "id": "EQUALS_AS_OPERATOR",
+      "description": "Reads '=' as 'the answer comes next', not as 'same value on both sides'."
+    },
+    {
+      "id": "ADDS_ALL_NUMBERS",
+      "description": "Adds every number in the problem."
+    },
+    {
+      "id": "SUBTRACTS_ALL_NUMBERS",
+      "description": "Subtracts every number in the problem."
+    },
+    {
+      "id": "REVERSAL_ERROR",
+      "description": "Swaps the quantities when translating words to an expression."
+    },
+    {
+      "id": "CONJOINING_UNLIKE_TERMS",
+      "description": "Combines unlike terms (2n+5 = 7n)."
+    },
+    {
+      "id": "DISTRIBUTE_FIRST_TERM_ONLY",
+      "description": "Applies the distributive law to the first term only."
+    },
+    {
+      "id": "FRESHMAN_DREAM",
+      "description": "Squares a binomial term by term ((x+3)^2 = x^2+9)."
+    },
+    {
+      "id": "STOPPED_BEFORE_DIVIDING",
+      "description": "Isolates the variable term but forgets the final division."
+    },
+    {
+      "id": "SIGN_ERROR_ON_TRANSPOSE",
+      "description": "Moves a term across '=' without changing its sign."
+    },
+    {
+      "id": "IGNORES_SIGNS",
+      "description": "Works with magnitudes only and drops negative signs."
+    },
+    {
+      "id": "LEFT_TO_RIGHT_ORDER",
+      "description": "Evaluates strictly left to right, ignoring operation precedence."
+    },
+    {
+      "id": "LCM_GCD_CONFUSION",
+      "description": "Confuses LCM with GCD or with the plain product."
+    },
+    {
+      "id": "EXPONENT_AS_MULTIPLY",
+      "description": "Reads 2^3 as 2x3."
+    },
+    {
+      "id": "AREA_PERIMETER_CONFUSION",
+      "description": "Confuses area with perimeter."
+    },
+    {
+      "id": "FORGOT_HALF",
+      "description": "Forgets the factor 1/2 in triangle area."
+    },
+    {
+      "id": "ADDS_DIMENSIONS",
+      "description": "Adds the given lengths instead of combining them correctly."
+    },
+    {
+      "id": "FORGOT_SQRT",
+      "description": "Stops at a^2+b^2 without taking the square root."
+    },
+    {
+      "id": "ADDS_LEGS",
+      "description": "Adds the legs instead of using Pythagoras."
+    },
+    {
+      "id": "SURFACE_FOR_VOLUME",
+      "description": "Computes surface area when volume is asked."
+    },
+    {
+      "id": "MEDIAN_NOT_SORTED",
+      "description": "Takes the middle element without ordering the data."
+    },
+    {
+      "id": "MEAN_FOR_MEDIAN",
+      "description": "Gives the mean when asked for the median."
+    },
+    {
+      "id": "PART_TO_PART_AS_PROB",
+      "description": "Uses part:part odds as the probability."
+    },
+    {
+      "id": "EQUIPROBABILITY_BIAS",
+      "description": "Assumes all outcomes equally likely (1/2) regardless of counts."
+    },
+    {
+      "id": "SLOPE_INVERTED",
+      "description": "Inverts rise/run."
+    },
+    {
+      "id": "SLOPE_RISE_ONLY",
+      "description": "Gives only the vertical change as the slope."
+    },
+    {
+      "id": "OFF_BY_ONE_COUNT",
+      "description": "Skips or double-counts an object when counting."
+    },
+    {
+      "id": "ROUNDING_CASCADE",
+      "description": "Rounds the tens up, then rounds the result up again."
+    },
+    {
+      "id": "FORGOT_CARRY",
+      "description": "Forgets to carry in column addition."
+    },
+    {
+      "id": "PARTIAL_PRODUCT_ONLY",
+      "description": "Multiplies by the ones digit only."
+    },
+    {
+      "id": "NO_PLACE_SHIFT",
+      "description": "Does not shift the second partial product one place left."
+    },
+    {
+      "id": "NEGATIVE_MAGNITUDE_BIAS",
+      "description": "Thinks -7 is larger than -2 because 7 > 2."
+    },
+    {
+      "id": "PART_TO_PART_FRACTION",
+      "description": "Names a fraction as shaded:unshaded instead of shaded:whole."
+    },
+    {
+      "id": "DECIMAL_ALIGN_ERROR",
+      "description": "Does not align decimal places when adding."
+    },
+    {
+      "id": "ANGLE_SUM_ERROR",
+      "description": "Gets the triangle angle sum wrong (adds the angles, or subtracts only one)."
+    },
+    {
+      "id": "AXES_SWAPPED",
+      "description": "Swaps x and y when reading a coordinate."
+    },
+    {
+      "id": "READS_ONE_VALUE",
+      "description": "Reads a single value from a chart instead of comparing two."
+    },
+    {
+      "id": "INVERSE_OPERATION_ERROR",
+      "description": "Applies the same operation instead of the inverse to find the unknown."
+    },
+    {
+      "id": "CHECKS_ONE_EQUATION",
+      "description": "Checks a solution against only one of the two equations."
+    },
+    {
+      "id": "ONLY_POSITIVE_ROOT",
+      "description": "Gives only the positive root of x^2 = c."
+    },
+    {
+      "id": "INEQUALITY_NOT_FLIPPED",
+      "description": "Forgets to flip the inequality when dividing by a negative."
+    },
+    {
+      "id": "ADD_INSTEAD_OF_MULTIPLY_PROB",
+      "description": "Adds probabilities of independent events instead of multiplying."
+    },
+    {
+      "id": "UNORDERED_OUTCOMES",
+      "description": "Counts HT and TH as one outcome."
+    },
+    {
+      "id": "SIN_COS_CONFUSION",
+      "description": "Uses cosine where sine is needed (or vice versa)."
+    },
+    {
+      "id": "RATIO_INVERTED",
+      "description": "Divides by the trig ratio instead of multiplying."
+    },
+    {
+      "id": "DIRECT_FOR_INVERSE",
+      "description": "Treats an inverse relationship as direct proportion."
+    },
+    {
+      "id": "SQUARE_AS_DOUBLE",
+      "description": "Reads x^2 as 2x."
+    }
+  ]
+}

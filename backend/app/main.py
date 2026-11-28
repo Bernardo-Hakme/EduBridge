@@ -10,6 +10,7 @@ from starlette.exceptions import HTTPException
 from starlette.responses import Response
 from starlette.types import Scope
 
+from app.content.loader import get_content
 from app.db import create_db_and_tables
 from app.routers import health, sessions, skills, teacher
 
@@ -49,7 +50,8 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        """Create missing SQLModel tables before serving requests."""
+        """Validate content (fails loudly) and create missing tables."""
+        get_content()
         create_db_and_tables()
         yield
 

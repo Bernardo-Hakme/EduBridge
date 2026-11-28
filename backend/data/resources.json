@@ -1,0 +1,143 @@
+{
+  "note": "Only entries with verified: true are shown. Never add a URL that has not been opened and checked by a person.",
+  "resources": [
+    {
+      "skill_id": "N01",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Counting and cardinality to 20' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N02",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Place value to 100 (tens and ones)' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N03",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Add/subtract within 20, fact fluency' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N04",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Add/subtract within 100 with regrouping' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N05",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Multiplication concept and tables to 10x10' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N06",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Division as sharing/grouping, fact families' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N07",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Place value to 1,000,000 and rounding' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N08",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Multi-digit addition and subtraction' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N09",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Multi-digit multiplication' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N10",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Long division, remainders' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "N14",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Factors, multiples, primes, GCD/LCM' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F01",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Unit fractions and equal partitioning' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F02",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Fractions on the number line, equivalence' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F03",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Compare and order fractions' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F04",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Add/subtract fractions (like and unlike denominators)' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F05",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Multiply and divide fractions' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F06",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Decimal notation (tenths, hundredths)' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F07",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Decimal operations' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "F08",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Percent concept and basic percent of an amount' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "R01",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Multiplicative reasoning, ratio tables' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "R02",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Proportional relationships, unit rate / rule of three' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "A01",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Patterns, number sentences, '=' as equivalence' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    },
+    {
+      "skill_id": "P01",
+      "url": null,
+      "verified": false,
+      "todo": "Curate an openly licensed practice resource for 'Translating word problems into math (cross-cutting)' (en and de). Fetch the URL, check licence and level, then set verified: true."
+    }
+  ]
+}

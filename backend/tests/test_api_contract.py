@@ -5,18 +5,17 @@ from fastapi.testclient import TestClient
 from app.main import app
 
 
-def test_skills_returns_placeholder_graph() -> None:
-    """Skills endpoint exposes the four versioned placeholders."""
+def test_skills_returns_active_graph() -> None:
+    """Skills endpoint exposes the 23 active MVP skills and the content version."""
     with TestClient(app) as client:
         response = client.get("/api/skills")
 
     assert response.status_code == 200
-    assert [skill["id"] for skill in response.json()["skills"]] == [
-        "addition",
-        "subtraction",
-        "multiplication",
-        "division",
-    ]
+    body = response.json()
+    assert body["content_version"].startswith("0.2.0+")
+    assert len(body["skills"]) == 23
+    assert body["skills"][0]["id"] == "N01"
+    assert all(skill["active"] for skill in body["skills"])
 
 
 def test_session_contract_never_returns_answer_key() -> None:

@@ -1,32 +1,1078 @@
 {
+  "content_version": "0.2.0+5c94cc3a18e8",
+  "meta": {
+    "version": "0.1-seed",
+    "scope": "mathematics, school years 1-10",
+    "year_convention": "year 1 ~ age 6-7 = German Klasse 1 = US grade 1 = Dutch groep 3. Dutch groep = year + 2; Dutch VO leerjaar = year - 6.",
+    "bands": [
+      {
+        "band": 1,
+        "years": "1-2",
+        "age": "6-8",
+        "tier": "mvp"
+      },
+      {
+        "band": 2,
+        "years": "3-4",
+        "age": "8-10",
+        "tier": "mvp"
+      },
+      {
+        "band": 3,
+        "years": "5-6",
+        "age": "10-12",
+        "tier": "mvp"
+      },
+      {
+        "band": 4,
+        "years": "7-8",
+        "age": "12-14",
+        "tier": "stretch"
+      },
+      {
+        "band": 5,
+        "years": "9-10",
+        "age": "14-16",
+        "tier": "stretch"
+      }
+    ],
+    "placement_rule": "Never place by age. Start the adaptive run one band below the child's age band and move down on failure; refugee children with interrupted schooling can have gaps that sit several years below age.",
+    "design_requirements": [
+      "Fluency items (fluency=true) are UNTIMED by default; offer timing only as an opt-in for teachers.",
+      "Items with language_load 'none' need no translation; items with 'low'/'high' need UI translation and audio; pair verbal/non-verbal items (field 'pair') to separate language barrier from maths gap.",
+      "Accept both ',' and '.' as decimal separator; offer a numeral-style toggle (e.g. Western / Eastern Arabic digits).",
+      "Collect the minimum data: pseudonymous student ID, no names or origin required for the maths result.",
+      "Frame results as 'next steps', not scores."
+    ],
+    "note": "Hand-drafted seed. Skill graph and item bank need review by a maths teacher and alignment to the target curriculum (NL referentiekader / Bavarian LehrplanPLUS / etc.) before real use.",
+    "source": "Split from data/seed/edubridge_math_seed.json (seed version 0.1-seed).",
+    "languages": [
+      "en",
+      "de",
+      "uk"
+    ],
+    "required_languages": [
+      "en",
+      "de"
+    ],
+    "i18n_note": "de and uk texts are machine translations (i18n_review: machine) and need review by a native-speaking maths teacher before use with children."
+  },
   "skills": [
     {
-      "id": "addition",
-      "name": "Whole-number addition",
-      "description": "Combine whole-number quantities.",
-      "domain": "whole-number arithmetic",
-      "prerequisites": []
+      "id": "N01",
+      "name_i18n": {
+        "en": "Counting and cardinality to 20",
+        "de": "Zählen und Anzahl bis 20",
+        "uk": "Лічба і кількість до 20"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 1,
+      "prereqs": [],
+      "keystone": false,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
     },
     {
-      "id": "subtraction",
-      "name": "Whole-number subtraction",
-      "description": "Find the difference between whole-number quantities.",
-      "domain": "whole-number arithmetic",
-      "prerequisites": ["addition"]
+      "id": "N02",
+      "name_i18n": {
+        "en": "Place value to 100 (tens and ones)",
+        "de": "Stellenwert bis 100 (Zehner und Einer)",
+        "uk": "Розрядне значення до 100 (десятки й одиниці)"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 1,
+      "prereqs": [
+        "N01"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
     },
     {
-      "id": "multiplication",
-      "name": "Whole-number multiplication",
-      "description": "Understand multiplication as equal groups.",
-      "domain": "whole-number arithmetic",
-      "prerequisites": ["addition"]
+      "id": "N03",
+      "name_i18n": {
+        "en": "Add/subtract within 20, fact fluency",
+        "de": "Addieren/Subtrahieren bis 20, Grundaufgaben automatisieren",
+        "uk": "Додавання і віднімання в межах 20, табличні випадки"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 1,
+      "prereqs": [
+        "N01"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
     },
     {
-      "id": "division",
-      "name": "Whole-number division",
-      "description": "Split a whole-number quantity into equal groups.",
-      "domain": "whole-number arithmetic",
-      "prerequisites": ["subtraction", "multiplication"]
+      "id": "N04",
+      "name_i18n": {
+        "en": "Add/subtract within 100 with regrouping",
+        "de": "Addieren/Subtrahieren bis 100 mit Zehnerübergang",
+        "uk": "Додавання і віднімання в межах 100 з переходом через десяток"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 2,
+      "prereqs": [
+        "N02",
+        "N03"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N05",
+      "name_i18n": {
+        "en": "Multiplication concept and tables to 10x10",
+        "de": "Multiplikation: Grundvorstellung und Einmaleins bis 10 · 10",
+        "uk": "Поняття множення і таблиця множення до 10 · 10"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 2,
+      "prereqs": [
+        "N03"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N06",
+      "name_i18n": {
+        "en": "Division as sharing/grouping, fact families",
+        "de": "Division als Verteilen und Aufteilen, Umkehraufgaben",
+        "uk": "Ділення як розподіл порівну, зв’язок із множенням"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 3,
+      "prereqs": [
+        "N05"
+      ],
+      "keystone": true,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N07",
+      "name_i18n": {
+        "en": "Place value to 1,000,000 and rounding",
+        "de": "Stellenwert bis 1.000.000 und Runden",
+        "uk": "Розрядне значення до 1 000 000 і округлення"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 3,
+      "prereqs": [
+        "N02"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N08",
+      "name_i18n": {
+        "en": "Multi-digit addition and subtraction",
+        "de": "Mehrstellige Addition und Subtraktion",
+        "uk": "Додавання і віднімання багатоцифрових чисел"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 3,
+      "prereqs": [
+        "N04",
+        "N07"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N09",
+      "name_i18n": {
+        "en": "Multi-digit multiplication",
+        "de": "Mehrstellige Multiplikation",
+        "uk": "Множення багатоцифрових чисел"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 4,
+      "prereqs": [
+        "N05",
+        "N07"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N10",
+      "name_i18n": {
+        "en": "Long division, remainders",
+        "de": "Schriftliche Division, Division mit Rest",
+        "uk": "Ділення в стовпчик, ділення з остачею"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 4,
+      "prereqs": [
+        "N06",
+        "N09"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N11",
+      "name_i18n": {
+        "en": "Order of operations, mental strategies"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 5,
+      "prereqs": [
+        "N08",
+        "N09"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "N12",
+      "name_i18n": {
+        "en": "Negative numbers on the number line"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 5,
+      "prereqs": [
+        "N08"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "N13",
+      "name_i18n": {
+        "en": "Integer operations"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 6,
+      "prereqs": [
+        "N12"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "N14",
+      "name_i18n": {
+        "en": "Factors, multiples, primes, GCD/LCM",
+        "de": "Teiler, Vielfache, Primzahlen, ggT/kgV",
+        "uk": "Дільники, кратні, прості числа, НСД/НСК"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 5,
+      "prereqs": [
+        "N05",
+        "N06"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "N15",
+      "name_i18n": {
+        "en": "Powers, roots, scientific notation"
+      },
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 7,
+      "prereqs": [
+        "N09",
+        "N13"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "F01",
+      "name_i18n": {
+        "en": "Unit fractions and equal partitioning",
+        "de": "Stammbrüche und gleich große Teile",
+        "uk": "Одиничні дроби і поділ на рівні частини"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 3,
+      "prereqs": [
+        "N06"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F02",
+      "name_i18n": {
+        "en": "Fractions on the number line, equivalence",
+        "de": "Brüche am Zahlenstrahl, gleichwertige Brüche",
+        "uk": "Дроби на числовому промені, рівні дроби"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 3,
+      "prereqs": [
+        "F01"
+      ],
+      "keystone": true,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F03",
+      "name_i18n": {
+        "en": "Compare and order fractions",
+        "de": "Brüche vergleichen und ordnen",
+        "uk": "Порівняння і впорядкування дробів"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 4,
+      "prereqs": [
+        "F02"
+      ],
+      "keystone": true,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F04",
+      "name_i18n": {
+        "en": "Add/subtract fractions (like and unlike denominators)",
+        "de": "Brüche addieren und subtrahieren (gleiche und verschiedene Nenner)",
+        "uk": "Додавання і віднімання дробів (з однаковими і різними знаменниками)"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 5,
+      "prereqs": [
+        "F02",
+        "N14"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F05",
+      "name_i18n": {
+        "en": "Multiply and divide fractions",
+        "de": "Brüche multiplizieren und dividieren",
+        "uk": "Множення і ділення дробів"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 6,
+      "prereqs": [
+        "F04",
+        "N09",
+        "N10"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F06",
+      "name_i18n": {
+        "en": "Decimal notation (tenths, hundredths)",
+        "de": "Dezimalschreibweise (Zehntel, Hundertstel)",
+        "uk": "Десятковий запис (десяті, соті)"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 4,
+      "prereqs": [
+        "N07",
+        "F02"
+      ],
+      "keystone": true,
+      "band": 2,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F07",
+      "name_i18n": {
+        "en": "Decimal operations",
+        "de": "Rechnen mit Dezimalzahlen",
+        "uk": "Дії з десятковими дробами"
+      },
+      "strand": "fractions",
+      "nl_domain": "Getallen",
+      "year_intro": 5,
+      "prereqs": [
+        "F06",
+        "N09",
+        "N10"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F08",
+      "name_i18n": {
+        "en": "Percent concept and basic percent of an amount",
+        "de": "Prozentbegriff und Prozentwert berechnen",
+        "uk": "Поняття відсотка і відсоток від числа"
+      },
+      "strand": "fractions",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 5,
+      "prereqs": [
+        "F02",
+        "F06"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "F09",
+      "name_i18n": {
+        "en": "Percent change, discounts, interest"
+      },
+      "strand": "fractions",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 7,
+      "prereqs": [
+        "F08",
+        "R02"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "R01",
+      "name_i18n": {
+        "en": "Multiplicative reasoning, ratio tables",
+        "de": "Multiplikatives Denken, Verhältnistabellen",
+        "uk": "Мультиплікативне міркування, таблиці відношень"
+      },
+      "strand": "ratio",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 5,
+      "prereqs": [
+        "N05",
+        "F02"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "R02",
+      "name_i18n": {
+        "en": "Proportional relationships, unit rate / rule of three",
+        "de": "Proportionale Zuordnungen, Dreisatz",
+        "uk": "Пропорційні залежності, зведення до одиниці"
+      },
+      "strand": "ratio",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 6,
+      "prereqs": [
+        "R01",
+        "F05"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "R03",
+      "name_i18n": {
+        "en": "Rates and unit conversion"
+      },
+      "strand": "ratio",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 6,
+      "prereqs": [
+        "R01",
+        "G02"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "R04",
+      "name_i18n": {
+        "en": "Direct vs inverse proportion"
+      },
+      "strand": "ratio",
+      "nl_domain": "Verhoudingen",
+      "year_intro": 8,
+      "prereqs": [
+        "R02"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A01",
+      "name_i18n": {
+        "en": "Patterns, number sentences, '=' as equivalence",
+        "de": "Muster, Rechengleichungen, '=' als Gleichwertigkeit",
+        "uk": "Закономірності, числові рівності, «=» як рівність значень"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 1,
+      "prereqs": [
+        "N03"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
+    },
+    {
+      "id": "A02",
+      "name_i18n": {
+        "en": "Unknown in an equation (missing number)"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 3,
+      "prereqs": [
+        "A01",
+        "N06"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "A03",
+      "name_i18n": {
+        "en": "Variables and expressions (write, evaluate)"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 6,
+      "prereqs": [
+        "A02",
+        "N11"
+      ],
+      "keystone": true,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "A04",
+      "name_i18n": {
+        "en": "Simplify expressions, distributive law"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 7,
+      "prereqs": [
+        "A03",
+        "N13"
+      ],
+      "keystone": true,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A05",
+      "name_i18n": {
+        "en": "Linear equations in one variable"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 7,
+      "prereqs": [
+        "A04",
+        "N13",
+        "F05"
+      ],
+      "keystone": true,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A06",
+      "name_i18n": {
+        "en": "Linear functions, slope, graphs"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 8,
+      "prereqs": [
+        "A05",
+        "G06"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A07",
+      "name_i18n": {
+        "en": "Systems of linear equations"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 8,
+      "prereqs": [
+        "A06"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A08",
+      "name_i18n": {
+        "en": "Expanding and factorising quadratics"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 9,
+      "prereqs": [
+        "A04"
+      ],
+      "keystone": false,
+      "band": 5,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A09",
+      "name_i18n": {
+        "en": "Quadratic equations"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 9,
+      "prereqs": [
+        "A08",
+        "N15"
+      ],
+      "keystone": false,
+      "band": 5,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "A10",
+      "name_i18n": {
+        "en": "Inequalities"
+      },
+      "strand": "algebra",
+      "nl_domain": "Verbanden",
+      "year_intro": 8,
+      "prereqs": [
+        "A05"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "G01",
+      "name_i18n": {
+        "en": "2D/3D shapes and their properties"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 1,
+      "prereqs": [],
+      "keystone": false,
+      "band": 1,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G02",
+      "name_i18n": {
+        "en": "Measurement: length, mass, time, money, unit conversion"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 2,
+      "prereqs": [
+        "N04"
+      ],
+      "keystone": false,
+      "band": 1,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G03",
+      "name_i18n": {
+        "en": "Perimeter and area of rectangles"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 3,
+      "prereqs": [
+        "N05",
+        "G01"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G04",
+      "name_i18n": {
+        "en": "Angles and angle sums"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 4,
+      "prereqs": [
+        "G01"
+      ],
+      "keystone": false,
+      "band": 2,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G05",
+      "name_i18n": {
+        "en": "Area of triangles, parallelograms, circles"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 6,
+      "prereqs": [
+        "G03",
+        "F07"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G06",
+      "name_i18n": {
+        "en": "Coordinate plane"
+      },
+      "strand": "geometry",
+      "nl_domain": "Verbanden",
+      "year_intro": 5,
+      "prereqs": [
+        "N07"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G07",
+      "name_i18n": {
+        "en": "Volume and surface area"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 6,
+      "prereqs": [
+        "G03",
+        "N09"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "G08",
+      "name_i18n": {
+        "en": "Pythagorean theorem"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 8,
+      "prereqs": [
+        "N15",
+        "G05"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "G09",
+      "name_i18n": {
+        "en": "Similarity, scale, congruence"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 7,
+      "prereqs": [
+        "R02",
+        "G04"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "G10",
+      "name_i18n": {
+        "en": "Basic trigonometry"
+      },
+      "strand": "geometry",
+      "nl_domain": "Meten en Meetkunde",
+      "year_intro": 9,
+      "prereqs": [
+        "G08",
+        "G09"
+      ],
+      "keystone": false,
+      "band": 5,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "D01",
+      "name_i18n": {
+        "en": "Reading tables and charts"
+      },
+      "strand": "data",
+      "nl_domain": "Verbanden",
+      "year_intro": 2,
+      "prereqs": [
+        "N04"
+      ],
+      "keystone": false,
+      "band": 1,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "D02",
+      "name_i18n": {
+        "en": "Mean, median, mode, range"
+      },
+      "strand": "data",
+      "nl_domain": "Verbanden",
+      "year_intro": 5,
+      "prereqs": [
+        "N10",
+        "D01"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "D03",
+      "name_i18n": {
+        "en": "Basic probability"
+      },
+      "strand": "data",
+      "nl_domain": "Verbanden",
+      "year_intro": 6,
+      "prereqs": [
+        "F02",
+        "F08"
+      ],
+      "keystone": false,
+      "band": 3,
+      "tier": "mvp",
+      "active": false
+    },
+    {
+      "id": "D04",
+      "name_i18n": {
+        "en": "Compound probability, counting"
+      },
+      "strand": "data",
+      "nl_domain": "Verbanden",
+      "year_intro": 8,
+      "prereqs": [
+        "D03",
+        "F05"
+      ],
+      "keystone": false,
+      "band": 4,
+      "tier": "stretch",
+      "active": false
+    },
+    {
+      "id": "P01",
+      "name_i18n": {
+        "en": "Translating word problems into math (cross-cutting)",
+        "de": "Textaufgaben in Mathematik übersetzen (übergreifend)",
+        "uk": "Переклад текстових задач мовою математики (наскрізне вміння)"
+      },
+      "strand": "meta",
+      "nl_domain": "Getallen",
+      "year_intro": 1,
+      "prereqs": [
+        "N03"
+      ],
+      "keystone": true,
+      "band": 1,
+      "tier": "mvp",
+      "active": true,
+      "i18n_review": {
+        "de": "machine",
+        "uk": "machine"
+      }
     }
   ]
 }

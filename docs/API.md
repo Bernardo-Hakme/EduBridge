@@ -22,20 +22,25 @@ will score responses when the diagnostic engine is implemented.
 
 ```json
 {
+  "content_version": "0.2.0+5c94cc3a18e8",
   "skills": [
     {
-      "id": "addition",
-      "name": "Whole-number addition",
-      "description": "Combine whole-number quantities.",
-      "domain": "whole-number arithmetic",
-      "prerequisites": []
+      "id": "N02",
+      "name": "Place value to 100 (tens and ones)",
+      "strand": "number",
+      "nl_domain": "Getallen",
+      "year_intro": 1,
+      "band": 1,
+      "keystone": true,
+      "active": true,
+      "prerequisites": ["N01"]
     }
   ]
 }
 ```
 
-The source is `backend/data/skills.json`; this starter has four placeholder
-skills.
+The source is `backend/data/skills.json`. Only the 23 active MVP skills are
+returned. `content_version` is a semver plus a hash of the content files.
 
 ## Start a session
 

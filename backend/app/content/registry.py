@@ -3,6 +3,8 @@
 from collections.abc import Callable
 from typing import Any
 
+from app.content.models import ItemDef
+
 QuestionGenerator = Callable[..., dict[str, Any]]
 GENERATORS: dict[str, QuestionGenerator] = {}
 
@@ -38,3 +40,12 @@ def get_generator(skill_id: str) -> QuestionGenerator:
         KeyError: If no generator is registered for the skill.
     """
     return GENERATORS[skill_id]
+
+
+def item_factories() -> dict[str, Callable[[int], ItemDef]]:
+    """Return ``seed -> ItemDef`` factories for the content loader.
+
+    TODO(phase 3): build these from the registered generators. None of the
+    registered generators produce items for the current skill IDs yet.
+    """
+    return {}
