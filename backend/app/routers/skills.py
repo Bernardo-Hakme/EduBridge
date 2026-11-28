@@ -1,46 +1,57 @@
-"""Skill graph API endpoints."""
+"""Skill graph and resource endpoints."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, Query
 
-from app.content.loader import Content, get_content
-from app.schemas import Skill, SkillsResponse
+from app.content.loader import get_content
+from app.errors import ApiError
+from app.i18n import RequestLanguage
+from app.presenters import resources_out, skill_out
+from app.schemas import SkillResourcesResponse, SkillsResponse
 
 router = APIRouter(tags=["skills"])
 
 
-def public_skills(content: Content) -> list[Skill]:
-    """Return the active skills as client-safe graph nodes with English names.
+@router.get("/skills", response_model=SkillsResponse)
+def get_skills(
+    band: int | None = Query(default=None, ge=1, le=5),
+    active: bool = Query(
+        default=True, description="false also returns inactive skills"
+    ),
+    language: RequestLanguage = Depends(),
+) -> SkillsResponse:
+    """Return the skill graph with names in the requested language.
 
     Args:
-        content: Validated content.
+        band: Only skills of this band.
+        active: Only active skills (default) or all skills.
+        language: ``?lang=`` or ``Accept-Language``; English fallback.
 
     Returns:
-        list[Skill]: Active skills in file order.
-    """
-    return [
-        Skill(
-            id=skill.id,
-            name=skill.name_i18n["en"],
-            strand=skill.strand,
-            nl_domain=skill.nl_domain,
-            year_intro=skill.year_intro,
-            band=skill.band,
-            keystone=skill.keystone,
-            active=skill.active,
-            prerequisites=skill.prereqs,
-        )
-        for skill in content.active_skills()
-    ]
-
-
-@router.get("/skills", response_model=SkillsResponse)
-def get_skills() -> SkillsResponse:
-    """Return the active skill graph from the version-controlled JSON source.
-
-    Returns:
-        SkillsResponse: Content version and active skills.
+        SkillsResponse: Content version, language and skills in file order.
     """
     content = get_content()
-    return SkillsResponse(
-        content_version=content.version, skills=public_skills(content)
+    lang = language.or_default()
+    skills = [
+        skill_out(skill, lang)
+        for skill in content.skills
+        if (skill.active or not active) and (band is None or skill.band == band)
+    ]
+    return SkillsResponse(content_version=content.version, lang=lang, skills=skills)
+
+
+@router.get("/skills/{skill_id}/resources", response_model=SkillResourcesResponse)
+def get_skill_resources(
+    skill_id: str, language: RequestLanguage = Depends()
+) -> SkillResourcesResponse:
+    """Return verified resources for a skill (English fallback, may be empty).
+
+    Raises:
+        ApiError: 404 ``skill_not_found``.
+    """
+    content = get_content()
+    if skill_id not in content.skill_by_id:
+        raise ApiError(404, "skill_not_found", f"Unknown skill {skill_id}")
+    lang = language.or_default()
+    return SkillResourcesResponse(
+        skill_id=skill_id, lang=lang, resources=resources_out(content, skill_id, lang)
     )

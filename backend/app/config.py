@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         database_url: SQLModel-compatible database connection URL.
         llm_enabled: Whether optional teacher-explanation integration is requested.
         llm_api_key: Optional provider key; it is never required for app startup.
+        llm_model: Claude model for the optional teacher explanation.
         content_dir: Folder with the content JSON files; empty means backend/data.
         default_lang: Content language when a request names none.
         engine_max_questions: Hard question budget per diagnostic session.
@@ -23,6 +24,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./data/edubridge.db"
     llm_enabled: bool = False
     llm_api_key: str = ""
+    llm_model: str = "claude-opus-5-5"
     content_dir: str = ""
     default_lang: str = "en"
     engine_max_questions: int = Field(default=24, ge=1, le=200)

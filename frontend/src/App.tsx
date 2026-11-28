@@ -26,7 +26,7 @@ export default function App() {
         <Route path="/teacher" element={<TeacherPage />} />
       </Routes>
       <footer className="mx-auto max-w-6xl px-5 py-8 text-sm text-slate-500">
-        Starter template · SecondChance · Mock data only
+        SecondChance · Demo data is fictional; demo cohort answers are simulated
       </footer>
     </div>
   )

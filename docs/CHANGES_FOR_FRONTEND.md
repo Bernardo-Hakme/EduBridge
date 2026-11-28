@@ -32,3 +32,67 @@ newest phase last. `frontend/src/api/types.ts` mirrors `backend/app/schemas.py`;
   produced by a synthetic learner through the real engine. Their results carry
   `is_simulated: true`; the UI must label them as simulated, not as real
   learner outcomes.
+
+## Phase 6: API (breaking; types.ts and the pages were updated to compile)
+
+What changed in the contract (details in `docs/API.md`):
+
+- **Errors** are always `{error: {code, message}}`. `client.ts` now puts
+  `code: message` into the thrown `Error`.
+- **Starting a session** needs a student: `POST /api/cohorts/{code}/students`
+  (`alias`, `age_band`, `ui_lang`), then `POST /api/sessions` with
+  `{student_id}`. `student_name` is gone. `api.startDemoSession(alias)` enrols
+  the alias in the seeded `DEMO` cohort with `DEFAULT_AGE_BAND = 3` (ages
+  10-12) because the test page has no age input. **Run `python -m app.seed`
+  first**, otherwise starting fails with `cohort_not_found`. An age-band picker
+  (and a language picker) on the test page is the obvious next UI step.
+- **Question**: `id` -> `item_id`, `prompt` -> `stem`; `options` are now
+  `{id, text}` objects and the client submits the option **ID**. New fields:
+  `seq`, `lang`, `translation`, `language_load`, `fluency`, `visual`.
+- **Answer request**: `{item_id, chosen_option_id}` or
+  `{item_id, numeric_answer}`, optional `response_ms`.
+- **Answer response**: `correct` and `finished` are gone (no correctness to
+  students). Use `status: "next" | "done"`; also `questions_asked`.
+- **Graph states**: new type `GraphNodeState`. The default student view only
+  sends `unknown`, `probing`, `assessed`; `?view=tutor` sends
+  `mastered`, `inferred_mastered`, `gap`, `blocked` too. `skillStateColors`
+  covers all seven.
+- **Result**: `GET /api/sessions/{id}/result` is the tutor view
+  (`TutorResultResponse`): `profile`/`mastery_pct` were replaced by
+  `skill_states` (status, confidence, source, counts); `root_causes` are
+  `{skill_id, name}`; `explanation` is `{text, source}`; plan steps have
+  `name`, `reason`, `reason_text`, `observed_misconceptions`, `resources`,
+  `suggested_practice` (no `practice_items`). New: `blocked`, `unverified`,
+  `misconceptions`, `language_flags`, `is_simulated`, versions.
+- **Student result**: new `GET /api/sessions/{id}/next-steps`
+  (`message`, `next_steps`), no scores. Not wired into a page yet.
+- **Teacher view**: `GET /api/teacher/class` now 307-redirects to
+  `GET /api/cohorts/DEMO/heatmap` (`HeatmapResponse`): per student `states`
+  (skill -> status), `root_causes`, `is_simulated`. Percentages are gone.
+- **Skills**: `?lang=`, `?band=`, `?active=false`; `Skill` gained `name_lang`
+  and `translation`.
+
+Minimal UI edits made so the build passes (no redesign):
+
+- `TestPage`: name field became "Alias" (no real names), submits option IDs,
+  no correct/incorrect message, shows "Answer saved".
+- `QuestionCard`: renders `stem` and option texts, button says "Next", and
+  shows a small "Machine translation, not yet reviewed" note when
+  `translation === "machine"`.
+- `ResultPage`, `ProfileBars`, `PlanList`: show tutor result fields; the
+  explanation header shows its source and "SIMULATED learner" when relevant.
+- `TeacherPage`, `ClassHeatmap`: status cells instead of percentages, column
+  headers are skill IDs (name in the tooltip), simulated rows are labelled.
+- `App` footer and `HomePage` copy no longer say "mock"; they say demo data is
+  fictional and simulated, and content is machine-translated.
+
+Still to do on the frontend:
+
+- **Visuals are not rendered.** `Q-N01` (count the dots), `Q-F01` (shaded
+  parts) and inactive items rely on `question.visual`; without a renderer those
+  questions are unanswerable. They are served when the engine probes `N01` or
+  `F01`.
+- `translation === "machine"` must stay visible wherever `de`/`uk` text shows.
+- Fluency items (`fluency: true`) must not get a timer.
+- A next-steps page for the learner, and an age-band and language picker.
+- Arabic is not offered yet (see the content guide); RTL layout would be needed.

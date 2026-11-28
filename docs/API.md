@@ -3,180 +3,325 @@
 Base prefix: `/api`. During development, Vite forwards these paths to FastAPI.
 Swagger/OpenAPI is available at `/docs`.
 
-All fields and shapes are declared in `backend/app/schemas.py` and mirrored in
-`frontend/src/api/types.ts`. Session and teacher responses below are clearly
-marked mock data. **A `Question` never contains a correct answer.** The server
-will score responses when the diagnostic engine is implemented.
+All shapes are declared in `backend/app/schemas.py` and mirrored in
+`frontend/src/api/types.ts`. Examples below are real responses from the
+backend (shortened where marked `...`).
+
+## Rules that hold for every endpoint
+
+- **No answer keys to students.** Questions, answer responses and next steps
+  never contain `correct_option_id`, correctness, or misconception IDs.
+  Misconceptions appear only in the tutor result, after the session finished.
+- **Options are IDs.** The server shuffles options with a seed derived from the
+  session and item and sends option IDs; clients submit the ID, never a
+  position.
+- **Language.** `?lang=en|de|uk` wins; an unsupported value returns `400
+  unsupported_language`. Otherwise the first supported language in
+  `Accept-Language` is used (unsupported ones there are skipped), then the
+  session's or student's language, then `DEFAULT_LANG` (`en`). Texts missing in
+  a language fall back to English. Every translated text carries
+  `translation: "source" | "machine" | "reviewed"`; all `de` and `uk` content is
+  currently `machine` and must be labelled as such in the UI.
+- **One error shape:** `{"error": {"code": "...", "message": "..."}}` for every
+  4xx/5xx, including validation errors (`validation_error`) and unknown routes
+  (`not_found`).
+- **No authentication** (out of scope for the hackathon). Anyone who can reach
+  the API can read tutor results; do not deploy with real learners.
 
 ## Health
 
 `GET /api/health`
 
 ```json
-{"status": "ok"}
+{
+  "status": "ok",
+  "content_version": "0.2.0+5c94cc3a18e8",
+  "engine_version": "1.0.0",
+  "active_skills": 23,
+  "active_items": 25,
+  "generators": 13,
+  "languages": ["en", "de", "uk"]
+}
 ```
+
+`active_items` counts static items of active skills; `generators` counts skills
+with a question generator.
 
 ## Skills
 
-`GET /api/skills`
+`GET /api/skills?band=&active=true&lang=`
+
+- `band` (1-5): only skills of that band.
+- `active` (default `true`): `false` also returns inactive skills.
 
 ```json
 {
   "content_version": "0.2.0+5c94cc3a18e8",
+  "lang": "de",
   "skills": [
     {
-      "id": "N02",
-      "name": "Place value to 100 (tens and ones)",
+      "id": "N01",
+      "name": "Zählen und Anzahl bis 20",
+      "name_lang": "de",
+      "translation": "machine",
       "strand": "number",
       "nl_domain": "Getallen",
       "year_intro": 1,
       "band": 1,
-      "keystone": true,
+      "keystone": false,
       "active": true,
-      "prerequisites": ["N01"]
+      "prerequisites": []
     }
   ]
 }
 ```
 
-The source is `backend/data/skills.json`. Only the 23 active MVP skills are
-returned. `content_version` is a semver plus a hash of the content files.
+`GET /api/skills/{id}/resources?lang=` returns verified resources only, in
+`lang` with English fallback. None are verified yet, so the list is empty:
+
+```json
+{"skill_id": "N04", "lang": "de", "resources": []}
+```
+
+Unknown skill: `404 skill_not_found`.
+
+## Cohorts and students
+
+`POST /api/cohorts` with `{"name": "Tuesday group"}` returns `201`:
+
+```json
+{
+  "id": "6ac71345-e305-4a1d-b48f-788f940aa10f",
+  "name": "Tuesday group",
+  "join_code": "U48CE3",
+  "created_at": "2026-11-28T14:47:01.580960Z"
+}
+```
+
+`POST /api/cohorts/{code}/students` (code is case-insensitive) with
+`{"alias": "Lion-7", "age_band": 3, "ui_lang": "en"}` returns `201` and the
+student (`id`, `cohort_id`, `alias`, `age_band`, `ui_lang`, `created_at`). The
+alias must be a pseudonym; there are no fields for names, contact details or
+origin. Unknown cohort: `404 cohort_not_found`; unsupported `ui_lang`: `400`.
+
+`DELETE /api/students/{id}` returns `204` and deletes the student with all of
+their sessions, answers and skill states. Unknown ID: `404 student_not_found`.
 
 ## Start a session
 
-`POST /api/sessions`
-
-Request:
-
-```json
-{"student_name": "Demo learner"}
-```
-
-Response:
+`POST /api/sessions?view=student` with `{"student_id": "...", "ui_lang": "en"}`
+(`ui_lang` optional; defaults as described under Language) returns `201`:
 
 ```json
 {
-  "session_id": "generated-uuid",
+  "session_id": "7bc4e2b3-98cb-414e-942b-6acad9ae6007",
+  "student_id": "...",
+  "status": "next",
+  "start_band": 2,
+  "max_questions": 24,
   "first_question": {
-    "id": "mock-q1",
-    "skill_id": "addition",
-    "prompt": "MOCK: What is 2 + 2?",
-    "type": "numeric",
-    "options": null
-  }
+    "item_id": "Q-F02",
+    "skill_id": "F02",
+    "seq": 1,
+    "type": "multiple_choice",
+    "stem": "Which is larger: 1/3 or 1/5?",
+    "options": [
+      {"id": "Q-F02-o1", "text": "1/3"},
+      {"id": "Q-F02-o0", "text": "They are equal"},
+      {"id": "Q-F02-o2", "text": "1/5"}
+    ],
+    "lang": "en",
+    "translation": "source",
+    "language_load": "low",
+    "fluency": false,
+    "visual": null
+  },
+  "graph_state": {"F02": "probing", "N01": "unknown", "...": "..."}
 }
 ```
+
+`visual` describes a picture the item needs (for example
+`{"type": "dots", "count": 7}` for `Q-N01`); the client must draw it.
+`fluency: true` marks fact-recall items. They are **untimed**: never show a
+countdown. `response_ms` may be sent with the answer; it is stored but never
+used to score.
 
 ## Submit an answer
 
-`POST /api/sessions/{id}/answers`
-
-Request:
+`POST /api/sessions/{id}/answers?view=student`
 
 ```json
-{"question_id": "mock-q1", "answer": 4}
+{"item_id": "Q-F02", "chosen_option_id": "Q-F02-o1", "response_ms": 4200}
 ```
 
-Response:
+Numeric items take `{"item_id": "...", "numeric_answer": "0,5"}` instead.
+Exactly one of `chosen_option_id` and `numeric_answer` must be sent. Numeric
+input accepts `,` or `.` as decimal separator and spaces (including thin and
+no-break spaces) as thousands separators. A single `.` or `,` is always read as
+a decimal separator (`"1.250"` = 1.25); with both, the last one is the decimal
+separator (`"1.250,5"` = 1250.5); one separator repeated is a thousands
+separator (`"1.250.000"`). No current item is numeric; the path exists for
+future items.
 
 ```json
 {
-  "correct": true,
-  "finished": false,
+  "status": "next",
   "next_question": {
-    "id": "mock-q2",
-    "skill_id": "addition",
-    "prompt": "MOCK: What is 3 + 4?",
-    "type": "numeric",
-    "options": null
+    "item_id": "G-F02-1026475116",
+    "skill_id": "F02",
+    "seq": 2,
+    "type": "multiple_choice",
+    "stem": "Which fraction is the largest?",
+    "options": [
+      {"id": "G-F02-1026475116-o0", "text": "1/3"},
+      {"id": "G-F02-1026475116-o1", "text": "1/11"},
+      {"id": "G-F02-1026475116-o2", "text": "2/7"}
+    ],
+    "lang": "en",
+    "translation": "source",
+    "language_load": "low",
+    "fluency": false,
+    "visual": null
   },
-  "graph_state": {
-    "addition": "mastered",
-    "subtraction": "probing",
-    "multiplication": "unknown",
-    "division": "unknown"
+  "questions_asked": 1,
+  "graph_state": {"F02": "probing", "N01": "unknown", "...": "..."}
+}
+```
+
+When the run ends, `status` is `"done"` and `next_question` is `null`.
+
+- `graph_state` with `view=student` (default) uses only `unknown`, `probing`
+  (current skill) and `assessed` (tested at least once), so it never reveals
+  whether an answer was right. `view=tutor` returns the engine states
+  `unknown | mastered | gap | inferred_mastered | blocked` plus `probing`.
+- `item_id` must be the question the session is showing, otherwise `409
+  item_mismatch`.
+- Re-sending an item that was already answered is idempotent: nothing is
+  stored (the first answer wins) and the current state is returned.
+- Errors: `422 invalid_answer` (missing or both fields, wrong field for the
+  item type), `422 unknown_option`, `422 unparseable_number`, `409
+  session_not_active`, `404 session_not_found`.
+
+## Tutor result
+
+`GET /api/sessions/{id}/result?lang=` (`409 session_not_finished` before the
+end):
+
+```json
+{
+  "session_id": "7bc4e2b3-98cb-414e-942b-6acad9ae6007",
+  "student_alias": "Lion-7",
+  "is_simulated": false,
+  "content_version": "0.2.0+5c94cc3a18e8",
+  "engine_version": "1.0.0",
+  "lang": "en",
+  "questions_asked": 16,
+  "stopped_reason": "complete",
+  "root_causes": [
+    {"skill_id": "N06", "name": "Division as sharing/grouping, fact families"}
+  ],
+  "plan": [
+    {
+      "step": 1,
+      "skill_id": "N06",
+      "name": "Division as sharing/grouping, fact families",
+      "reason": {"code": "root_cause", "skill_ids": []},
+      "reason_text": "Root cause: all prerequisites are mastered.",
+      "observed_misconceptions": [
+        {
+          "id": "OPERATION_CONFUSION",
+          "description": "Picks the wrong operation (adds instead of divides/multiplies, etc.).",
+          "count": 2
+        }
+      ],
+      "resources": [],
+      "suggested_practice": 6
+    }
+  ],
+  "blocked": [{"skill_id": "N10", "name": "Long division, remainders"}],
+  "unverified": [],
+  "misconceptions": [
+    {
+      "id": "BIGGER_DENOM_BIGGER_FRAC",
+      "description": "Thinks a larger denominator means a larger fraction.",
+      "count": 2
+    }
+  ],
+  "skill_states": [
+    {
+      "skill_id": "N01",
+      "name": "Counting and cardinality to 20",
+      "status": "inferred_mastered",
+      "confidence": 0.9,
+      "source": "inferred",
+      "n_items": 0,
+      "n_correct": 0
+    }
+  ],
+  "language_flags": [],
+  "explanation": {
+    "text": "Start with Division as sharing/grouping, fact families: the check found a gap there, while the skills it builds on look secure. ...",
+    "source": "template"
   }
 }
 ```
 
-The current result is fixed mock data. Do not infer that the provided answer was
-actually checked. Submitting the returned `mock-q2` question ID returns
-`finished: true` and `next_question: null` to demonstrate the final UI state.
+- `reason.code` is `root_cause`, `blocked_by` (with the gap skills below) or
+  `unverified_prerequisites` (the run stopped before checking them).
+- `suggested_practice` is a placeholder heuristic, not an evidence-based dose.
+- `confidence` values are fixed heuristics (0.5-0.9), not probabilities.
+- `is_simulated: true` marks sessions answered by a synthetic learner (the
+  `DEMO` cohort). Show that label; never present them as real outcomes.
+- `explanation.source` is `template` (offline, default) or `llm` (optional
+  Claude rephrasing, see `LLM_ENABLED`). Misconception descriptions are English
+  only for now.
+- `language_flags` lists skills where the number version of a verbal/non-verbal
+  item pair was right and the word version wrong.
 
-## Get a result
+## Student next steps
 
-`GET /api/sessions/{id}/result`
-
-Response:
+`GET /api/sessions/{id}/next-steps?lang=`: a short, score-free view for the
+learner:
 
 ```json
 {
-  "profile": [
-    {"skill_id": "addition", "name": "Whole-number addition", "mastery_pct": 100}
-  ],
-  "root_causes": ["division"],
-  "explanation": "MOCK: Division is the current practice priority.",
-  "plan": [
-    {
-      "step": 1,
-      "skill_id": "division",
-      "title": "MOCK: Practice whole-number division",
-      "practice_items": [
-        {
-          "id": "mock-practice-1",
-          "skill_id": "addition",
-          "prompt": "MOCK: Share 12 objects into 3 groups.",
-          "type": "numeric",
-          "options": null
-        }
-      ]
-    }
+  "session_id": "7bc4e2b3-98cb-414e-942b-6acad9ae6007",
+  "lang": "de",
+  "message": "Danke! Als Nächstes übst du: Division als Verteilen und Aufteilen, Umkehraufgaben, Stammbrüche und gleich große Teile.",
+  "next_steps": [
+    {"skill_id": "N06", "name": "Division als Verteilen und Aufteilen, Umkehraufgaben"},
+    {"skill_id": "F01", "name": "Stammbrüche und gleich große Teile"}
   ]
 }
 ```
 
-The profile and plan are intentionally illustrative mocks, not computed
-diagnostic results.
+## Cohort heatmap
 
-## Teacher class
-
-`GET /api/teacher/class`
-
-Response:
+`GET /api/cohorts/{code}/heatmap?lang=`: one row per student, from their
+latest finished session.
 
 ```json
 {
-  "skills": [],
+  "cohort": {"id": "...", "name": "Demo cohort (fictional learners, simulated answers)", "join_code": "DEMO", "created_at": "..."},
+  "lang": "en",
+  "skills": [{"id": "N01", "name": "Counting and cardinality to 20", "...": "..."}],
   "students": [
     {
-      "id": "demo-ada",
-      "name": "MOCK: Ada",
-      "mastery": {"addition": 100, "division": 30},
-      "top_gap": "division"
+      "id": "...",
+      "alias": "Demo-01",
+      "age_band": 1,
+      "session_id": "...",
+      "finished_at": "2026-11-28T14:30:00Z",
+      "is_simulated": true,
+      "states": {"N01": "inferred_mastered", "N04": "gap", "...": "..."},
+      "root_causes": ["N04", "A01", "P01"]
     }
   ]
 }
 ```
 
-The actual mock includes the four skill definitions and two fictional learners.
+`states` omits skills that are still `unknown`. Students without a finished
+session have `session_id: null` and empty `states`.
 
-## Delete a student
-
-`DELETE /api/students/{id}` returns `204` with no body and deletes the student
-with all of their sessions, answers and skill states. Unknown IDs return `404`.
-
-## Question and state types
-
-```text
-Question = {
-  id: string,
-  skill_id: string,
-  prompt: string,
-  type: "numeric" | "multiple_choice",
-  options?: string[] | null
-}
-SkillState = "mastered" | "gap" | "probing" | "unknown"
-```
-
-There is deliberately no `answer` field on a question. Optional `options` is
-for multiple-choice prompts; numeric prompts need not include it.
+`GET /api/teacher/class` (deprecated) redirects with `307` to
+`/api/cohorts/DEMO/heatmap`.

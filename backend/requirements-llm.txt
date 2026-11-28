@@ -1,0 +1,3 @@
+# Optional: only needed with LLM_ENABLED=true (teacher explanation).
+# The app runs fully offline without it.
+anthropic==2.14.0

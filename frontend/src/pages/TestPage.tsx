@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api/client'
-import type { Question, SkillState } from '../api/types'
+import type { AnswerPayload, GraphNodeState, Question } from '../api/types'
 import { QuestionCard } from '../components/QuestionCard'
 import { SkillGraph } from '../components/SkillGraph'
 
-/** Provides a simple mock diagnostic flow and reflects answer states on the graph. */
+/** Runs a diagnostic for a pseudonymous learner and shows which skills were probed. */
 export function TestPage() {
-  const [studentName, setStudentName] = useState('')
+  const [alias, setAlias] = useState('')
   const [sessionId, setSessionId] = useState<string | null>(null)
   const [question, setQuestion] = useState<Question | null>(null)
-  const [graphState, setGraphState] = useState<Record<string, SkillState>>({})
+  const [graphState, setGraphState] = useState<Record<string, GraphNodeState>>({})
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -19,9 +19,10 @@ export function TestPage() {
     setBusy(true)
     setMessage('')
     try {
-      const session = await api.createSession(studentName)
+      const session = await api.startDemoSession(alias)
       setSessionId(session.session_id)
       setQuestion(session.first_question)
+      setGraphState(session.graph_state)
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : 'Could not start session.')
     } finally {
@@ -29,16 +30,14 @@ export function TestPage() {
     }
   }
 
-  async function submitAnswer(answer: string) {
+  async function submitAnswer(answer: AnswerPayload) {
     if (!sessionId || !question) return
     setBusy(true)
     setMessage('')
     try {
-      const result = await api.submitAnswer(sessionId, question.id, answer)
+      const result = await api.submitAnswer(sessionId, question.item_id, answer)
       setGraphState(result.graph_state)
-      setMessage(
-        result.correct ? 'MOCK: Correct response received.' : 'MOCK: Try another step.',
-      )
+      setMessage(`Answer saved (${result.questions_asked} so far).`)
       setQuestion(result.next_question)
     } catch (cause) {
       setMessage(cause instanceof Error ? cause.message : 'Could not submit answer.')
@@ -52,17 +51,20 @@ export function TestPage() {
       <section className="space-y-5">
         <div>
           <h1 className="text-3xl font-bold">Five-minute diagnostic</h1>
-          <p className="mt-2 text-slate-600">The current API responses are clearly marked mock data.</p>
+          <p className="mt-2 text-slate-600">
+            Use a code or nickname, never a real name. Learners join the fictional DEMO cohort.
+          </p>
         </div>
         {!sessionId ? (
           <form onSubmit={startSession} className="flex gap-3">
             <input
-              aria-label="Student name"
+              aria-label="Learner alias"
               className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-3"
-              onChange={(event) => setStudentName(event.target.value)}
-              placeholder="Learner name"
+              maxLength={40}
+              onChange={(event) => setAlias(event.target.value)}
+              placeholder="Alias, e.g. Lion-7"
               required
-              value={studentName}
+              value={alias}
             />
             <button
               className="rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50"
@@ -75,9 +77,9 @@ export function TestPage() {
           <QuestionCard question={question} onSubmit={submitAnswer} disabled={busy} />
         ) : (
           <p className="rounded-xl bg-green-50 p-4 text-green-800">
-            Diagnostic mock is complete.{' '}
+            Diagnostic complete.{' '}
             <Link className="font-semibold underline" to={`/result/${sessionId}`}>
-              View sample result
+              View result
             </Link>
           </p>
         )}

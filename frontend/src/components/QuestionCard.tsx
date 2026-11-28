@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Question } from '../api/types'
+import type { AnswerPayload, Question } from '../api/types'
 
 /** Presents one client-safe prompt and forwards the learner's response. */
 export function QuestionCard({
@@ -9,8 +9,8 @@ export function QuestionCard({
 }: {
   /** Prompt payload received from the API; it contains no correct answer. */
   question: Question
-  /** Called with the text entered or selected by the learner. */
-  onSubmit: (answer: string) => void
+  /** Called with the chosen option ID or the typed number. */
+  onSubmit: (answer: AnswerPayload) => void
   /** Prevents duplicate submission while the request is in flight. */
   disabled?: boolean
 }) {
@@ -18,12 +18,27 @@ export function QuestionCard({
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (answer.trim()) onSubmit(answer.trim())
+    if (!answer.trim()) return
+    onSubmit(
+      question.type === 'multiple_choice'
+        ? { chosen_option_id: answer }
+        : { numeric_answer: answer.trim() },
+    )
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-6">
-      <p className="mb-5 text-lg font-semibold text-slate-900">{question.prompt}</p>
+    <form
+      onSubmit={submit}
+      className="rounded-2xl border border-slate-200 bg-white p-6"
+    >
+      <p className="mb-5 text-lg font-semibold text-slate-900">
+        {question.stem}
+      </p>
+      {question.translation === 'machine' && (
+        <p className="-mt-3 mb-4 text-xs text-slate-500">
+          Machine translation, not yet reviewed ({question.lang})
+        </p>
+      )}
       {question.type === 'multiple_choice' && question.options ? (
         <select
           aria-label="Your answer"
@@ -34,8 +49,8 @@ export function QuestionCard({
         >
           <option value="">Choose an answer</option>
           {question.options.map((option) => (
-            <option key={option} value={option}>
-              {option}
+            <option key={option.id} value={option.id}>
+              {option.text}
             </option>
           ))}
         </select>
@@ -54,7 +69,7 @@ export function QuestionCard({
         disabled={disabled || !answer.trim()}
         type="submit"
       >
-        Check answer
+        Next
       </button>
     </form>
   )

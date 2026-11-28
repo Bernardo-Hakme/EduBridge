@@ -9,13 +9,13 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
 import { api } from '../api/client'
-import type { Skill, SkillState } from '../api/types'
+import type { GraphNodeState, Skill } from '../api/types'
 import { skillStateColors } from '../lib/skillStateColors'
 
 const NODE_WIDTH = 210
 const NODE_HEIGHT = 64
 
-function layoutSkills(skills: Skill[], states: Record<string, SkillState>) {
+function layoutSkills(skills: Skill[], states: Record<string, GraphNodeState>) {
   const graph = new dagre.graphlib.Graph()
   graph.setDefaultEdgeLabel(() => ({}))
   graph.setGraph({ rankdir: 'LR', nodesep: 35, ranksep: 85 })
@@ -68,7 +68,7 @@ export function SkillGraph({
   graphState = {},
 }: {
   /** Latest backend state for each skill, such as a diagnostic answer response. */
-  graphState?: Record<string, SkillState>
+  graphState?: Record<string, GraphNodeState>
 }) {
   const [skills, setSkills] = useState<Skill[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -91,7 +91,7 @@ export function SkillGraph({
     return <p className="rounded-xl bg-red-50 p-4 text-red-800">{error}</p>
   }
   if (skills.length === 0) {
-    return <p className="p-4 text-slate-500">Loading placeholder skill graph…</p>
+    return <p className="p-4 text-slate-500">Loading skill graph…</p>
   }
 
   return (

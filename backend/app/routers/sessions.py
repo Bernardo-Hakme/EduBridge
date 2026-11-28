@@ -1,144 +1,155 @@
-"""Mock diagnostic session endpoints for parallel frontend/backend work."""
+"""Diagnostic session endpoints: start, answer, results."""
 
-from uuid import uuid4
+from typing import Literal
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends, Query
+from sqlmodel import Session
 
+from app.config import settings
+from app.content.loader import get_content
+from app.db import get_session
+from app.diagnostic import current_item, start_session, submit_answer
+from app.errors import ApiError
+from app.i18n import RequestLanguage, check_language
+from app.models import Student, TestSession
+from app.presenters import graph_state, next_steps, question_out, tutor_result
 from app.schemas import (
     CreateSessionRequest,
-    CreateSessionResponse,
-    PlanStep,
-    ProfileItem,
-    Question,
-    QuestionType,
-    SessionResultResponse,
-    SkillState,
+    NextStepsResponse,
+    SessionStartedResponse,
     SubmitAnswerRequest,
     SubmitAnswerResponse,
+    TutorResultResponse,
 )
 
 router = APIRouter(tags=["sessions"])
-
-
-def _mock_question(question_id: str, prompt: str) -> Question:
-    """Build a client-safe placeholder numeric question.
-
-    Args:
-        question_id: Stable identifier for this mock prompt.
-        prompt: Text presented to the learner.
-
-    Returns:
-        Question: Mock payload with no answer key.
-    """
-    return Question(
-        id=question_id,
-        skill_id="addition",
-        prompt=prompt,
-        type=QuestionType.NUMERIC,
-    )
-
-
-@router.post("/sessions", response_model=CreateSessionResponse)
-def create_session(payload: CreateSessionRequest) -> CreateSessionResponse:
-    """Create a mock session and return its first question.
-
-    Args:
-        payload: Learner name from the frontend.
-
-    Returns:
-        CreateSessionResponse: A generated ID and a clearly mocked prompt.
-    """
-    del payload
-    return CreateSessionResponse(
-        session_id=str(uuid4()),
-        first_question=_mock_question("mock-q1", "MOCK: What is 2 + 2?"),
-    )
-
-
-@router.post(
-    "/sessions/{session_id}/answers",
-    response_model=SubmitAnswerResponse,
+ViewParam = Literal["student", "tutor"]
+VIEW_QUERY = Query(
+    default="student",
+    description="student: graph shows only unknown/probing/assessed; "
+    "tutor: full engine states",
 )
-def submit_answer(
+
+
+def _session_and_student(db: Session, session_id: str) -> tuple[TestSession, Student]:
+    """Load a session and its student.
+
+    Raises:
+        ApiError: 404 ``session_not_found``.
+    """
+    session = db.get(TestSession, session_id)
+    if session is None:
+        raise ApiError(404, "session_not_found", "Session not found")
+    return session, db.get(Student, session.student_id)
+
+
+def _finished(session: TestSession) -> None:
+    """Raise 409 ``session_not_finished`` unless the session has a result."""
+    if session.status != "finished" or not session.result_json:
+        raise ApiError(409, "session_not_finished", "The session has no result yet")
+
+
+@router.post("/sessions", response_model=SessionStartedResponse, status_code=201)
+def create_session(
+    payload: CreateSessionRequest,
+    view: ViewParam = VIEW_QUERY,
+    language: RequestLanguage = Depends(),
+    db: Session = Depends(get_session),
+) -> SessionStartedResponse:
+    """Start a session for an existing student and return the first question.
+
+    The language is the body's ``ui_lang``, else ``?lang=``/``Accept-Language``,
+    else the student's ``ui_lang``.
+    """
+    content = get_content()
+    student = db.get(Student, payload.student_id)
+    if student is None:
+        raise ApiError(404, "student_not_found", "Student not found")
+    ui_lang = (
+        check_language(payload.ui_lang)
+        if payload.ui_lang
+        else language.or_default(student.ui_lang)
+    )
+    outcome = start_session(
+        db,
+        content,
+        student,
+        ui_lang=ui_lang,
+        max_questions=settings.engine_max_questions,
+    )
+    return SessionStartedResponse(
+        session_id=outcome.session.id,
+        student_id=student.id,
+        status="next",
+        start_band=outcome.session.start_band,
+        max_questions=settings.engine_max_questions,
+        first_question=question_out(outcome.next_item, outcome.session, seq=1),
+        graph_state=graph_state(outcome.run, outcome.next_item, view),
+    )
+
+
+@router.post("/sessions/{session_id}/answers", response_model=SubmitAnswerResponse)
+def post_answer(
     session_id: str,
     payload: SubmitAnswerRequest,
+    view: ViewParam = VIEW_QUERY,
+    db: Session = Depends(get_session),
 ) -> SubmitAnswerResponse:
-    """Return a fixed mock answer evaluation and graph update.
+    """Submit the answer to the current question and get the next one.
 
-    Args:
-        session_id: Session identifier supplied by the client.
-        payload: Question ID and learner-provided answer.
-
-    Returns:
-        SubmitAnswerResponse: A mock result, never an answer key.
+    ``item_id`` must be the question the session is showing (409
+    ``item_mismatch``). Re-sending an already answered item changes nothing and
+    returns the current state. The response never says whether the answer was
+    right.
     """
-    del session_id
-    finished = payload.question_id == "mock-q2"
+    content = get_content()
+    session, student = _session_and_student(db, session_id)
+    outcome = submit_answer(
+        db,
+        content,
+        session,
+        student,
+        item_id=payload.item_id,
+        chosen_option_id=payload.chosen_option_id,
+        numeric_answer=payload.numeric_answer,
+        response_ms=payload.response_ms,
+        max_questions=settings.engine_max_questions,
+    )
+    session = outcome.session
+    item = current_item(content, session)
+    asked = outcome.run.questions_asked
     return SubmitAnswerResponse(
-        correct=True,
-        finished=finished,
-        next_question=(
-            None if finished else _mock_question("mock-q2", "MOCK: What is 3 + 4?")
-        ),
-        graph_state={
-            "addition": SkillState.MASTERED,
-            "subtraction": SkillState.PROBING,
-            "multiplication": SkillState.UNKNOWN,
-            "division": SkillState.UNKNOWN,
-        },
+        status="next" if item is not None else "done",
+        next_question=question_out(item, session, seq=asked + 1) if item else None,
+        questions_asked=asked,
+        graph_state=graph_state(outcome.run, item, view),
     )
 
 
-@router.get(
-    "/sessions/{session_id}/result",
-    response_model=SessionResultResponse,
-)
-def get_session_result(session_id: str) -> SessionResultResponse:
-    """Return a sample profile and recovery plan for API contract work.
+@router.get("/sessions/{session_id}/result", response_model=TutorResultResponse)
+def get_session_result(
+    session_id: str,
+    language: RequestLanguage = Depends(),
+    db: Session = Depends(get_session),
+) -> TutorResultResponse:
+    """Return the tutor-facing result: root causes, plan, misconceptions.
 
-    Args:
-        session_id: Session identifier supplied by the client.
-
-    Returns:
-        SessionResultResponse: A deterministic mock result.
+    Language: ``?lang=``/``Accept-Language``, else the session's language.
     """
-    del session_id
-    return SessionResultResponse(
-        profile=[
-            ProfileItem(
-                skill_id="addition",
-                name="Whole-number addition",
-                mastery_pct=100,
-            ),
-            ProfileItem(
-                skill_id="subtraction",
-                name="Whole-number subtraction",
-                mastery_pct=65,
-            ),
-            ProfileItem(
-                skill_id="multiplication",
-                name="Whole-number multiplication",
-                mastery_pct=45,
-            ),
-            ProfileItem(
-                skill_id="division",
-                name="Whole-number division",
-                mastery_pct=20,
-            ),
-        ],
-        root_causes=["division"],
-        explanation="MOCK: Division is the current practice priority.",
-        plan=[
-            PlanStep(
-                step=1,
-                skill_id="division",
-                title="MOCK: Practice whole-number division",
-                practice_items=[
-                    _mock_question(
-                        "mock-practice-1",
-                        "MOCK: Share 12 objects into 3 groups.",
-                    )
-                ],
-            )
-        ],
+    session, student = _session_and_student(db, session_id)
+    _finished(session)
+    return tutor_result(
+        get_content(), session, student, language.or_default(session.ui_lang)
     )
+
+
+@router.get("/sessions/{session_id}/next-steps", response_model=NextStepsResponse)
+def get_next_steps(
+    session_id: str,
+    language: RequestLanguage = Depends(),
+    db: Session = Depends(get_session),
+) -> NextStepsResponse:
+    """Return the student-facing "next steps" view (no scores, no misconceptions)."""
+    session, _ = _session_and_student(db, session_id)
+    _finished(session)
+    return next_steps(get_content(), session, language.or_default(session.ui_lang))

@@ -1,0 +1,224 @@
+"""Turn engine and content objects into client-safe API payloads.
+
+Every function that builds a student-facing payload lives here, so the rule
+"no answer keys, no correctness, no misconception IDs" is checked in one place.
+"""
+
+import json
+from typing import Any
+
+from app.content.loader import Content
+from app.content.models import ItemDef, SkillDef
+from app.engine.adaptive import DiagnosticRun, SkillStatus
+from app.engine.planner import build_plan, resources_for, skill_name
+from app.i18n import pick
+from app.llm import ExplanationInput, teacher_explanation
+from app.models import Student, TestSession
+from app.schemas import (
+    AnswerOption,
+    Explanation,
+    GraphNodeState,
+    NextStepsResponse,
+    Question,
+    QuestionType,
+    Resource,
+    Skill,
+    SkillRef,
+    TutorResultResponse,
+)
+
+View = str  # "student" or "tutor"
+
+
+def skill_out(skill: SkillDef, lang: str) -> Skill:
+    """Return a graph node with its name in ``lang`` (English fallback)."""
+    name, used, translation = pick(skill.name_i18n, lang, skill.i18n_review)
+    return Skill(
+        id=skill.id,
+        name=name,
+        name_lang=used,
+        translation=translation,
+        strand=skill.strand,
+        nl_domain=skill.nl_domain,
+        year_intro=skill.year_intro,
+        band=skill.band,
+        keystone=skill.keystone,
+        active=skill.active,
+        prerequisites=skill.prereqs,
+    )
+
+
+def question_out(item: ItemDef, session: TestSession, seq: int) -> Question:
+    """Return the client-safe question in the session's language.
+
+    Options come in the session's stored shuffled order and carry only an ID
+    and a text. ``correct_option_id`` and misconception tags are never copied.
+    """
+    lang = session.ui_lang
+    stem, used, translation = pick(item.stem_i18n, lang, item.i18n_review)
+    options = None
+    if item.type == "mc":
+        order = json.loads(session.option_order_json or "[]") or [
+            option.id for option in item.options
+        ]
+        by_id = {option.id: option for option in item.options}
+        options = [
+            AnswerOption(
+                id=option_id,
+                text=pick(by_id[option_id].text_i18n, used, item.i18n_review)[0],
+            )
+            for option_id in order
+        ]
+    return Question(
+        item_id=item.id,
+        skill_id=item.skill,
+        seq=seq,
+        type=QuestionType.MULTIPLE_CHOICE
+        if item.type == "mc"
+        else QuestionType.NUMERIC,
+        stem=stem,
+        options=options,
+        lang=used,
+        translation=translation,
+        language_load=item.language_load,
+        fluency=item.fluency,
+        visual=item.visual,
+    )
+
+
+def graph_state(
+    run: DiagnosticRun, current: ItemDef | None, view: View
+) -> dict[str, GraphNodeState]:
+    """Return the graph colouring for ``view``.
+
+    The student view only distinguishes ``unknown``, ``probing`` (current
+    skill) and ``assessed`` (tested at least once), so colours never reveal
+    whether an answer was right. The tutor view shows full engine states.
+    """
+    states = run.assessments(final=current is None)
+    result: dict[str, GraphNodeState] = {}
+    for skill_id, state in states.items():
+        if current is not None and skill_id == current.skill:
+            result[skill_id] = GraphNodeState.PROBING
+        elif view == "student":
+            result[skill_id] = (
+                GraphNodeState.ASSESSED if state.n_items else GraphNodeState.UNKNOWN
+            )
+        else:
+            result[skill_id] = GraphNodeState(state.status.value)
+    return result
+
+
+def _refs(content: Content, skill_ids: list[str], lang: str) -> list[SkillRef]:
+    return [SkillRef(skill_id=s, name=skill_name(content, s, lang)) for s in skill_ids]
+
+
+def resources_out(content: Content, skill_id: str, lang: str) -> list[Resource]:
+    """Return verified resources for ``skill_id`` (``lang``, English fallback)."""
+    return [
+        Resource(**resource.model_dump(exclude={"todo", "verified"}))
+        for resource in resources_for(content, skill_id, lang)
+    ]
+
+
+def tutor_result(
+    content: Content, session: TestSession, student: Student, lang: str
+) -> TutorResultResponse:
+    """Return the tutor view of a finished session's stored result."""
+    result: dict[str, Any] = json.loads(session.result_json or "{}")
+    plan = build_plan(content, result, lang)
+    misconceptions = [
+        {
+            "id": misconception_id,
+            "description": content.misconceptions[misconception_id].description,
+            "count": count,
+        }
+        for misconception_id, count in result["misconception_counts"].items()
+    ]
+    skill_states = [
+        {"skill_id": skill_id, "name": skill_name(content, skill_id, lang), **state}
+        for skill_id, state in result["skill_states"].items()
+    ]
+    explanation = teacher_explanation(
+        ExplanationInput(
+            lang=lang,
+            root_causes=[skill_name(content, s, lang) for s in result["root_causes"]],
+            plan=[
+                (step["name"], step["reason"]["code"], step["suggested_practice"])
+                for step in plan
+            ],
+            misconceptions=[(m["description"], m["count"]) for m in misconceptions],
+            unverified=[skill_name(content, s, lang) for s in result["unverified"]],
+            questions_asked=result["questions_asked"],
+            language_flag_skills=[
+                skill_name(content, flag["skill_id"], lang)
+                for flag in result["language_flags"]
+            ],
+        )
+    )
+    return TutorResultResponse(
+        session_id=session.id,
+        student_alias=student.alias,
+        is_simulated=result["is_simulated"],
+        content_version=result["content_version"],
+        engine_version=result["engine_version"],
+        lang=lang,
+        questions_asked=result["questions_asked"],
+        stopped_reason=result["stopped_reason"],
+        root_causes=_refs(content, result["root_causes"], lang),
+        plan=plan,
+        blocked=_refs(content, result["blocked"], lang),
+        unverified=_refs(content, result["unverified"], lang),
+        misconceptions=misconceptions,
+        skill_states=skill_states,
+        language_flags=result["language_flags"],
+        explanation=Explanation(text=explanation.text, source=explanation.source),
+    )
+
+
+NEXT_STEPS_MESSAGES = {
+    "en": {
+        "steps": "Thank you! Next, you will practise: {skills}.",
+        "none": "Thank you! Your tutor will choose the next topic with you.",
+    },
+    "de": {
+        "steps": "Danke! Als Nächstes übst du: {skills}.",
+        "none": "Danke! Deine Lehrkraft sucht mit dir das nächste Thema aus.",
+    },
+    "uk": {
+        "steps": "Дякуємо! Далі ти потренуєш: {skills}.",
+        "none": "Дякуємо! Твій учитель разом з тобою обере наступну тему.",
+    },
+}
+MAX_NEXT_STEPS = 2
+
+
+def next_steps(content: Content, session: TestSession, lang: str) -> NextStepsResponse:
+    """Return the student view: up to two skills to practise, no scores."""
+    result = json.loads(session.result_json or "{}")
+    skill_ids = [entry["skill_id"] for entry in result["gaps"]][:MAX_NEXT_STEPS]
+    refs = _refs(content, skill_ids, lang)
+    messages = NEXT_STEPS_MESSAGES.get(lang, NEXT_STEPS_MESSAGES["en"])
+    message = (
+        messages["steps"].format(skills=", ".join(ref.name for ref in refs))
+        if refs
+        else messages["none"]
+    )
+    return NextStepsResponse(
+        session_id=session.id, lang=lang, message=message, next_steps=refs
+    )
+
+
+def heatmap_states(
+    result_json: str | None,
+) -> tuple[dict[str, str], list[str], bool | None]:
+    """Return ``(states, root causes, is_simulated)`` from a stored result."""
+    if not result_json:
+        return {}, [], None
+    result = json.loads(result_json)
+    states = {
+        skill_id: state["status"]
+        for skill_id, state in result["skill_states"].items()
+        if state["status"] != SkillStatus.UNKNOWN.value
+    }
+    return states, result["root_causes"], result["is_simulated"]

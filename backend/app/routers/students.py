@@ -1,9 +1,10 @@
 """Student endpoints."""
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, Response
 from sqlmodel import Session
 
 from app.db import get_session
+from app.errors import ApiError
 from app.models import Student
 
 router = APIRouter(tags=["students"])
@@ -21,11 +22,11 @@ def delete_student(student_id: str, db: Session = Depends(get_session)) -> Respo
         Response: Empty 204 response.
 
     Raises:
-        HTTPException: 404 if the student does not exist.
+        ApiError: 404 ``student_not_found``.
     """
     student = db.get(Student, student_id)
     if student is None:
-        raise HTTPException(status_code=404, detail="Student not found")
+        raise ApiError(404, "student_not_found", "Student not found")
     db.delete(student)
     db.commit()
     return Response(status_code=204)
