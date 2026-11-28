@@ -264,6 +264,13 @@ def parse_content(
         errors.extend(_check_item(item, misconception_ids, languages, langs_needed))
     errors.extend(_check_pairs(items, item_by_id))
 
+    used_misconceptions = {
+        option.misconception
+        for item in items
+        if item.skill in skill_by_id and skill_by_id[item.skill].active
+        for option in item.options
+        if option.misconception
+    }
     generated_signatures: dict[str, set[tuple[str, tuple[str, ...]]]] = {}
     for skill_id, factory in generators.items():
         skill = skill_by_id.get(skill_id)
@@ -284,12 +291,21 @@ def parse_content(
                 _check_item(generated, misconception_ids, languages, langs_needed)
             )
             signatures.add(generated.signature())
+            if skill.active:
+                used_misconceptions.update(
+                    option.misconception
+                    for option in generated.options
+                    if option.misconception
+                )
         generated_signatures[skill_id] = signatures
 
     errors.extend(
         _check_coverage(skills, items, generated_signatures, enforce_keystone_items)
     )
     errors.extend(_check_resources(resources, skill_by_id, languages))
+    errors.extend(
+        _check_explanations(misconception_ids, used_misconceptions, languages, required)
+    )
 
     if errors:
         raise ContentError(
@@ -495,6 +511,36 @@ def _check_coverage(
                 f"active keystone {skill.id} has fewer than 2 distinct items "
                 "(static items plus generator output)"
             )
+    return errors
+
+
+def _check_explanations(
+    misconceptions: Mapping[str, MisconceptionDef],
+    used: set[str],
+    languages: tuple[str, ...],
+    required: tuple[str, ...],
+) -> list[str]:
+    """Check learner/tutor explanations; misconceptions active content can
+    reveal need them in every required language."""
+    errors: list[str] = []
+    for misconception in misconceptions.values():
+        needed = required if misconception.id in used else ()
+        for audience in ("learner", "tutor"):
+            texts = getattr(misconception, f"{audience}_i18n")
+            errors.extend(
+                _check_translations(
+                    f"misconception {misconception.id} {audience} text",
+                    texts,
+                    languages,
+                    needed,
+                )
+            )
+        errors.extend(
+            f"misconception {misconception.id}: i18n_review for unknown language "
+            f"'{lang}'"
+            for lang in misconception.i18n_review
+            if lang not in languages
+        )
     return errors
 
 

@@ -497,3 +497,46 @@ def test_session_status_by_id(client: TestClient) -> None:
     reply = client.get(f"/api/sessions/{started['session_id']}")
     assert reply.status_code == 200 and reply.json()["questions_asked"] == 0
     assert client.get("/api/sessions/missing").status_code == 404
+
+
+# --- Feedback after the diagnostic -----
+
+
+def test_feedback_only_after_finish_with_learner_tips_and_tutor_review(
+    client: TestClient,
+) -> None:
+    student = _student(client, ui_lang="de")
+    started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
+    early = client.get(f"/api/sessions/{started['session_id']}/next-steps")
+    assert early.status_code == 409  # nothing before the test is done
+
+    known = {"N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "A01", "P01"}
+    session_id, responses = _run_session(client, student["id"], known.__contains__)
+    for payload in responses:
+        assert "tips" not in str(payload)
+
+    steps = client.get(f"/api/sessions/{session_id}/next-steps").json()
+    assert_student_safe(steps)
+    tips = [tip for step in steps["next_steps"] for tip in step["tips"]]
+    assert tips, "a learner with gaps gets at least one tip"
+    assert all(tip["lang"] == "de" and tip["translation"] == "machine" for tip in tips)
+    stems = {
+        resolve_item(get_content(), item_id).stem_i18n["de"]
+        for item_id in get_content().item_by_id
+        if resolve_item(get_content(), item_id).stem_i18n.get("de")
+    }
+    assert not any(stem in tip["text"] for tip in tips for stem in stems)
+
+    result = client.get(f"/api/sessions/{session_id}/result?lang=en").json()
+    review = result["answers"]
+    assert len(review) == result["questions_asked"]
+    assert [row["seq"] for row in review] == list(range(1, len(review) + 1))
+    wrong = [row for row in review if not row["is_correct"]]
+    assert wrong
+    for row in review:
+        item = resolve_item(get_content(), row["item_id"])
+        expected = item.option(row["chosen_option_id"]).misconception
+        assert row["misconception_id"] == expected
+    assert all(row["correct_text"] and row["stem"] for row in review)
+    first = result["plan"][0]["observed_misconceptions"][0]
+    assert first["tutor_explanation"] and first["translation"] == "machine"

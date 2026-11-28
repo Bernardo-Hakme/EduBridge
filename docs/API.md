@@ -283,7 +283,10 @@ session language:
         {
           "id": "OPERATION_CONFUSION",
           "description": "Picks the wrong operation (adds instead of divides/multiplies, etc.).",
-          "count": 2
+          "count": 2,
+          "tutor_explanation": "The learner applies a different operation than the one shown. Ask them to say the operation aloud and estimate first; check whether the answer should be bigger or smaller.",
+          "explanation_lang": "en",
+          "translation": "machine"
         }
       ],
       "resources": [],
@@ -310,6 +313,21 @@ session language:
       "n_correct": 0
     }
   ],
+  "answers": [
+    {
+      "seq": 1,
+      "item_id": "Q-F02",
+      "skill_id": "F02",
+      "skill_name": "Fractions on the number line, equivalence",
+      "stem": "Which is larger: 1/3 or 1/5?",
+      "chosen_option_id": "Q-F02-o2",
+      "chosen_text": "1/5",
+      "correct_text": "1/3",
+      "is_correct": false,
+      "misconception_id": "BIGGER_DENOM_BIGGER_FRAC",
+      "misconception_description": "Thinks a larger denominator means a larger fraction."
+    }
+  ],
   "language_flags": [],
   "explanation": {
     "text": "Start with Division as sharing/grouping, fact families: the check found a gap there, while the skills it builds on look secure. ...",
@@ -329,12 +347,23 @@ session language:
   only for now.
 - `language_flags` lists skills where the number version of a verbal/non-verbal
   item pair was right and the word version wrong.
+- `answers` reviews every question in order: the learner's choice, the correct
+  answer and the misconception the choice revealed (`null` for wrong options
+  without a known cause). Tutor view only, and only after the session is
+  finished.
+- `observed_misconceptions[].tutor_explanation` says why learners make the
+  error and what to try. All explanation texts are AI drafts
+  (`translation: "machine"`, English included) until a teacher reviews them;
+  label them in the UI.
 
 ## Student next steps
 
 `GET /api/sessions/{id}/next-steps?lang=&region=`: a short, score-free view
-for the learner. Each step carries learner resources (empty until resources are
-verified):
+for the learner, available only after the session is finished (`409
+session_not_finished` before). Each step carries up to two `tips` (friendly
+explanations of the traps the learner fell into, with their own example,
+never a test question, no codes or counts; AI-drafted, `translation:
+"machine"`) and learner resources (empty until resources are verified):
 
 ```json
 {
@@ -343,8 +372,19 @@ verified):
   "region": "DE",
   "message": "Danke! Als Nächstes übst du: Division als Verteilen und Aufteilen, Umkehraufgaben, Stammbrüche und gleich große Teile.",
   "next_steps": [
-    {"skill_id": "N06", "name": "Division als Verteilen und Aufteilen, Umkehraufgaben", "resources": []},
-    {"skill_id": "F01", "name": "Stammbrüche und gleich große Teile", "resources": []}
+    {
+      "skill_id": "N06",
+      "name": "Division als Verteilen und Aufteilen, Umkehraufgaben",
+      "tips": [
+        {
+          "text": "Schau zuerst auf das Zeichen und sag, was es bedeutet: '·' heißt Gruppen von, ':' heißt gerecht verteilen. 35 : 5 fragt, wie viele in jeder von 5 Gruppen sind: 7.",
+          "lang": "de",
+          "translation": "machine"
+        }
+      ],
+      "resources": []
+    },
+    {"skill_id": "F01", "name": "Stammbrüche und gleich große Teile", "tips": [], "resources": []}
   ]
 }
 ```

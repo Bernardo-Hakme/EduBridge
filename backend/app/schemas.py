@@ -248,11 +248,34 @@ class SkillRef(BaseModel):
 
 
 class ObservedMisconception(BaseModel):
-    """A misconception seen in this session (tutor view only)."""
+    """A misconception seen in this session (tutor view only).
+
+    ``tutor_explanation`` says why learners make this error and what to try;
+    ``translation`` is ``machine`` for AI-drafted, unreviewed text.
+    """
 
     id: str
     description: str
     count: int
+    tutor_explanation: str | None = None
+    explanation_lang: str | None = None
+    translation: Translation | None = None
+
+
+class AnswerReview(BaseModel):
+    """One answered question with the key (tutor view, finished sessions only)."""
+
+    seq: int
+    item_id: str
+    skill_id: str
+    skill_name: str
+    stem: str
+    chosen_option_id: str | None
+    chosen_text: str | None
+    correct_text: str
+    is_correct: bool
+    misconception_id: str | None
+    misconception_description: str | None
 
 
 class PlanReason(BaseModel):
@@ -320,15 +343,25 @@ class TutorResultResponse(BaseModel):
     unverified: list[SkillRef]
     misconceptions: list[ObservedMisconception]
     skill_states: list[SkillStateOut]
+    answers: list[AnswerReview]
     language_flags: list[LanguageFlag]
     explanation: Explanation
 
 
+class LearnerTip(BaseModel):
+    """A friendly "common trap and how to avoid it" note, without any codes."""
+
+    text: str
+    lang: str
+    translation: Translation
+
+
 class NextStep(BaseModel):
-    """A skill to practise and learner resources for it."""
+    """A skill to practise, tips about the traps seen, and learner resources."""
 
     skill_id: str
     name: str
+    tips: list[LearnerTip]
     resources: list[Resource]
 
 

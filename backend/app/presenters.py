@@ -9,15 +9,23 @@ from typing import Any
 
 from app.content.loader import Content
 from app.content.models import INTERNAL_RESOURCE_FIELDS, ItemDef, SkillDef
-from app.engine.adaptive import DiagnosticRun, SkillStatus
-from app.engine.planner import build_plan, resources_for, skill_name
+from app.engine.adaptive import DiagnosticRun, SkillStatus, resolve_item
+from app.engine.planner import (
+    build_plan,
+    explanation,
+    observed_misconception,
+    resources_for,
+    skill_name,
+)
 from app.i18n import pick
 from app.llm import ExplanationInput, teacher_explanation
-from app.models import Student, TestSession
+from app.models import Answer, Student, TestSession
 from app.schemas import (
     AnswerOption,
+    AnswerReview,
     Explanation,
     GraphNodeState,
+    LearnerTip,
     NextStep,
     NextStepsResponse,
     Question,
@@ -128,12 +136,61 @@ def resources_out(
     ]
 
 
+def answer_reviews(
+    content: Content, answers: list[Answer], lang: str
+) -> list[AnswerReview]:
+    """Return each answered question with the learner's choice and the key.
+
+    Tutor view of finished sessions only. Items that no longer exist in the
+    content are shown with a placeholder stem.
+    """
+    reviews = []
+    for answer in answers:
+        item = resolve_item(content, answer.item_id)
+        misconception = (
+            content.misconceptions.get(answer.misconception_id)
+            if answer.misconception_id
+            else None
+        )
+        if item is None:
+            stem, chosen_text, correct_text = "(item no longer in content)", None, "?"
+        else:
+            stem = pick(item.stem_i18n, lang, item.i18n_review)[0]
+            chosen = item.option(answer.chosen_option_id or "")
+            chosen_text = (
+                pick(chosen.text_i18n, lang, item.i18n_review)[0]
+                if chosen
+                else answer.numeric_answer
+            )
+            correct = item.option(item.correct_option_id)
+            correct_text = pick(correct.text_i18n, lang, item.i18n_review)[0]
+        reviews.append(
+            AnswerReview(
+                seq=answer.seq,
+                item_id=answer.item_id,
+                skill_id=answer.skill_id,
+                skill_name=skill_name(content, answer.skill_id, lang),
+                stem=stem,
+                chosen_option_id=answer.chosen_option_id,
+                chosen_text=chosen_text,
+                correct_text=correct_text,
+                is_correct=answer.is_correct,
+                misconception_id=answer.misconception_id,
+                misconception_description=(
+                    misconception.description if misconception else None
+                ),
+            )
+        )
+    return reviews
+
+
 def tutor_result(
     content: Content,
     session: TestSession,
     student: Student,
     lang: str,
     region: str | None = None,
+    answers: list[Answer] | None = None,
 ) -> TutorResultResponse:
     """Return the tutor view of a finished session's stored result.
 
@@ -146,11 +203,7 @@ def tutor_result(
         content, result, lang, learner_lang=session.ui_lang, region=region
     )
     misconceptions = [
-        {
-            "id": misconception_id,
-            "description": content.misconceptions[misconception_id].description,
-            "count": count,
-        }
+        observed_misconception(content, misconception_id, count, lang)
         for misconception_id, count in result["misconception_counts"].items()
     ]
     skill_states = [
@@ -190,6 +243,7 @@ def tutor_result(
         unverified=_refs(content, result["unverified"], lang),
         misconceptions=misconceptions,
         skill_states=skill_states,
+        answers=answer_reviews(content, answers or [], lang),
         language_flags=result["language_flags"],
         explanation=Explanation(text=explanation.text, source=explanation.source),
     )
@@ -212,6 +266,26 @@ NEXT_STEPS_MESSAGES = {
 MAX_NEXT_STEPS = 2
 
 
+MAX_TIPS_PER_STEP = 2
+
+
+def learner_tips(
+    content: Content, counts: dict[str, int], lang: str
+) -> list[LearnerTip]:
+    """Return friendly tips for the most frequent traps on one skill.
+
+    Only the explanation text is sent: no misconception IDs, no counts and no
+    test questions.
+    """
+    ordered = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
+    tips = []
+    for misconception_id, _ in ordered[:MAX_TIPS_PER_STEP]:
+        text = explanation(content, misconception_id, "learner", lang)
+        if text is not None:
+            tips.append(LearnerTip(text=text[0], lang=text[1], translation=text[2]))
+    return tips
+
+
 def next_steps(
     content: Content, session: TestSession, lang: str, region: str | None = None
 ) -> NextStepsResponse:
@@ -229,10 +303,12 @@ def next_steps(
         if refs
         else messages["none"]
     )
+    by_skill = result.get("misconceptions_by_skill", {})
     steps = [
         NextStep(
             skill_id=ref.skill_id,
             name=ref.name,
+            tips=learner_tips(content, by_skill.get(ref.skill_id, {}), lang),
             resources=resources_out(
                 content, ref.skill_id, lang, region, audience="learner"
             ),

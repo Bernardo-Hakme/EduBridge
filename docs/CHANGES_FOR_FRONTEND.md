@@ -130,3 +130,18 @@ Still to do on the frontend:
   shared tablet notices a session that is not theirs.
 - `api.getSession(id)` returns the same view by ID.
 - Uses the Vite proxy (same origin), so cookies work without CORS settings.
+
+## Feedback after the diagnostic
+
+- **Learner** (`/next-steps`, finished sessions only): each `NextStep` has
+  `tips: {text, lang, translation}[]`, friendly explanations of the traps the
+  learner fell into. No codes or counts. Show them under each skill.
+- **Tutor** (`/result`): `observed_misconceptions[]` gained
+  `tutor_explanation`, `explanation_lang`, `translation`; new `answers[]`
+  (`AnswerReview`) lists each question, the learner's answer, the correct
+  answer and the misconception. Good for an "answer review" table.
+- All explanation texts are AI-drafted (`translation: "machine"`, also in
+  English): label them, for example "AI-drafted, not yet reviewed by a
+  teacher".
+- Nothing new appears during the test; the endpoints return 409 until the
+  session is finished.

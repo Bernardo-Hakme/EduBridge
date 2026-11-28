@@ -99,8 +99,23 @@ items have `en` and `de` texts.
 Each wrong option names the error that produces it, for example
 `ADD_NUM_ADD_DEN` (1/2 + 1/3 = 2/5) or `SMALLER_FROM_LARGER` (62 - 38 = 36).
 Tag a distractor only when the error reliably produces that value; leave
-`misconception: null` for near misses with no clear cause. Descriptions are
-shown to tutors (English only for now).
+`misconception: null` for near misses with no clear cause.
+
+Each misconception that active content can reveal also has after-test
+explanations (the loader requires them in `en` and `de`):
+
+- `learner_i18n`: a short, friendly "common trap and how to avoid it" note,
+  shown on the learner's next-steps page. Use its **own example**, never the
+  numbers of a test question (a later diagnostic could show the same item),
+  and no blame, scores or codes.
+- `tutor_i18n`: why learners make this error and one concrete teaching move.
+- `i18n_review` per language, English included: `machine` until a maths
+  teacher has reviewed the text, then `reviewed`. `drafted_by` records the
+  origin.
+
+The current 28 sets of texts (en/de/uk) were drafted by an AI (Claude) on
+2026-11-28 and are all unreviewed. `description` stays the short technical
+label (English).
 
 ## Language load and translation
 

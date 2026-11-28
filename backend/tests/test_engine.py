@@ -82,7 +82,17 @@ def _content(keystone_items: int = 3, extra_items: list[dict] | None = None) -> 
     return parse_content(
         {"content_version": "", "meta": FIXTURE_META, "skills": skills},
         {"items": items},
-        {"misconceptions": [{"id": "M1", "description": "Test misconception"}]},
+        {
+            "misconceptions": [
+                {
+                    "id": "M1",
+                    "description": "Test misconception",
+                    "learner_i18n": {"en": "Learner tip", "de": "Tipp"},
+                    "tutor_i18n": {"en": "Tutor note", "de": "Hinweis"},
+                    "i18n_review": {"en": "machine", "de": "machine"},
+                }
+            ]
+        },
         {
             "resources": [
                 {
@@ -397,7 +407,14 @@ def test_plan_orders_root_causes_first_with_reasons_and_resources() -> None:
     assert plan[1]["reason_text"] == "Blockiert durch Skill C."
     assert [r["title"] for r in plan[0]["resources"]] == ["C practice (de)"]
     assert plan[0]["observed_misconceptions"] == [
-        {"id": "M1", "description": "Test misconception", "count": 2}
+        {
+            "id": "M1",
+            "description": "Test misconception",
+            "count": 2,
+            "tutor_explanation": "Hinweis",
+            "explanation_lang": "de",
+            "translation": "machine",
+        }
     ]
     assert plan[0]["suggested_practice"] > 0
     assert plan[1]["resources"] == []

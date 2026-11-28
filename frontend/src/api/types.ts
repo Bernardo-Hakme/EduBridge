@@ -153,6 +153,26 @@ export type ObservedMisconception = {
   id: string
   description: string
   count: number
+  /** Why learners make this error and what to try (tutor view). */
+  tutor_explanation: string | null
+  explanation_lang: string | null
+  /** 'machine' = AI-drafted, not yet reviewed: label it in the UI. */
+  translation: Translation | null
+}
+
+/** One answered question with the key (tutor view, finished sessions only). */
+export type AnswerReview = {
+  seq: number
+  item_id: string
+  skill_id: string
+  skill_name: string
+  stem: string
+  chosen_option_id: string | null
+  chosen_text: string | null
+  correct_text: string
+  is_correct: boolean
+  misconception_id: string | null
+  misconception_description: string | null
 }
 
 export type PlanReason = {
@@ -206,14 +226,23 @@ export type TutorResultResponse = {
   unverified: SkillRef[]
   misconceptions: ObservedMisconception[]
   skill_states: SkillStateOut[]
+  answers: AnswerReview[]
   language_flags: LanguageFlag[]
   explanation: { text: string; source: 'template' | 'llm' }
 }
 
 /** Student-facing summary: what to practise next, no scores. */
+/** Friendly "common trap" note for the learner; no codes, no scores. */
+export type LearnerTip = {
+  text: string
+  lang: string
+  translation: Translation
+}
+
 export type NextStep = {
   skill_id: string
   name: string
+  tips: LearnerTip[]
   resources: Resource[]
 }
 

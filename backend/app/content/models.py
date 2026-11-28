@@ -100,10 +100,22 @@ class ItemDef(ContentModel):
 
 
 class MisconceptionDef(ContentModel):
-    """A named, diagnosable error pattern."""
+    """A named, diagnosable error pattern.
+
+    ``description`` is the short technical label. ``learner_i18n`` and
+    ``tutor_i18n`` are the explanations shown after a finished diagnostic: a
+    friendly "common trap and how to avoid it" for the learner (with its own
+    example, never a test question) and a "why and what to try" note for the
+    tutor. ``i18n_review`` labels each language, English included, as
+    ``machine`` (AI-drafted) until a person marks it ``reviewed``.
+    """
 
     id: str
     description: str
+    learner_i18n: dict[str, str] = Field(default_factory=dict)
+    tutor_i18n: dict[str, str] = Field(default_factory=dict)
+    i18n_review: dict[str, ReviewState] = Field(default_factory=dict)
+    drafted_by: str | None = None
 
 
 # Curation metadata that is never sent to clients.

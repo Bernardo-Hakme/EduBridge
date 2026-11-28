@@ -89,7 +89,16 @@ def _docs() -> dict:
                 _item("QB2", "B", "3 - 2 = ?"),
             ]
         },
-        "misconceptions": {"misconceptions": [{"id": "M1", "description": "Test"}]},
+        "misconceptions": {
+            "misconceptions": [
+                {
+                    "id": "M1",
+                    "description": "Test",
+                    "learner_i18n": {"en": "Watch out.", "de": "Pass auf."},
+                    "tutor_i18n": {"en": "Try this.", "de": "Versuchen Sie das."},
+                }
+            ]
+        },
         "resources": {"resources": []},
     }
 
@@ -145,6 +154,28 @@ def test_unknown_misconception_is_rejected() -> None:
     docs = _docs()
     docs["items"]["items"][0]["options"][1]["misconception"] = "NOPE"
     _expect_error(docs, "unknown misconception NOPE")
+
+
+def test_used_misconception_needs_learner_and_tutor_texts() -> None:
+    docs = _docs()
+    del docs["misconceptions"]["misconceptions"][0]["tutor_i18n"]["de"]
+    _expect_error(docs, "misconception M1 tutor text: missing 'de' text")
+
+
+def test_unused_misconception_needs_no_texts() -> None:
+    docs = _docs()
+    docs["misconceptions"]["misconceptions"].append({"id": "M2", "description": "x"})
+    assert "M2" in _parse(docs).misconceptions
+
+
+def test_real_explanations_are_labelled_ai_drafts() -> None:
+    content = load_content(DATA_DIR)
+    explained = [m for m in content.misconceptions.values() if m.learner_i18n]
+    assert len(explained) >= 28
+    for misconception in explained:
+        assert set(misconception.learner_i18n) == {"en", "de", "uk"}
+        assert set(misconception.tutor_i18n) == {"en", "de", "uk"}
+        assert set(misconception.i18n_review.values()) == {"machine"}
 
 
 def test_correct_option_must_not_carry_misconception() -> None:

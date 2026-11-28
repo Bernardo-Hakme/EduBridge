@@ -133,6 +133,37 @@ def reason_text(content: Content, reason: Mapping[str, Any], lang: str) -> str:
     return templates[reason["code"]].format(skills=names)
 
 
+def explanation(
+    content: Content, misconception_id: str, audience: str, lang: str
+) -> tuple[str, str, str] | None:
+    """Return ``(text, language used, translation label)`` or ``None``.
+
+    ``audience`` is ``learner`` or ``tutor``. Falls back to English. All
+    current texts, English included, are AI drafts labelled ``machine``.
+    """
+    misconception = content.misconceptions[misconception_id]
+    texts = getattr(misconception, f"{audience}_i18n")
+    if not texts.get("en"):
+        return None
+    used = lang if texts.get(lang) else "en"
+    return texts[used], used, misconception.i18n_review.get(used, "machine")
+
+
+def observed_misconception(
+    content: Content, misconception_id: str, count: int, lang: str
+) -> dict[str, Any]:
+    """Return a tutor-facing misconception entry with its explanation."""
+    tutor_text = explanation(content, misconception_id, "tutor", lang)
+    return {
+        "id": misconception_id,
+        "description": content.misconceptions[misconception_id].description,
+        "count": count,
+        "tutor_explanation": tutor_text[0] if tutor_text else None,
+        "explanation_lang": tutor_text[1] if tutor_text else None,
+        "translation": tutor_text[2] if tutor_text else None,
+    }
+
+
 def build_plan(
     content: Content,
     result: Mapping[str, Any],
@@ -166,13 +197,7 @@ def build_plan(
                 "reason": reason,
                 "reason_text": reason_text(content, reason, lang),
                 "observed_misconceptions": [
-                    {
-                        "id": misconception_id,
-                        "description": content.misconceptions[
-                            misconception_id
-                        ].description,
-                        "count": count,
-                    }
+                    observed_misconception(content, misconception_id, count, lang)
                     for misconception_id, count in by_skill.get(skill_id, {}).items()
                 ],
                 "resources": [

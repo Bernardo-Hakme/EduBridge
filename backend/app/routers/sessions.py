@@ -16,7 +16,13 @@ from sqlmodel import Session
 from app.config import settings
 from app.content.loader import get_content
 from app.db import get_session
-from app.diagnostic import current_item, load_run, start_session, submit_answer
+from app.diagnostic import (
+    current_item,
+    load_answers,
+    load_run,
+    start_session,
+    submit_answer,
+)
 from app.errors import ApiError
 from app.i18n import RequestLanguage, check_language, check_region
 from app.models import Cohort, Student, TestSession, as_utc, utc_now
@@ -263,6 +269,7 @@ def get_session_result(
         student,
         language.or_default(session.ui_lang),
         _region(db, student, region),
+        answers=load_answers(db, session.id),
     )
 
 
