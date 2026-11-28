@@ -309,12 +309,13 @@ def test_skills_filters(client: TestClient) -> None:
 def test_resources_endpoint(client: TestClient) -> None:
     reply = client.get("/api/skills/N04/resources?lang=de")
     assert reply.status_code == 200
-    assert reply.json() == {
-        "skill_id": "N04",
-        "lang": "de",
-        "region": None,
-        "resources": [],
-    }
+    body = reply.json()
+    assert (body["skill_id"], body["lang"], body["region"]) == ("N04", "de", None)
+    assert [r["title"] for r in body["resources"]] == ["Aufgaben zur Subtraktion"]
+    first = body["resources"][0]
+    assert first["url"].startswith("https://de.serlo.org/")
+    assert first["license"] == "CC BY-SA 4.0"
+    assert not {"verified", "notes", "checked_by", "last_checked"} & set(first)
     regional = client.get("/api/skills/N04/resources?region=at&audience=learner")
     assert regional.status_code == 200 and regional.json()["region"] == "AT"
     bad = client.get("/api/skills/N04/resources?region=Deutschland")

@@ -403,16 +403,32 @@ def test_fluency_stems_carry_no_time_limit() -> None:
             assert "second" not in item.stem_i18n["en"]
 
 
-def test_real_resources_are_unverified_candidates_or_todos() -> None:
-    """Nothing is marked verified until a person has checked it."""
+AUTOMATED_CHECKERS = {"automated-fetch", "claude-browser-review"}
+
+
+def test_real_resources_are_signed_off_by_a_person_or_unverified() -> None:
+    """Only a person may verify a resource; everything else stays a candidate."""
     content = load_content(DATA_DIR)
     assert {r.skill_id for r in content.resources} >= MVP_SKILLS
     for resource in content.resources:
-        assert not resource.verified
+        if resource.verified:
+            assert resource.checked_by not in AUTOMATED_CHECKERS, resource.url
+            assert resource.last_checked
         if resource.url is None:
             assert resource.todo
         else:
             assert resource.url.startswith("https://") and resource.notes
+
+
+def test_every_active_skill_has_a_verified_learner_resource() -> None:
+    content = load_content(DATA_DIR)
+    active = {skill.id for skill in content.skills if skill.active}
+    covered = {
+        r.skill_id
+        for r in content.resources
+        if r.verified and (r.audience or "learner") == "learner"
+    }
+    assert active <= covered
 
 
 def test_tampered_content_fails_version_check(tmp_path: Path) -> None:

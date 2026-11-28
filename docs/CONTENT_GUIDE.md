@@ -204,8 +204,10 @@ work in any German-speaking country.
 - Never add a URL nobody has opened. The current 131 candidates (Serlo, PhET,
   Khan Academy, Illustrative Mathematics via AccessIM) were opened in a
   rendering browser on 2026-11-28 by an AI review (`checked_by:
-  claude-browser-review`); each entry's `notes` say what was seen. None is
-  verified yet. The review and the sign-off steps are in
+  claude-browser-review`); each entry's `notes` say what was seen. On the same
+  day a person signed off the first entry per skill, audience and language
+  (85 entries, `verified: true`); the rest are unverified alternatives. The
+  review and the sign-off steps are in
   [`RESOURCE_REVIEW.md`](RESOURCE_REVIEW.md).
 - Link to the most specific page: an exercise set or article, a PhET build in
   the right language (`..._de.html`), a single IM lesson. Not a topic hub.

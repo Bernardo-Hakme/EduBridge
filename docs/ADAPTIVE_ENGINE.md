@@ -71,7 +71,7 @@ The API enum in `backend/app/schemas.py` uses the same spellings.
    reason (`root_cause`, `blocked_by` with the gap skills below it, or
    `unverified_prerequisites`), the misconceptions observed on that skill with
    their descriptions, verified resources in the UI language with English
-   fallback (none are verified yet, so the list is empty), and a suggested
+   fallback (85 signed-off entries: one per skill, audience and language), and a suggested
    practice count. The practice counts (6 for a root cause, 4 otherwise) are a
    placeholder heuristic, not an evidence-based dosage.
 9. **Stored result** (`TestSession.result_json`): `root_causes`, ordered

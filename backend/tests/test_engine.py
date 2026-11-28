@@ -505,7 +505,11 @@ def test_full_session_with_scripted_learner() -> None:
         assert statuses[skill_id] in ("mastered", "inferred_mastered")
     plan = build_plan(content, result, "en")
     assert plan[0]["reason_text"].startswith("Root cause")
-    assert plan[0]["resources"] == []  # no verified resources yet
+    # Verified resources only: the signed-off English learner and tutor picks.
+    assert sorted((r["audience"], r["language"]) for r in plan[0]["resources"]) == [
+        ("learner", "en"),
+        ("tutor", "en"),
+    ]
 
 
 # --- Resource ranking by language, region and audience -----

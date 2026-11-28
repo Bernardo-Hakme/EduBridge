@@ -3,9 +3,13 @@
 The practice resources in `backend/data/resources.json` were reviewed for
 every active skill. Each page was opened in a rendering browser, and its
 title, content, language version and licence were read. This was an AI
-review (`checked_by: claude-browser-review`). No person has signed it off,
-so **every entry is still `verified: false` and the app shows none of
-them yet.** See "How to sign off" at the end.
+review (`checked_by: claude-browser-review`).
+
+**Sign-off (2026-11-28):** André Amaral Thiele opened the 85 links in
+[`RESOURCE_CHECKLIST.md`](RESOURCE_CHECKLIST.md), the first pick per skill,
+audience and language, and confirmed they are good and working. Those 85 are
+`verified: true` and are served to the app. The other 46 entries are
+alternatives and stay `verified: false` until someone signs them off.
 
 ## Result in numbers
 
@@ -120,6 +124,7 @@ level and language, then sets in `resources.json`:
 
 A spot-check is enough to start: the first entry per skill and language
 (the table above) is what learners see first. After editing, run
-`python -m pytest tests/test_content.py`. The test
-`test_real_resources_are_unverified_candidates_or_todos` asserts nothing is
-verified, so it has to be removed or changed in the same commit.
+`python -m pytest tests/test_content.py`. The tests check that every verified
+entry names a person in `checked_by` (not `automated-fetch` or
+`claude-browser-review`) and that every active skill has at least one
+verified learner resource.

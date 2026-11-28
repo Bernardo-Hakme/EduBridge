@@ -1,5 +1,5 @@
 {
-  "note": "Only entries with verified: true are shown. verified may only be set by a person who opened the page and checked content, level, language and licence; then set checked_by and last_checked. Every candidate below was opened in a rendering browser on 2026-11-28 by an AI review (checked_by: claude-browser-review): title, content, language build and licence were read, but no person has checked them, so none is verified. See docs/RESOURCE_REVIEW.md.",
+  "note": "Only entries with verified: true are shown. verified may only be set by a person who opened the page and checked content, level, language and licence; then set checked_by and last_checked. All candidates were opened in a rendering browser on 2026-11-28 by an AI review (claude-browser-review). On 2026-11-28 a person signed off the first entry per skill, audience and language (85 entries, verified: true); the other entries are still unverified alternatives. See docs/RESOURCE_REVIEW.md.",
   "resources": [
     {
       "skill_id": "N01",
@@ -11,10 +11,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Zahlenspiel'). PhET learning goals: count out and identify how many objects, up to 20; subitize. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Zahlenspiel'). PhET learning goals: count out and identify how many objects, up to 20; subitize. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N01",
@@ -26,10 +26,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Number Play'). PhET learning goals: count out and identify how many objects, up to 20; subitize. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Number Play'). PhET learning goals: count out and identify how many objects, up to 20; subitize. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N01",
@@ -41,10 +41,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Лічба | Математика для наймолодших'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Лічба | Математика для наймолодших'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N02",
@@ -56,10 +56,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Mach zehn draus'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Mach zehn draus'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N02",
@@ -71,10 +71,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Make a Ten'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Make a Ten'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N02",
@@ -86,10 +86,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Влуч в десятку!'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Влуч в десятку!'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N02",
@@ -117,10 +117,10 @@
       "regions": null,
       "level": "US grade 1",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Numbers with Tens and Ones' in Grade 1, Unit 4 Numbers to 99. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Numbers with Tens and Ones' in Grade 1, Unit 4 Numbers to 99. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N03",
@@ -132,10 +132,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercise set starting with single-digit sums (2+5), with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercise set starting with single-digit sums (2+5), with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N03",
@@ -177,10 +177,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Make a Ten'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Make a Ten'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N03",
@@ -192,10 +192,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Влуч в десятку!'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Влуч в десятку!'). PhET learning goals: place value with ones, tens and hundreds; the make-a-ten addition strategy. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N03",
@@ -222,10 +222,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercise set with two-digit subtraction (e.g. 55−6) and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercise set with two-digit subtraction (e.g. 55−6) and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N04",
@@ -252,10 +252,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання і віднімання в межах 100'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання і віднімання в межах 100'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N04",
@@ -267,10 +267,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Addition and subtraction within 100'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Addition and subtraction within 100'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N04",
@@ -283,10 +283,10 @@
       "regions": null,
       "level": "US grade 2",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Subtract 2 Digits' in Grade 2, Unit 2 Adding and Subtracting within 100. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Subtract 2 Digits' in Grade 2, Unit 2 Adding and Subtracting within 100. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N05",
@@ -298,10 +298,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: times-table exercises (e.g. 5·8) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: times-table exercises (e.g. 5·8) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N05",
@@ -343,10 +343,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Arithmetic'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Arithmetic'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N05",
@@ -358,10 +358,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Арифметика'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Арифметика'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N05",
@@ -389,10 +389,10 @@
       "regions": null,
       "level": "US grade 3",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Multiplication for Equal Groups' in Grade 3, Unit 1 Introducing Multiplication. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Multiplication for Equal Groups' in Grade 3, Unit 1 Introducing Multiplication. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N06",
@@ -404,10 +404,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: division exercises with hints and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: division exercises with hints and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N06",
@@ -449,10 +449,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Arithmetic'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Arithmetic'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N06",
@@ -464,10 +464,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Арифметика'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Арифметика'). PhET learning goals: multiplication tables, factoring and division with an array model. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N06",
@@ -495,10 +495,10 @@
       "regions": null,
       "level": "US grade 3",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'How Many Groups?' in Grade 3, Unit 4 Relating Multiplication to Division. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'How Many Groups?' in Grade 3, Unit 4 Relating Multiplication to Division. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N07",
@@ -510,10 +510,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: rounding exercises (first one: round 458782 to hundreds) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: rounding exercises (first one: round 458782 to hundreds) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N07",
@@ -540,10 +540,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Числові розряди в межах 1 000 000'. Covers place value and expanded form; no rounding section was seen. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Числові розряди в межах 1 000 000'. Covers place value and expanded form; no rounding section was seen. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N07",
@@ -555,10 +555,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Place value through 1,000,000'. Covers place value and expanded form; no rounding section was seen. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Place value through 1,000,000'. Covers place value and expanded form; no rounding section was seen. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N07",
@@ -571,10 +571,10 @@
       "regions": null,
       "level": "US grade 4",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Round Numbers' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Round Numbers' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N08",
@@ -586,10 +586,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: column-addition exercises, partly word problems, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: column-addition exercises, partly word problems, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N08",
@@ -616,10 +616,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання в межах 1 000 000'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання в межах 1 000 000'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N08",
@@ -631,10 +631,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract through 1,000,000'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract through 1,000,000'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N08",
@@ -647,10 +647,10 @@
       "regions": null,
       "level": "US grade 4",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Standard Algorithm to Add and Subtract' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Standard Algorithm to Add and Subtract' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N09",
@@ -662,10 +662,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: long-multiplication exercises starting with 17·13, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: long-multiplication exercises starting with 17·13, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N09",
@@ -707,10 +707,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Area Model Multiplication'). PhET learning goals: represent multi-digit products as the area of a rectangle. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Area Model Multiplication'). PhET learning goals: represent multi-digit products as the area of a rectangle. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N09",
@@ -722,10 +722,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Площинна модель множення'). PhET learning goals: represent multi-digit products as the area of a rectangle. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Площинна модель множення'). PhET learning goals: represent multi-digit products as the area of a rectangle. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N09",
@@ -752,10 +752,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: article on long division with a YouTube video and GeoGebra applet (both load only after consent). Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: article on long division with a YouTube video and GeoGebra applet (both load only after consent). Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N10",
@@ -782,10 +782,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Множення та ділення багатоцифрових чисел'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Множення та ділення багатоцифрових чисел'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N10",
@@ -797,10 +797,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Multiply and divide multi-digit numbers'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Multiply and divide multi-digit numbers'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N14",
@@ -812,10 +812,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: GCD/LCM exercises (first one: LCM of 3 and 8) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: GCD/LCM exercises (first one: LCM of 3 and 8) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N14",
@@ -842,10 +842,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Дільники та кратні'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Дільники та кратні'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N14",
@@ -857,10 +857,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Factors and multiples'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Factors and multiples'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "N14",
@@ -873,10 +873,10 @@
       "regions": null,
       "level": "US grade 4",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Find Factors and Multiples' in Grade 4, Unit 1 Factors and Multiples. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Find Factors and Multiples' in Grade 4, Unit 1 Factors and Multiples. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F01",
@@ -888,10 +888,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises naming the shaded part of a picture as a fraction, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises naming the shaded part of a picture as a fraction, with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F01",
@@ -933,10 +933,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fractions: Intro'). PhET learning goals: convert between a picture, a numeric fraction and a point on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fractions: Intro'). PhET learning goals: convert between a picture, a numeric fraction and a point on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F01",
@@ -948,10 +948,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дроби: Вступ'). PhET learning goals: convert between a picture, a numeric fraction and a point on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дроби: Вступ'). PhET learning goals: convert between a picture, a numeric fraction and a point on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F01",
@@ -979,10 +979,10 @@
       "regions": null,
       "level": "US grade 3",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Name Parts as Fractions' in Grade 3, Unit 5 Fractions as Numbers. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Name Parts as Fractions' in Grade 3, Unit 5 Fractions as Numbers. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F02",
@@ -994,10 +994,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises on equivalent fractions by expanding. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises on equivalent fractions by expanding. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F02",
@@ -1039,10 +1039,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fractions: Equality'). PhET learning goals: make equivalent fractions; compare fractions on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fractions: Equality'). PhET learning goals: make equivalent fractions; compare fractions on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F02",
@@ -1054,10 +1054,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дроби: Рівність'). PhET learning goals: make equivalent fractions; compare fractions on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дроби: Рівність'). PhET learning goals: make equivalent fractions; compare fractions on a number line. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F02",
@@ -1085,10 +1085,10 @@
       "regions": null,
       "level": "US grade 3",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Equivalent Fractions on a Number Line' in Grade 3, Unit 5 Fractions as Numbers. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Equivalent Fractions on a Number Line' in Grade 3, Unit 5 Fractions as Numbers. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F03",
@@ -1100,10 +1100,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises comparing fractions with <, > and =. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises comparing fractions with <, > and =. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F03",
@@ -1145,10 +1145,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fraction Matcher'). PhET learning goals: match equal fractions in numbers and pictures; compare fractions. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Fraction Matcher'). PhET learning goals: match equal fractions in numbers and pictures; compare fractions. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F03",
@@ -1160,10 +1160,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Порівняння дробів'). PhET learning goals: match equal fractions in numbers and pictures; compare fractions. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Порівняння дробів'). PhET learning goals: match equal fractions in numbers and pictures; compare fractions. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F03",
@@ -1176,10 +1176,10 @@
       "regions": null,
       "level": "US grade 4",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Use Common Denominators to Compare' in Grade 4, Unit 2 Fraction Equivalence and Comparison. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Use Common Denominators to Compare' in Grade 4, Unit 2 Fraction Equivalence and Comparison. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F04",
@@ -1191,10 +1191,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: a large exercise set (sums, multiple choice, word problems) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: a large exercise set (sums, multiple choice, word problems) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F04",
@@ -1221,10 +1221,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання дробів із різними знаменниками'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання дробів із різними знаменниками'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F04",
@@ -1236,10 +1236,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract fractions (different denominators)'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract fractions (different denominators)'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F04",
@@ -1252,10 +1252,10 @@
       "regions": null,
       "level": "US grade 5",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'All Sorts of Denominators' in Grade 5, Unit 6 More Decimal and Fraction Operations. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'All Sorts of Denominators' in Grade 5, Unit 6 More Decimal and Fraction Operations. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F05",
@@ -1267,10 +1267,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: fraction multiplication exercises with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: fraction multiplication exercises with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F05",
@@ -1312,10 +1312,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Множення дробів'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Множення дробів'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F05",
@@ -1343,10 +1343,10 @@
       "regions": null,
       "level": "US grade 5",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Multiply Fractions' in Grade 5, Unit 3 Multiplying and Dividing Fractions. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Multiply Fractions' in Grade 5, Unit 3 Multiplying and Dividing Fractions. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F05",
@@ -1374,10 +1374,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises comparing decimals with <, > and =. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises comparing decimals with <, > and =. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F06",
@@ -1404,10 +1404,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Десяткові дроби та їхні розряди'. Sections seen: decimals, decimals on the number line, place value. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Десяткові дроби та їхні розряди'. Sections seen: decimals, decimals on the number line, place value. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F06",
@@ -1419,10 +1419,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Decimals and place value'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Decimals and place value'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F06",
@@ -1435,10 +1435,10 @@
       "regions": null,
       "level": "US grade 4",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Compare and Order Decimals' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Compare and Order Decimals' in Grade 4, Unit 4 From Hundredths to Hundred-Thousands. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F07",
@@ -1450,10 +1450,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises (first one: 0,44+0,234) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises (first one: 0,44+0,234) with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F07",
@@ -1480,10 +1480,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання десяткових дробів'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Додавання та віднімання десяткових дробів'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F07",
@@ -1495,10 +1495,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract decimals'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Add and subtract decimals'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F07",
@@ -1511,10 +1511,10 @@
       "regions": null,
       "level": "US grade 5",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Analyze Addition Mistakes' in Grade 5, Unit 5 Place Value Patterns and Decimal Operations. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Analyze Addition Mistakes' in Grade 5, Unit 5 Place Value Patterns and Decimal Operations. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F07",
@@ -1542,10 +1542,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises starting with 'how much is 30 % of ...', with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises starting with 'how much is 30 % of ...', with worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F08",
@@ -1587,10 +1587,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Відсотки'. Sections seen: intro to percent, representing percent, percent word problems. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Відсотки'. Sections seen: intro to percent, representing percent, percent word problems. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F08",
@@ -1602,10 +1602,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Percentages'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Percentages'. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "F08",
@@ -1618,10 +1618,10 @@
       "regions": null,
       "level": "US grade 6",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Finding This Percent of That' in Grade 6, Unit 3 Unit Rates and Percentages. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Finding This Percent of That' in Grade 6, Unit 3 Unit Rates and Percentages. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R01",
@@ -1633,10 +1633,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: exercises completing tables of proportional value pairs. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: exercises completing tables of proportional value pairs. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R01",
@@ -1678,10 +1678,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Ratio and Proportion'). PhET learning goals: ratio language, unit rate a/b, proportional relationships. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Ratio and Proportion'). PhET learning goals: ratio language, unit rate a/b, proportional relationships. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R01",
@@ -1693,10 +1693,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Співвідношення та відношення'. Sections seen: intro to ratios, equivalent ratios, ratios in practice. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Співвідношення та відношення'. Sections seen: intro to ratios, equivalent ratios, ratios in practice. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R01",
@@ -1709,10 +1709,10 @@
       "regions": null,
       "level": "US grade 6",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Representing Ratios with Tables' in Grade 6, Unit 2 Introducing Ratios. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Representing Ratios with Tables' in Grade 6, Unit 2 Introducing Ratios. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R02",
@@ -1724,10 +1724,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: rule-of-three exercises (first one: 3 scoops cost 5.40 EUR, how much are 7?) with hints. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: rule-of-three exercises (first one: 3 scoops cost 5.40 EUR, how much are 7?) with hints. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R02",
@@ -1769,10 +1769,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Unit Rates'). PhET learning goals: define and calculate a unit rate; double number line. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Unit Rates'). PhET learning goals: define and calculate a unit rate; double number line. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R02",
@@ -1814,10 +1814,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Гра в пропорції'). PhET learning goals: scale ratios to build proportions and find a missing value. PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Гра в пропорції'). PhET learning goals: scale ratios to build proportions and find a missing value. PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "R02",
@@ -1845,10 +1845,10 @@
       "regions": null,
       "level": "US grade 6",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'How Much for One?' in Grade 6, Unit 2 Introducing Ratios. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'How Much for One?' in Grade 6, Unit 2 Introducing Ratios. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "A01",
@@ -1860,10 +1860,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Gleichheit schaffen: Grundlagen'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the German build of the simulation loads (page title 'Gleichheit schaffen: Grundlagen'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "A01",
@@ -1875,10 +1875,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Equality Explorer: Basics'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the English build of the simulation loads (page title 'Equality Explorer: Basics'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "A01",
@@ -1890,10 +1890,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дослідник рівностей. Основи'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: the Ukrainian build of the simulation loads (page title 'Дослідник рівностей. Основи'). PhET learning goals: a balance model for equations with an unknown (CCSS 6.EE). PhET licence page states CC BY-NC 4.0 (non-commercial use). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "A01",
@@ -1935,10 +1935,10 @@
       "audience": "learner",
       "regions": null,
       "license": "CC BY-SA 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: word problems with whole numbers and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: word problems with whole numbers and worked solutions. Footer states CC BY-SA 4.0. Serlo targets secondary school (Klasse 5+); check the level fits the learner. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "P01",
@@ -1965,10 +1965,10 @@
       "audience": "learner",
       "regions": null,
       "license": "Khan Academy Terms of Service (link only, not openly licensed)",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: page title 'Знайомство з додаванням та відніманням'. Ends with an addition and subtraction word-problem section. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: page title 'Знайомство з додаванням та відніманням'. Ends with an addition and subtraction word-problem section. Exercises work without an account (progress is not saved). Khan Academy content is under its Terms of Service, not an open licence; we only link to it. Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     },
     {
       "skill_id": "P01",
@@ -1981,10 +1981,10 @@
       "regions": null,
       "level": "US grade 2",
       "license": "CC BY-NC 4.0",
-      "verified": false,
+      "verified": true,
       "last_checked": "2026-11-28",
-      "checked_by": "claude-browser-review",
-      "notes": "Opened in a browser on 2026-11-28: lesson 'Story Problems and Diagrams' in Grade 2, Unit 2 Adding and Subtracting within 100. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades)."
+      "checked_by": "André Amaral Thiele",
+      "notes": "Opened in a browser on 2026-11-28: lesson 'Story Problems and Diagrams' in Grade 2, Unit 2 Adding and Subtracting within 100. Teacher lesson pages are open; practice-problem solutions need an IM sign-in. Footer states CC BY-NC 4.0. US curriculum (grade levels are US grades). Signed off by a person on 2026-11-28 (link opened and working; first pick for this skill and language)."
     }
   ]
 }

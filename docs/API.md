@@ -83,11 +83,16 @@ other countries' resources dropped. Each has `skill_id`, `title`, `url`,
 `provider`, `language`, `format`, `audience` (`learner`/`tutor`), `regions`,
 `curriculum`, `level`, `license`. An invalid region returns `400
 invalid_region`.
-Candidates exist in `resources.json` but none are verified yet, so the list is
-empty:
+Only verified entries are returned (85 signed off on 2026-11-28: the first
+pick per skill, audience and language). Example:
 
 ```json
-{"skill_id": "N04", "lang": "de", "region": null, "resources": []}
+{"skill_id": "N04", "lang": "de", "region": null, "resources": [
+  {"skill_id": "N04", "title": "Aufgaben zur Subtraktion",
+   "url": "https://de.serlo.org/mathe/25674/aufgaben-zur-subtraktion",
+   "provider": "Serlo", "language": "de", "format": "exercises",
+   "audience": "learner", "regions": null, "curriculum": null, "level": null,
+   "license": "CC BY-SA 4.0"}]}
 ```
 
 Unknown skill: `404 skill_not_found`.
