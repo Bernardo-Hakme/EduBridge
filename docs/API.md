@@ -356,6 +356,54 @@ session language:
   (`translation: "machine"`, English included) until a teacher reviews them;
   label them in the UI.
 
+## Tutor session brief
+
+`GET /api/sessions/{id}/brief?minutes=30&lang=&region=`: a ready-to-use plan
+for the next tutoring session (`409 session_not_finished` before the end;
+`minutes` 15-90, otherwise `422`). Built from the stored result, so it is
+deterministic; only `coach_note` may come from the optional LLM.
+
+- `blocks` add up to exactly `minutes`: `warm_up` (5 min, 3 under 20) on the
+  closest prerequisite the learner masters, then per focus skill (root causes
+  first; 1 skill under 20 free minutes, 2 under 40, else 3) an `explain` block
+  (the tutor explanation of the most frequent misconception, `ai_drafted:
+  true`) and a `practice` block (resources, suggested number of tasks), then a
+  `check` block (5 min). Without gaps: `warm_up` and `extend`.
+- `check_questions`: freshly generated questions for focus skills that have a
+  generator, never ones from the diagnostic, with options and `answer` (tutor
+  view only).
+- `focus` and `later` split the plan into this session and later ones.
+- `notes`: simulated learner, language barrier, unverified prerequisites.
+- `translation`: `machine` for the de/uk wording of the brief.
+
+```json
+{
+  "session_id": "a69d92a4-...",
+  "student_alias": "Lion-7",
+  "is_simulated": false,
+  "lang": "en",
+  "translation": "source",
+  "region": "DE",
+  "minutes": 30,
+  "focus": [
+    {"skill_id": "N06", "name": "Division as sharing/grouping, fact families"},
+    {"skill_id": "F01", "name": "Unit fractions and equal partitioning"}
+  ],
+  "later": [{"skill_id": "F02", "name": "Fractions on the number line, equivalence"}],
+  "blocks": [
+    {"kind": "warm_up", "minutes": 5, "title": "Warm-up: Multiplication concept and tables to 10x10", "instructions": "A few quick tasks on ...", "skill_id": "N05", "skill_name": "...", "misconceptions": [], "resources": [], "ai_drafted": false},
+    {"kind": "explain", "minutes": 4, "title": "Explain: Division as sharing/grouping, fact families", "instructions": "The learner applies a different operation than the one shown. ...", "skill_id": "N06", "skill_name": "...", "misconceptions": ["Picks the wrong operation (adds instead of divides/multiplies, etc.)."], "resources": [], "ai_drafted": true},
+    {"kind": "practice", "minutes": 6, "title": "Practice: Division as sharing/grouping, fact families", "instructions": "About 6 short tasks: ...", "skill_id": "N06", "skill_name": "...", "misconceptions": [], "resources": [], "ai_drafted": false},
+    {"kind": "check", "minutes": 5, "title": "Exit check", "instructions": "A few quick questions on today's skills (answers below). ...", "skill_id": null, "skill_name": null, "misconceptions": [], "resources": [], "ai_drafted": false}
+  ],
+  "check_questions": [
+    {"skill_id": "N06", "item_id": "G-N06-596361179", "stem": "6 ÷ 2 = ?", "options": ["8", "4", "3"], "answer": "3"}
+  ],
+  "notes": [],
+  "coach_note": {"text": "In this 30-minute session, focus on ...", "source": "template"}
+}
+```
+
 ## Student next steps
 
 `GET /api/sessions/{id}/next-steps?lang=&region=`: a short, score-free view

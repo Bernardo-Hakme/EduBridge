@@ -302,6 +302,7 @@ FROM skillstate WHERE session_id = '<session id>' ORDER BY skill_id;
 | `backend/app/i18n.py` | Language negotiation (`?lang=`, `Accept-Language`, fallback) and text lookup. |
 | `backend/app/diagnostic.py` | Session service: start, score, idempotent submit, persisted state. |
 | `backend/app/presenters.py` | Client-safe payloads (questions, graph state, results, heatmap rows). |
+| `backend/app/brief.py` | Tutor session brief: timed blocks, fresh exit-check questions, coaching note. |
 | `backend/app/llm.py` | Template teacher explanation; optional Claude rephrasing with fallback. |
 | `backend/app/seed.py` | `python -m app.seed [--reset]`: fictional DEMO cohort with simulated sessions. |
 | `backend/app/sim.py` | `python -m app.sim`: engine simulation on synthetic learners. |
@@ -352,6 +353,7 @@ always `{"error": {"code", "message"}}`.
 | `POST` | `/api/sessions/{id}/answers` | Submit an option ID or number; returns the next question |
 | `GET` | `/api/sessions/{id}/result` | Tutor result: root causes, plan, misconceptions |
 | `GET` | `/api/sessions/{id}/next-steps` | Student view: what to practise next, no scores |
+| `GET` | `/api/sessions/{id}/brief?minutes=` | Tutor: timed plan for the next session with exit check |
 | `GET` | `/api/teacher/class` | Deprecated: redirects to the DEMO heatmap |
 
 Student-facing responses never contain answer keys, correctness or

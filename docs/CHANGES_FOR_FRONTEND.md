@@ -145,3 +145,14 @@ Still to do on the frontend:
   teacher".
 - Nothing new appears during the test; the endpoints return 409 until the
   session is finished.
+
+## Tutor session brief
+
+- New `GET /api/sessions/{id}/brief?minutes=30` (`api.getSessionBrief(id,
+  minutes)`, type `SessionBriefResponse`), finished sessions only.
+- Suggested UI: a "Plan next session" button on the result page with a
+  15/30/45/60-minute choice; render `blocks` as a timeline (title, minutes,
+  instructions, resources), then `check_questions` with answers (tutor only),
+  `notes`, and `coach_note`.
+- Label blocks with `ai_drafted: true` and de/uk briefs (`translation:
+  "machine"`) as not yet reviewed; show "simulated" when `is_simulated`.

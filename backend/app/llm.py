@@ -160,7 +160,9 @@ def template_explanation(data: ExplanationInput) -> str:
     return " ".join(sentences)
 
 
-def _request_llm(data: ExplanationInput, draft: str) -> str:
+def _request_llm(
+    data: ExplanationInput, draft: str, system_prompt: str = SYSTEM_PROMPT
+) -> str:
     """Ask Claude to rephrase ``draft``; raise :class:`LLMUnavailable` on failure.
 
     One request, 3 second timeout, no retries. Server-side refusal fallbacks
@@ -185,7 +187,7 @@ def _request_llm(data: ExplanationInput, draft: str) -> str:
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
             output_config={"effort": "low"},
-            system=SYSTEM_PROMPT.format(language=language),
+            system=system_prompt.format(language=language),
             messages=[
                 {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
             ],
@@ -222,4 +224,84 @@ def teacher_explanation(data: ExplanationInput) -> ExplanationText:
         return ExplanationText(_request_llm(data, draft), "llm")
     except LLMUnavailable as error:
         logger.info("Teacher explanation uses the template: %s", error)
+        return ExplanationText(draft, "template")
+
+
+BRIEF_SYSTEM_PROMPT = (
+    "You help a volunteer tutor prepare the next session with a child whose "
+    "schooling was interrupted. Rewrite the draft coaching note you are given "
+    "into two or three warm, practical sentences in {language} that tell the "
+    "tutor how to approach the session. Use only the facts in the JSON (skill "
+    "names, plan order, misconception descriptions, counts). Do not add scores, "
+    "grades, new activities or guesses about the child's background."
+)
+
+BRIEF_TEMPLATES = {
+    "en": {
+        "focus": "In this {minutes}-minute session, focus on {skills}.",
+        "none": "No gaps were found; use the {minutes} minutes to consolidate "
+        "and try slightly harder tasks.",
+        "start": "Start with something the learner can already do, keep the "
+        "pace calm, and ask them to explain their thinking aloud.",
+        "errors": "Watch for: {items}.",
+    },
+    "de": {
+        "focus": "Konzentrieren Sie sich in dieser {minutes}-Minuten-Einheit auf "
+        "{skills}.",
+        "none": "Es wurden keine Lücken gefunden; nutzen Sie die {minutes} "
+        "Minuten zum Festigen und für etwas schwierigere Aufgaben.",
+        "start": "Beginnen Sie mit etwas, das das Kind schon kann, bleiben Sie "
+        "ruhig im Tempo und lassen Sie es seine Überlegungen laut erklären.",
+        "errors": "Achten Sie auf: {items}.",
+    },
+    "uk": {
+        "focus": "У цьому {minutes}-хвилинному занятті зосередьтеся на: {skills}.",
+        "none": "Прогалин не виявлено; використайте {minutes} хвилин, щоб "
+        "закріпити матеріал і спробувати трохи складніші завдання.",
+        "start": "Почніть з того, що дитина вже вміє, тримайте спокійний темп "
+        "і просіть пояснювати свої міркування вголос.",
+        "errors": "Зверніть увагу на: {items}.",
+    },
+}
+
+
+def template_brief_note(data: ExplanationInput, minutes: int, focus: list[str]) -> str:
+    """Build the offline coaching note for a session brief.
+
+    Args:
+        data: Structured, non-identifying summary of the result.
+        minutes: Planned session length.
+        focus: Names of the skills the session focuses on.
+
+    Returns:
+        str: Two or three sentences in ``data.lang`` (English if no template).
+    """
+    texts = BRIEF_TEMPLATES.get(data.lang, BRIEF_TEMPLATES["en"])
+    sentences = [
+        texts["focus"].format(minutes=minutes, skills=", ".join(focus))
+        if focus
+        else texts["none"].format(minutes=minutes),
+        texts["start"],
+    ]
+    if data.misconceptions:
+        items = "; ".join(description for description, _ in data.misconceptions[:2])
+        sentences.append(texts["errors"].format(items=items))
+    return " ".join(sentences)
+
+
+def brief_note(
+    data: ExplanationInput, minutes: int, focus: list[str]
+) -> ExplanationText:
+    """Return the brief's coaching note: LLM text if enabled, else template.
+
+    Same rules as :func:`teacher_explanation`: names and counts only, short
+    timeout, template on any failure.
+    """
+    draft = template_brief_note(data, minutes, focus)
+    if not settings.llm_enabled:
+        return ExplanationText(draft, "template")
+    try:
+        return ExplanationText(_request_llm(data, draft, BRIEF_SYSTEM_PROMPT), "llm")
+    except LLMUnavailable as error:
+        logger.info("Session brief note uses the template: %s", error)
         return ExplanationText(draft, "template")

@@ -4,6 +4,7 @@ import type {
   ErrorResponse,
   HeatmapResponse,
   NextStepsResponse,
+  SessionBriefResponse,
   SessionStartedResponse,
   SessionStatusResponse,
   SkillResourcesResponse,
@@ -95,6 +96,11 @@ export const api = {
     request<SessionStatusResponse>(`/api/sessions/${sessionId}`),
   getResult: (sessionId: string) =>
     request<TutorResultResponse>(`/api/sessions/${sessionId}/result`),
+  /** Timed plan for the next tutoring session (minutes 15-90). */
+  getSessionBrief: (sessionId: string, minutes = 30) =>
+    request<SessionBriefResponse>(
+      `/api/sessions/${sessionId}/brief?minutes=${minutes}`,
+    ),
   getNextSteps: (sessionId: string) =>
     request<NextStepsResponse>(`/api/sessions/${sessionId}/next-steps`),
   getCohortHeatmap: (joinCode: string) =>

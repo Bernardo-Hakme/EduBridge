@@ -13,6 +13,7 @@ from typing import Literal
 from fastapi import APIRouter, Cookie, Depends, Query, Response
 from sqlmodel import Session
 
+from app.brief import build_brief
 from app.config import settings
 from app.content.loader import get_content
 from app.db import get_session
@@ -30,6 +31,7 @@ from app.presenters import graph_state, next_steps, question_out, tutor_result
 from app.schemas import (
     CreateSessionRequest,
     NextStepsResponse,
+    SessionBriefResponse,
     SessionStartedResponse,
     SessionStatusResponse,
     SubmitAnswerRequest,
@@ -288,4 +290,31 @@ def get_next_steps(
         session,
         language.or_default(session.ui_lang),
         _region(db, student, region),
+    )
+
+
+@router.get("/sessions/{session_id}/brief", response_model=SessionBriefResponse)
+def get_session_brief(
+    session_id: str,
+    minutes: int = Query(default=30, ge=15, le=90, description="Session length"),
+    region: str | None = REGION_QUERY,
+    language: RequestLanguage = Depends(),
+    db: Session = Depends(get_session),
+) -> SessionBriefResponse:
+    """Return a timed plan for the next tutoring session (tutor view).
+
+    Warm-up on a secure prerequisite, explain and practice blocks for the
+    root causes first, and an exit check with fresh questions and answers.
+    Only the coaching note may come from the optional LLM.
+    """
+    session, student = _session_and_student(db, session_id)
+    _finished(session)
+    return build_brief(
+        get_content(),
+        session,
+        student,
+        load_answers(db, session.id),
+        language.or_default(session.ui_lang),
+        _region(db, student, region),
+        minutes,
     )

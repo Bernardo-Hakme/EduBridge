@@ -254,6 +254,46 @@ export type NextStepsResponse = {
   next_steps: NextStep[]
 }
 
+/** One timed part of the next tutoring session. */
+export type BriefBlock = {
+  kind: 'warm_up' | 'explain' | 'practice' | 'check' | 'extend'
+  minutes: number
+  title: string
+  instructions: string
+  skill_id: string | null
+  skill_name: string | null
+  misconceptions: string[]
+  resources: Resource[]
+  /** Instructions come from AI-drafted, unreviewed explanations: label them. */
+  ai_drafted: boolean
+}
+
+/** Fresh exit-check question with its answer (tutor view). */
+export type CheckQuestion = {
+  skill_id: string
+  item_id: string
+  stem: string
+  options: string[]
+  answer: string
+}
+
+/** Ready-to-use plan for the next tutoring session (tutor view). */
+export type SessionBriefResponse = {
+  session_id: string
+  student_alias: string
+  is_simulated: boolean
+  lang: string
+  translation: Translation
+  region: string | null
+  minutes: number
+  focus: SkillRef[]
+  later: SkillRef[]
+  blocks: BriefBlock[]
+  check_questions: CheckQuestion[]
+  notes: string[]
+  coach_note: { text: string; source: 'template' | 'llm' }
+}
+
 export type HeatmapStudent = {
   id: string
   alias: string

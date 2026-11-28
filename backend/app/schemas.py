@@ -375,6 +375,52 @@ class NextStepsResponse(BaseModel):
     next_steps: list[NextStep]
 
 
+class BriefBlock(BaseModel):
+    """One timed part of the next tutoring session."""
+
+    kind: Literal["warm_up", "explain", "practice", "check", "extend"]
+    minutes: int
+    title: str
+    instructions: str
+    skill_id: str | None = None
+    skill_name: str | None = None
+    misconceptions: list[str] = Field(default_factory=list)
+    resources: list[Resource] = Field(default_factory=list)
+    ai_drafted: bool = False
+
+
+class CheckQuestion(BaseModel):
+    """A fresh exit-check question with its answer (tutor view)."""
+
+    skill_id: str
+    item_id: str
+    stem: str
+    options: list[str]
+    answer: str
+
+
+class SessionBriefResponse(BaseModel):
+    """Ready-to-use plan for the next tutoring session (tutor view).
+
+    ``translation`` labels the brief's own wording (``machine`` for de/uk);
+    blocks with ``ai_drafted`` use AI-drafted misconception explanations.
+    """
+
+    session_id: str
+    student_alias: str
+    is_simulated: bool
+    lang: str
+    translation: Translation
+    region: str | None
+    minutes: int
+    focus: list[SkillRef]
+    later: list[SkillRef]
+    blocks: list[BriefBlock]
+    check_questions: list[CheckQuestion]
+    notes: list[str]
+    coach_note: Explanation
+
+
 class HeatmapStudent(BaseModel):
     """One learner row: latest finished session's state per skill."""
 
