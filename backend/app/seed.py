@@ -28,6 +28,7 @@ from app.sim import ABILITY_RANGE, SyntheticLearner
 
 DEMO_JOIN_CODE = "DEMO"
 DEMO_COHORT_NAME = "Demo cohort (fictional learners, simulated answers)"
+DEMO_REGION = "DE"
 # (alias, age band, UI language): fictional, chosen to spread over bands.
 DEMO_STUDENTS: tuple[tuple[str, int, str], ...] = (
     ("Demo-01", 1, "en"),
@@ -66,7 +67,9 @@ def seed_demo_data(db: Session) -> SeedReport:
     report = SeedReport()
     cohort = db.exec(select(Cohort).where(Cohort.join_code == DEMO_JOIN_CODE)).first()
     if cohort is None:
-        cohort = Cohort(name=DEMO_COHORT_NAME, join_code=DEMO_JOIN_CODE)
+        cohort = Cohort(
+            name=DEMO_COHORT_NAME, join_code=DEMO_JOIN_CODE, region=DEMO_REGION
+        )
         db.add(cohort)
         db.flush()
         report.cohort_created = True

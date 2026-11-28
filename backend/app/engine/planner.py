@@ -75,14 +75,49 @@ def order_gaps(
     return steps
 
 
-def resources_for(content: Content, skill_id: str, lang: str) -> list[ResourceDef]:
-    """Return verified resources in ``lang``, falling back to English.
+def resources_for(
+    content: Content,
+    skill_id: str,
+    lang: str,
+    region: str | None = None,
+    audience: str | None = None,
+) -> list[ResourceDef]:
+    """Return verified resources for a skill, best match first.
 
-    Unverified entries (curation TODOs) are never returned.
+    Language comes first: resources in ``lang``, or English only if there are
+    none in ``lang``. Within that language, resources made for ``region`` come
+    before universal ones (``regions`` is ``None``); resources tagged for other
+    countries are dropped when ``region`` is known. Unverified entries are
+    never returned.
+
+    Args:
+        content: Validated content.
+        skill_id: Skill to find resources for.
+        lang: Preferred language.
+        region: ISO 3166-1 alpha-2 country of the cohort, if known.
+        audience: ``learner`` or ``tutor`` to filter; ``None`` returns both.
+            Resources without an audience count as ``learner``.
+
+    Returns:
+        list[ResourceDef]: Ranked resources (stable within a rank).
     """
-    verified = [r for r in content.resources if r.skill_id == skill_id and r.verified]
-    in_language = [r for r in verified if r.language == lang]
-    return in_language or [r for r in verified if r.language == "en"]
+    candidates = [
+        r
+        for r in content.resources
+        if r.skill_id == skill_id
+        and r.verified
+        and (audience is None or (r.audience or "learner") == audience)
+        and (region is None or r.regions is None or region in r.regions)
+    ]
+    in_language = [r for r in candidates if r.language == lang]
+    chosen = in_language or [r for r in candidates if r.language == "en"]
+
+    def rank(resource: ResourceDef) -> int:
+        if region is not None and resource.regions and region in resource.regions:
+            return 0
+        return 1
+
+    return sorted(chosen, key=rank)
 
 
 def skill_name(content: Content, skill_id: str, lang: str) -> str:
@@ -99,14 +134,20 @@ def reason_text(content: Content, reason: Mapping[str, Any], lang: str) -> str:
 
 
 def build_plan(
-    content: Content, result: Mapping[str, Any], lang: str
+    content: Content,
+    result: Mapping[str, Any],
+    lang: str,
+    learner_lang: str | None = None,
+    region: str | None = None,
 ) -> list[dict[str, Any]]:
     """Return tutor-facing plan steps for a stored engine result.
 
     Args:
         content: Validated content.
         result: ``TestSession.result_json`` as a dictionary.
-        lang: Language for names, reasons and resources.
+        lang: Tutor's language: names, reasons and tutor resources.
+        learner_lang: Session language for learner resources (default ``lang``).
+        region: Cohort country used to prefer local resources.
 
     Returns:
         list[dict]: One step per gap with ``step``, ``skill_id``, ``name``,
@@ -136,7 +177,18 @@ def build_plan(
                 ],
                 "resources": [
                     resource.model_dump(exclude=INTERNAL_RESOURCE_FIELDS)
-                    for resource in resources_for(content, skill_id, lang)
+                    for resource in [
+                        *resources_for(
+                            content, skill_id, lang, region, audience="tutor"
+                        ),
+                        *resources_for(
+                            content,
+                            skill_id,
+                            learner_lang or lang,
+                            region,
+                            audience="learner",
+                        ),
+                    ]
                 ],
                 "suggested_practice": SUGGESTED_PRACTICE[reason["code"]],
             }

@@ -238,7 +238,7 @@ database only ever holds fictional demo data; never commit it.
 
 | Table | Contents |
 |---|---|
-| `cohort` | `id` (UUID), `name`, unique `join_code`, `created_at` |
+| `cohort` | `id` (UUID), `name`, unique `join_code`, `region` (country where the group is taught, e.g. `DE`), `created_at` |
 | `student` | `id` (UUID), `cohort_id`, `alias`, `age_band` (1-5), `ui_lang`, `created_at`. No names, no origin. |
 | `testsession` | `id` (UUID), `student_id`, `status` (`in_progress`/`finished`/`abandoned`), `start_band`, `ui_lang`, `content_version`, `engine_version`, `current_item_id`, `option_order_json`, `question_count`, `started_at`, `finished_at`, `result_json` |
 | `answer` | `session_id`, `seq` (unique per session), `item_id`, `item_seed`, `skill_id`, `chosen_option_id`, `numeric_answer`, `is_correct`, `misconception_id`, `response_ms`, `answered_at` |
@@ -414,7 +414,7 @@ npm run build
   the API root while using Vite.
 - **`ModuleNotFoundError`:** check that the environment is active, dependencies
   are installed, and Uvicorn is launched from `backend/`.
-- **"Database schema version ... != 2" at startup:** the local database was
+- **"Database schema version ... != 3" at startup:** the local database was
   created by an older version. It only holds demo data: stop the backend and
   run `python -m app.seed --reset`.
 - **"Content validation failed" at startup:** the message lists every broken

@@ -117,6 +117,11 @@ class ResourceDef(ContentModel):
     set it after opening the page and checking content, level and licence.
     Unverified entries are curation candidates (``url`` set, ``notes`` saying
     what is still unchecked) or TODOs (``url`` is ``None``).
+
+    ``regions`` lists ISO 3166-1 alpha-2 countries the resource is made for
+    (``None`` = usable anywhere); ``curriculum`` optionally names the
+    curriculum it follows (for example ``DE-BY-LehrplanPLUS``). ``audience``
+    ``None`` counts as ``learner``.
     """
 
     skill_id: str
@@ -126,6 +131,8 @@ class ResourceDef(ContentModel):
     language: str | None = None
     format: str | None = None
     audience: Literal["learner", "tutor"] | None = None
+    regions: list[str] | None = None
+    curriculum: str | None = None
     level: str | None = None
     license: str | None = None
     verified: bool = False

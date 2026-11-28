@@ -103,3 +103,17 @@ Still to do on the frontend:
   learner resources on the next-steps view and tutor resources in the plan.
 - Lists stay empty until a person marks candidates `verified` in
   `backend/data/resources.json`; handle the empty state.
+
+## Region (country) for resources
+
+- `POST /api/cohorts` accepts optional `region` (two-letter country code where
+  the group is taught, e.g. `DE`); `Cohort` returns it. The seeded `DEMO`
+  cohort is `DE`. Never ask for or store a learner's origin.
+- `Resource` gained `regions` and `curriculum`.
+- Tutor result and next steps gained `region` (cohort default, `?region=`
+  overrides). Plan resources: tutor resources in the tutor's `lang`, learner
+  resources in the session language.
+- **Breaking:** `NextStepsResponse.next_steps` items are now
+  `{skill_id, name, resources}` (`NextStep`).
+- `/api/skills/{id}/resources` accepts `?region=` and `?audience=`.
+- Database schema is now version 3: run `python -m app.seed --reset` once.

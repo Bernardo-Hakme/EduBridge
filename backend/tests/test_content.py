@@ -287,6 +287,14 @@ def test_unverified_resource_without_url_needs_todo() -> None:
     _expect_error(docs, "unverified entry without url needs a todo note")
 
 
+def test_resource_regions_must_be_country_codes() -> None:
+    docs = _docs()
+    docs["resources"]["resources"] = [
+        {"skill_id": "A", "todo": "find one", "regions": ["de"]}
+    ]
+    _expect_error(docs, "regions must be uppercase ISO 3166-1 alpha-2")
+
+
 def test_resource_for_unknown_skill_is_rejected() -> None:
     docs = _docs()
     docs["resources"]["resources"] = [{"skill_id": "Z", "todo": "find one"}]

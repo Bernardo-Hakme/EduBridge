@@ -43,11 +43,17 @@ def _in(column: str, values: tuple[str, ...]) -> str:
 
 
 class Cohort(SQLModel, table=True):
-    """A tutor's group of learners, joined with a short code."""
+    """A tutor's group of learners, joined with a short code.
+
+    ``region`` is the ISO 3166-1 alpha-2 code of the country where the group is
+    taught (for example ``DE``). It describes the place, never a learner's
+    origin, and is used to prefer locally relevant resources.
+    """
 
     id: str = Field(default_factory=new_id, primary_key=True)
     name: str = Field(max_length=120)
     join_code: str = Field(unique=True, index=True, max_length=16)
+    region: str | None = Field(default=None, max_length=2)
     created_at: datetime = Field(default_factory=utc_now)
 
 

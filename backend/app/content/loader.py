@@ -32,6 +32,7 @@ from app.engine.graph import GraphError, topological_order
 
 DEFAULT_CONTENT_DIR = Path(__file__).resolve().parents[2] / "data"
 CONTENT_FILES = ("skills.json", "items.json", "misconceptions.json")
+REGION_PATTERN = re.compile(r"[A-Z]{2}")
 VERSION_PATTERN = re.compile(r"^(\d+\.\d+\.\d+)\+([0-9a-f]{12})$")
 GENERATOR_PROBE_SEEDS = range(10)
 
@@ -510,6 +511,13 @@ def _check_resources(
             errors.append(f"{label}: unknown skill")
         if resource.url and not resource.url.startswith("https://"):
             errors.append(f"{label}: url must use https")
+        if resource.regions is not None and (
+            not resource.regions
+            or any(not REGION_PATTERN.fullmatch(code) for code in resource.regions)
+        ):
+            errors.append(
+                f"{label}: regions must be uppercase ISO 3166-1 alpha-2 codes or null"
+            )
         if resource.language and resource.language not in languages:
             errors.append(f"{label}: unknown language {resource.language}")
         if resource.verified:

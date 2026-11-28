@@ -76,27 +76,34 @@ with a question generator.
 }
 ```
 
-`GET /api/skills/{id}/resources?lang=` returns verified resources only, in
-`lang` with English fallback. Each has `skill_id`, `title`, `url`, `provider`,
-`language`, `format`, `audience` (`learner`/`tutor`), `level`, `license`.
+`GET /api/skills/{id}/resources?lang=&region=&audience=` returns verified
+resources only, best match first: in `lang` (English only if none), resources
+for `region` (two-letter country code, case-insensitive) before universal ones,
+other countries' resources dropped. Each has `skill_id`, `title`, `url`,
+`provider`, `language`, `format`, `audience` (`learner`/`tutor`), `regions`,
+`curriculum`, `level`, `license`. An invalid region returns `400
+invalid_region`.
 Candidates exist in `resources.json` but none are verified yet, so the list is
 empty:
 
 ```json
-{"skill_id": "N04", "lang": "de", "resources": []}
+{"skill_id": "N04", "lang": "de", "region": null, "resources": []}
 ```
 
 Unknown skill: `404 skill_not_found`.
 
 ## Cohorts and students
 
-`POST /api/cohorts` with `{"name": "Tuesday group"}` returns `201`:
+`POST /api/cohorts` with `{"name": "Tuesday group", "region": "DE"}` returns
+`201`. `region` is optional: the country where the group is taught (never a
+learner's origin), used to prefer local resources.
 
 ```json
 {
   "id": "6ac71345-e305-4a1d-b48f-788f940aa10f",
   "name": "Tuesday group",
   "join_code": "U48CE3",
+  "region": "DE",
   "created_at": "2026-11-28T14:47:01.580960Z"
 }
 ```
@@ -207,8 +214,10 @@ When the run ends, `status` is `"done"` and `next_question` is `null`.
 
 ## Tutor result
 
-`GET /api/sessions/{id}/result?lang=` (`409 session_not_finished` before the
-end):
+`GET /api/sessions/{id}/result?lang=&region=` (`409 session_not_finished`
+before the end). `region` defaults to the student's cohort region. Plan steps
+list tutor resources in the requested language and learner resources in the
+session language:
 
 ```json
 {
@@ -218,6 +227,7 @@ end):
   "content_version": "0.2.0+5c94cc3a18e8",
   "engine_version": "1.0.0",
   "lang": "en",
+  "region": "DE",
   "questions_asked": 16,
   "stopped_reason": "complete",
   "root_causes": [
@@ -283,17 +293,19 @@ end):
 
 ## Student next steps
 
-`GET /api/sessions/{id}/next-steps?lang=`: a short, score-free view for the
-learner:
+`GET /api/sessions/{id}/next-steps?lang=&region=`: a short, score-free view
+for the learner. Each step carries learner resources (empty until resources are
+verified):
 
 ```json
 {
   "session_id": "7bc4e2b3-98cb-414e-942b-6acad9ae6007",
   "lang": "de",
+  "region": "DE",
   "message": "Danke! Als Nächstes übst du: Division als Verteilen und Aufteilen, Umkehraufgaben, Stammbrüche und gleich große Teile.",
   "next_steps": [
-    {"skill_id": "N06", "name": "Division als Verteilen und Aufteilen, Umkehraufgaben"},
-    {"skill_id": "F01", "name": "Stammbrüche und gleich große Teile"}
+    {"skill_id": "N06", "name": "Division als Verteilen und Aufteilen, Umkehraufgaben", "resources": []},
+    {"skill_id": "F01", "name": "Stammbrüche und gleich große Teile", "resources": []}
   ]
 }
 ```

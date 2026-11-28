@@ -2,11 +2,12 @@
 
 import inspect
 from collections.abc import Callable
+from types import SimpleNamespace
 
 import pytest
 
 from app.content.loader import Content, load_content, parse_content
-from app.content.models import ItemDef
+from app.content.models import ItemDef, ResourceDef
 from app.engine import ENGINE_VERSION
 from app.engine.adaptive import (
     DiagnosticRun,
@@ -15,7 +16,7 @@ from app.engine.adaptive import (
     start_band_for,
 )
 from app.engine.graph import GraphError, SkillGraph
-from app.engine.planner import build_plan
+from app.engine.planner import build_plan, resources_for
 
 Learner = Callable[[ItemDef], bool]
 FIXTURE_META = {"languages": ["en", "de", "uk"], "required_languages": ["en"]}
@@ -481,3 +482,75 @@ def test_full_session_with_scripted_learner() -> None:
     plan = build_plan(content, result, "en")
     assert plan[0]["reason_text"].startswith("Root cause")
     assert plan[0]["resources"] == []  # no verified resources yet
+
+
+# --- Resource ranking by language, region and audience -----
+
+
+def _resource(title: str, lang: str, regions=None, audience=None) -> ResourceDef:
+    return ResourceDef(
+        skill_id="C",
+        title=title,
+        url=f"https://example.org/{title}",
+        language=lang,
+        format="worksheet",
+        license="CC BY 4.0",
+        regions=regions,
+        audience=audience,
+        verified=True,
+        last_checked="2026-11-28",
+        checked_by="test",
+    )
+
+
+RANKING = SimpleNamespace(
+    resources=[
+        _resource("de-any", "de"),
+        _resource("de-at", "de", ["AT"]),
+        _resource("de-de", "de", ["DE"]),
+        _resource("en-de", "en", ["DE"]),
+        _resource("en-any", "en"),
+        _resource("de-tutor", "de", audience="tutor"),
+    ]
+)
+
+
+def _titles(resources) -> list[str]:
+    return [resource.title for resource in resources]
+
+
+def test_local_resources_come_first_and_other_countries_are_dropped() -> None:
+    ranked = resources_for(RANKING, "C", "de", "DE", audience="learner")
+    assert _titles(ranked) == ["de-de", "de-any"]
+
+
+def test_without_region_all_resources_in_language_are_kept() -> None:
+    ranked = resources_for(RANKING, "C", "de", None, audience="learner")
+    assert _titles(ranked) == ["de-any", "de-at", "de-de"]
+
+
+def test_english_fallback_also_prefers_region() -> None:
+    ranked = resources_for(RANKING, "C", "uk", "DE", audience="learner")
+    assert _titles(ranked) == ["en-de", "en-any"]
+
+
+def test_audience_filter() -> None:
+    assert _titles(resources_for(RANKING, "C", "de", None, audience="tutor")) == [
+        "de-tutor"
+    ]
+
+
+def test_plan_uses_tutor_language_for_tutor_and_session_language_for_learner() -> None:
+    content = _content()
+    run = _run(_knows("A", "B", "F"), age_band=3, content=content)
+    object.__setattr__(
+        content,
+        "resources",
+        (
+            _resource("tutor-de", "de", audience="tutor"),
+            _resource("learner-uk", "uk", audience="learner"),
+            _resource("learner-de", "de", audience="learner"),
+        ),
+    )
+    plan = build_plan(content, run.result(), "de", learner_lang="uk", region="DE")
+    assert [r["title"] for r in plan[0]["resources"]] == ["tutor-de", "learner-uk"]

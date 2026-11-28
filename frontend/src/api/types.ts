@@ -44,6 +44,9 @@ export type Resource = {
   language: string | null
   format: string | null
   audience: 'learner' | 'tutor' | null
+  /** ISO 3166-1 alpha-2 countries the resource is made for; null = anywhere. */
+  regions: string[] | null
+  curriculum: string | null
   level: string | null
   license: string | null
 }
@@ -51,6 +54,7 @@ export type Resource = {
 export type SkillResourcesResponse = {
   skill_id: string
   lang: string
+  region: string | null
   resources: Resource[]
 }
 
@@ -58,6 +62,8 @@ export type Cohort = {
   id: string
   name: string
   join_code: string
+  /** Country where the group is taught (e.g. "DE"), never a learner's origin. */
+  region: string | null
   created_at: string
 }
 
@@ -177,6 +183,7 @@ export type TutorResultResponse = {
   content_version: string
   engine_version: string
   lang: string
+  region: string | null
   questions_asked: number
   stopped_reason: 'complete' | 'max_questions'
   root_causes: SkillRef[]
@@ -190,11 +197,18 @@ export type TutorResultResponse = {
 }
 
 /** Student-facing summary: what to practise next, no scores. */
+export type NextStep = {
+  skill_id: string
+  name: string
+  resources: Resource[]
+}
+
 export type NextStepsResponse = {
   session_id: string
   lang: string
+  region: string | null
   message: string
-  next_steps: SkillRef[]
+  next_steps: NextStep[]
 }
 
 export type HeatmapStudent = {

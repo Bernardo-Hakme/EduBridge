@@ -38,6 +38,24 @@ def check_language(lang: str) -> str:
     return code
 
 
+def check_region(region: str | None) -> str | None:
+    """Return an uppercase ISO 3166-1 alpha-2 code, or raise 400 ``invalid_region``.
+
+    The region is the country where a cohort is taught, never a learner's
+    origin.
+    """
+    if region is None or region.strip() == "":
+        return None
+    code = region.strip().upper()
+    if len(code) != 2 or not code.isascii() or not code.isalpha():
+        raise ApiError(
+            400,
+            "invalid_region",
+            f"Region {region!r} must be a two-letter country code such as DE",
+        )
+    return code
+
+
 def _from_accept_language(header: str) -> str | None:
     """Return the best supported language from an Accept-Language header."""
     candidates: list[tuple[float, int, str]] = []

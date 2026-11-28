@@ -73,6 +73,8 @@ class Resource(BaseModel):
     language: str | None
     format: str | None
     audience: Literal["learner", "tutor"] | None
+    regions: list[str] | None
+    curriculum: str | None
     level: str | None
     license: str | None
 
@@ -82,6 +84,7 @@ class SkillResourcesResponse(BaseModel):
 
     skill_id: str
     lang: str
+    region: str | None
     resources: list[Resource]
 
 
@@ -89,6 +92,10 @@ class CreateCohortRequest(BaseModel):
     """Create a tutor's group of learners."""
 
     name: str = Field(min_length=1, max_length=120)
+    region: str | None = Field(
+        default=None,
+        description="ISO 3166-1 alpha-2 country where the group is taught, e.g. DE",
+    )
 
 
 class CohortOut(BaseModel):
@@ -97,6 +104,7 @@ class CohortOut(BaseModel):
     id: str
     name: str
     join_code: str
+    region: str | None
     created_at: datetime
 
 
@@ -284,6 +292,7 @@ class TutorResultResponse(BaseModel):
     content_version: str
     engine_version: str
     lang: str
+    region: str | None
     questions_asked: int
     stopped_reason: Literal["complete", "max_questions"]
     root_causes: list[SkillRef]
@@ -296,13 +305,22 @@ class TutorResultResponse(BaseModel):
     explanation: Explanation
 
 
+class NextStep(BaseModel):
+    """A skill to practise and learner resources for it."""
+
+    skill_id: str
+    name: str
+    resources: list[Resource]
+
+
 class NextStepsResponse(BaseModel):
     """Student-facing summary: what to practise next. No scores."""
 
     session_id: str
     lang: str
+    region: str | None
     message: str
-    next_steps: list[SkillRef]
+    next_steps: list[NextStep]
 
 
 class HeatmapStudent(BaseModel):

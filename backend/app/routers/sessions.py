@@ -10,8 +10,8 @@ from app.content.loader import get_content
 from app.db import get_session
 from app.diagnostic import current_item, start_session, submit_answer
 from app.errors import ApiError
-from app.i18n import RequestLanguage, check_language
-from app.models import Student, TestSession
+from app.i18n import RequestLanguage, check_language, check_region
+from app.models import Cohort, Student, TestSession
 from app.presenters import graph_state, next_steps, question_out, tutor_result
 from app.schemas import (
     CreateSessionRequest,
@@ -41,6 +41,20 @@ def _session_and_student(db: Session, session_id: str) -> tuple[TestSession, Stu
     if session is None:
         raise ApiError(404, "session_not_found", "Session not found")
     return session, db.get(Student, session.student_id)
+
+
+REGION_QUERY = Query(
+    default=None,
+    description="Two-letter country code; defaults to the student's cohort region",
+)
+
+
+def _region(db: Session, student: Student, override: str | None) -> str | None:
+    """Return ``?region=`` if given, else the cohort's region."""
+    if override:
+        return check_region(override)
+    cohort = db.get(Cohort, student.cohort_id)
+    return cohort.region if cohort else None
 
 
 def _finished(session: TestSession) -> None:
@@ -129,27 +143,39 @@ def post_answer(
 @router.get("/sessions/{session_id}/result", response_model=TutorResultResponse)
 def get_session_result(
     session_id: str,
+    region: str | None = REGION_QUERY,
     language: RequestLanguage = Depends(),
     db: Session = Depends(get_session),
 ) -> TutorResultResponse:
     """Return the tutor-facing result: root causes, plan, misconceptions.
 
     Language: ``?lang=``/``Accept-Language``, else the session's language.
+    Learner resources in the plan use the session's language.
     """
     session, student = _session_and_student(db, session_id)
     _finished(session)
     return tutor_result(
-        get_content(), session, student, language.or_default(session.ui_lang)
+        get_content(),
+        session,
+        student,
+        language.or_default(session.ui_lang),
+        _region(db, student, region),
     )
 
 
 @router.get("/sessions/{session_id}/next-steps", response_model=NextStepsResponse)
 def get_next_steps(
     session_id: str,
+    region: str | None = REGION_QUERY,
     language: RequestLanguage = Depends(),
     db: Session = Depends(get_session),
 ) -> NextStepsResponse:
     """Return the student-facing "next steps" view (no scores, no misconceptions)."""
-    session, _ = _session_and_student(db, session_id)
+    session, student = _session_and_student(db, session_id)
     _finished(session)
-    return next_steps(get_content(), session, language.or_default(session.ui_lang))
+    return next_steps(
+        get_content(),
+        session,
+        language.or_default(session.ui_lang),
+        _region(db, student, region),
+    )

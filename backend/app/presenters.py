@@ -18,6 +18,7 @@ from app.schemas import (
     AnswerOption,
     Explanation,
     GraphNodeState,
+    NextStep,
     NextStepsResponse,
     Question,
     QuestionType,
@@ -113,20 +114,37 @@ def _refs(content: Content, skill_ids: list[str], lang: str) -> list[SkillRef]:
     return [SkillRef(skill_id=s, name=skill_name(content, s, lang)) for s in skill_ids]
 
 
-def resources_out(content: Content, skill_id: str, lang: str) -> list[Resource]:
-    """Return verified resources for ``skill_id`` (``lang``, English fallback)."""
+def resources_out(
+    content: Content,
+    skill_id: str,
+    lang: str,
+    region: str | None = None,
+    audience: str | None = None,
+) -> list[Resource]:
+    """Return ranked verified resources (see ``planner.resources_for``)."""
     return [
         Resource(**resource.model_dump(exclude=INTERNAL_RESOURCE_FIELDS))
-        for resource in resources_for(content, skill_id, lang)
+        for resource in resources_for(content, skill_id, lang, region, audience)
     ]
 
 
 def tutor_result(
-    content: Content, session: TestSession, student: Student, lang: str
+    content: Content,
+    session: TestSession,
+    student: Student,
+    lang: str,
+    region: str | None = None,
 ) -> TutorResultResponse:
-    """Return the tutor view of a finished session's stored result."""
+    """Return the tutor view of a finished session's stored result.
+
+    Names, reasons and tutor resources use ``lang``; learner resources use the
+    session's language. ``region`` (the cohort's country) ranks local
+    resources first.
+    """
     result: dict[str, Any] = json.loads(session.result_json or "{}")
-    plan = build_plan(content, result, lang)
+    plan = build_plan(
+        content, result, lang, learner_lang=session.ui_lang, region=region
+    )
     misconceptions = [
         {
             "id": misconception_id,
@@ -163,6 +181,7 @@ def tutor_result(
         content_version=result["content_version"],
         engine_version=result["engine_version"],
         lang=lang,
+        region=region,
         questions_asked=result["questions_asked"],
         stopped_reason=result["stopped_reason"],
         root_causes=_refs(content, result["root_causes"], lang),
@@ -193,8 +212,14 @@ NEXT_STEPS_MESSAGES = {
 MAX_NEXT_STEPS = 2
 
 
-def next_steps(content: Content, session: TestSession, lang: str) -> NextStepsResponse:
-    """Return the student view: up to two skills to practise, no scores."""
+def next_steps(
+    content: Content, session: TestSession, lang: str, region: str | None = None
+) -> NextStepsResponse:
+    """Return the student view: up to two skills to practise, no scores.
+
+    Each step carries learner resources in ``lang`` (English fallback), with
+    resources for ``region`` first.
+    """
     result = json.loads(session.result_json or "{}")
     skill_ids = [entry["skill_id"] for entry in result["gaps"]][:MAX_NEXT_STEPS]
     refs = _refs(content, skill_ids, lang)
@@ -204,8 +229,22 @@ def next_steps(content: Content, session: TestSession, lang: str) -> NextStepsRe
         if refs
         else messages["none"]
     )
+    steps = [
+        NextStep(
+            skill_id=ref.skill_id,
+            name=ref.name,
+            resources=resources_out(
+                content, ref.skill_id, lang, region, audience="learner"
+            ),
+        )
+        for ref in refs
+    ]
     return NextStepsResponse(
-        session_id=session.id, lang=lang, message=message, next_steps=refs
+        session_id=session.id,
+        lang=lang,
+        region=region,
+        message=message,
+        next_steps=steps,
     )
 
 

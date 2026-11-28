@@ -44,10 +44,10 @@ export const api = {
   getSkills: () => request<SkillsResponse>('/api/skills'),
   getSkillResources: (skillId: string) =>
     request<SkillResourcesResponse>(`/api/skills/${skillId}/resources`),
-  createCohort: (name: string) =>
+  createCohort: (name: string, region?: string) =>
     request<Cohort>('/api/cohorts', {
       method: 'POST',
-      body: JSON.stringify({ name }),
+      body: JSON.stringify({ name, region }),
     }),
   createStudent: (
     joinCode: string,

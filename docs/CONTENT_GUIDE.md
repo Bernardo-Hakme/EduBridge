@@ -158,8 +158,26 @@ Rules:
 
 Fields: `skill_id`, `title`, `url`, `provider`, `language`, `format`
 (`interactive`, `article+exercises`, `lessons`, ...), `audience` (`learner` or
-`tutor`), `level`, `license`, `verified`, `last_checked`, `checked_by`,
-`notes`, `todo`. One entry per skill; repeat a page for each skill it covers.
+`tutor`; missing = `learner`), `regions` (ISO 3166-1 alpha-2 countries the
+resource is made for, e.g. `["DE"]`; `null` = usable anywhere), `curriculum`
+(optional, e.g. `DE-BY-LehrplanPLUS`), `level`, `license`, `verified`,
+`last_checked`, `checked_by`, `notes`, `todo`. One entry per skill; repeat a
+page for each skill it covers.
+
+How a resource is chosen (`planner.resources_for`):
+
+1. Language: resources in the requested language; English only if there are
+   none. Learner resources use the session language, tutor resources the
+   tutor's requested language.
+2. Region: the cohort's country (`Cohort.region`, overridable with
+   `?region=`). Resources made for that country come first, then universal
+   ones; resources tagged only for other countries are left out.
+3. Unverified entries are never served.
+
+Tag `regions` only when a page is really country-specific (curriculum, money,
+units, school terms). The current candidates are all `null`: PhET and
+Illustrative Mathematics are not tied to a country, and Serlo's maths pages
+work in any German-speaking country.
 
 - Only `verified: true` entries are served (by language, English fallback).
   Setting it is a human step: open the page, check content, level, language

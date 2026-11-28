@@ -9,7 +9,7 @@ from sqlmodel import Session, select
 from app.content.loader import get_content
 from app.db import get_session
 from app.errors import ApiError
-from app.i18n import RequestLanguage, check_language
+from app.i18n import RequestLanguage, check_language, check_region
 from app.models import Cohort, Student, TestSession, as_utc
 from app.presenters import heatmap_states, skill_out
 from app.schemas import (
@@ -32,6 +32,7 @@ def cohort_out(cohort: Cohort) -> CohortOut:
         id=cohort.id,
         name=cohort.name,
         join_code=cohort.join_code,
+        region=cohort.region,
         created_at=as_utc(cohort.created_at),
     )
 
@@ -64,12 +65,16 @@ def cohort_by_code(db: Session, code: str) -> Cohort:
 def create_cohort(
     payload: CreateCohortRequest, db: Session = Depends(get_session)
 ) -> CohortOut:
-    """Create a cohort with a random six-character join code."""
+    """Create a cohort with a random six-character join code.
+
+    ``region`` (optional) is the country where the group is taught.
+    """
+    region = check_region(payload.region)
     for _ in range(10):
         code = "".join(
             secrets.choice(JOIN_CODE_ALPHABET) for _ in range(JOIN_CODE_LENGTH)
         )
-        cohort = Cohort(name=payload.name.strip(), join_code=code)
+        cohort = Cohort(name=payload.name.strip(), join_code=code, region=region)
         db.add(cohort)
         try:
             db.commit()

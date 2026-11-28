@@ -308,7 +308,17 @@ def test_skills_filters(client: TestClient) -> None:
 def test_resources_endpoint(client: TestClient) -> None:
     reply = client.get("/api/skills/N04/resources?lang=de")
     assert reply.status_code == 200
-    assert reply.json() == {"skill_id": "N04", "lang": "de", "resources": []}
+    assert reply.json() == {
+        "skill_id": "N04",
+        "lang": "de",
+        "region": None,
+        "resources": [],
+    }
+    regional = client.get("/api/skills/N04/resources?region=at&audience=learner")
+    assert regional.status_code == 200 and regional.json()["region"] == "AT"
+    bad = client.get("/api/skills/N04/resources?region=Deutschland")
+    assert bad.status_code == 400
+    assert bad.json()["error"]["code"] == "invalid_region"
     missing = client.get("/api/skills/ZZZ/resources")
     assert missing.status_code == 404
     assert missing.json()["error"]["code"] == "skill_not_found"
@@ -395,3 +405,25 @@ def test_numeric_answer_without_match_and_unparseable() -> None:
     with pytest.raises(ApiError) as error:
         score(_numeric_item(), None, "seven")
     assert error.value.code == "unparseable_number"
+
+
+def test_cohort_region_flows_into_results(client: TestClient) -> None:
+    cohort = client.post("/api/cohorts", json={"name": "Graz group", "region": "at"})
+    assert cohort.status_code == 201 and cohort.json()["region"] == "AT"
+    bad = client.post("/api/cohorts", json={"name": "x", "region": "AUT"})
+    assert bad.status_code == 400 and bad.json()["error"]["code"] == "invalid_region"
+
+    code = cohort.json()["join_code"]
+    student = client.post(
+        f"/api/cohorts/{code}/students",
+        json={"alias": "Fox-3", "age_band": 1, "ui_lang": "uk"},
+    ).json()
+    session_id, _ = _run_session(client, student["id"], lambda s: False)
+    result = client.get(f"/api/sessions/{session_id}/result?lang=de").json()
+    assert result["region"] == "AT" and result["lang"] == "de"
+    override = client.get(f"/api/sessions/{session_id}/result?region=CH").json()
+    assert override["region"] == "CH"
+    steps = client.get(f"/api/sessions/{session_id}/next-steps").json()
+    assert steps["region"] == "AT" and steps["lang"] == "uk"
+    assert all("resources" in step for step in steps["next_steps"])
+    assert_student_safe(steps)

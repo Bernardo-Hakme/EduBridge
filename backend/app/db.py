@@ -13,7 +13,7 @@ from sqlmodel import Session, SQLModel, create_engine
 
 from app.config import settings
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 class SchemaMismatchError(RuntimeError):
