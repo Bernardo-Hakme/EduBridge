@@ -156,8 +156,18 @@ Rules:
 
 ## Resources (`resources.json`)
 
-`{skill_id, title, url, language, format, level, license, verified}`. Only
-entries with `verified: true` are served; they need a title, an `https` URL,
-a language, a format and a licence. Never add a URL that nobody has opened and
-checked. The file currently holds one `verified: false` TODO entry per active
-skill for hand curation.
+Fields: `skill_id`, `title`, `url`, `provider`, `language`, `format`
+(`interactive`, `article+exercises`, `lessons`, ...), `audience` (`learner` or
+`tutor`), `level`, `license`, `verified`, `last_checked`, `checked_by`,
+`notes`, `todo`. One entry per skill; repeat a page for each skill it covers.
+
+- Only `verified: true` entries are served (by language, English fallback).
+  Setting it is a human step: open the page, check content, level, language
+  and licence, then fill `license`, `last_checked` (date) and `checked_by`.
+- Unverified **candidates** have a URL and `notes` saying what is still
+  unchecked. Unverified **TODOs** have `url: null` and a `todo`.
+- All URLs must be `https`. Curation metadata (`notes`, `checked_by`, ...) is
+  never sent to clients.
+- Never add a URL nobody has opened. The current candidates (PhET, Serlo,
+  Illustrative Mathematics via AccessIM) were found by an automated fetch on
+  2026-11-28; see each entry's `notes` for what it could not see.

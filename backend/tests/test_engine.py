@@ -92,6 +92,8 @@ def _content(keystone_items: int = 3, extra_items: list[dict] | None = None) -> 
                     "format": "worksheet",
                     "license": "CC BY 4.0",
                     "verified": True,
+                    "last_checked": "2026-11-28",
+                    "checked_by": "test",
                 },
                 {
                     "skill_id": "C",
@@ -101,6 +103,8 @@ def _content(keystone_items: int = 3, extra_items: list[dict] | None = None) -> 
                     "format": "worksheet",
                     "license": "CC BY 4.0",
                     "verified": True,
+                    "last_checked": "2026-11-28",
+                    "checked_by": "test",
                 },
                 {"skill_id": "C", "url": None, "todo": "unverified idea"},
             ]

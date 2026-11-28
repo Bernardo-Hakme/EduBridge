@@ -96,3 +96,10 @@ Still to do on the frontend:
 - Fluency items (`fluency: true`) must not get a timer.
 - A next-steps page for the learner, and an age-band and language picker.
 - Arabic is not offered yet (see the content guide); RTL layout would be needed.
+
+## Resources
+
+- `Resource` gained `provider` and `audience` (`learner` | `tutor`). Show
+  learner resources on the next-steps view and tutor resources in the plan.
+- Lists stay empty until a person marks candidates `verified` in
+  `backend/data/resources.json`; handle the empty state.

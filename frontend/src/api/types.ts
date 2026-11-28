@@ -40,8 +40,10 @@ export type Resource = {
   skill_id: string
   title: string | null
   url: string | null
+  provider: string | null
   language: string | null
   format: string | null
+  audience: 'learner' | 'tutor' | null
   level: string | null
   license: string | null
 }

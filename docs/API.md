@@ -77,7 +77,10 @@ with a question generator.
 ```
 
 `GET /api/skills/{id}/resources?lang=` returns verified resources only, in
-`lang` with English fallback. None are verified yet, so the list is empty:
+`lang` with English fallback. Each has `skill_id`, `title`, `url`, `provider`,
+`language`, `format`, `audience` (`learner`/`tutor`), `level`, `license`.
+Candidates exist in `resources.json` but none are verified yet, so the list is
+empty:
 
 ```json
 {"skill_id": "N04", "lang": "de", "resources": []}

@@ -106,19 +106,30 @@ class MisconceptionDef(ContentModel):
     description: str
 
 
+# Curation metadata that is never sent to clients.
+INTERNAL_RESOURCE_FIELDS = {"verified", "todo", "notes", "last_checked", "checked_by"}
+
+
 class ResourceDef(ContentModel):
     """A practice resource for a skill.
 
-    Only entries with ``verified == True`` are ever shown. Unverified entries are
-    curation TODOs and may have ``url == None``.
+    Only entries with ``verified == True`` are ever shown, and only a person may
+    set it after opening the page and checking content, level and licence.
+    Unverified entries are curation candidates (``url`` set, ``notes`` saying
+    what is still unchecked) or TODOs (``url`` is ``None``).
     """
 
     skill_id: str
     title: str | None = None
     url: str | None = None
+    provider: str | None = None
     language: str | None = None
     format: str | None = None
+    audience: Literal["learner", "tutor"] | None = None
     level: str | None = None
     license: str | None = None
     verified: bool = False
+    last_checked: str | None = None
+    checked_by: str | None = None
+    notes: str | None = None
     todo: str | None = None

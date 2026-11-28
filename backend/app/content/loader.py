@@ -508,18 +508,28 @@ def _check_resources(
         label = f"resource #{index} ({resource.skill_id})"
         if resource.skill_id not in skill_by_id:
             errors.append(f"{label}: unknown skill")
+        if resource.url and not resource.url.startswith("https://"):
+            errors.append(f"{label}: url must use https")
+        if resource.language and resource.language not in languages:
+            errors.append(f"{label}: unknown language {resource.language}")
         if resource.verified:
             missing = [
                 name
-                for name in ("title", "url", "language", "format", "license")
+                for name in (
+                    "title",
+                    "url",
+                    "language",
+                    "format",
+                    "license",
+                    "last_checked",
+                    "checked_by",
+                )
                 if not getattr(resource, name)
             ]
             if missing:
                 errors.append(f"{label}: verified but missing {', '.join(missing)}")
-            if resource.url and not resource.url.startswith("https://"):
-                errors.append(f"{label}: url must use https")
-            if resource.language and resource.language not in languages:
-                errors.append(f"{label}: unknown language {resource.language}")
         elif resource.url is None and not resource.todo:
             errors.append(f"{label}: unverified entry without url needs a todo note")
+        elif resource.url is not None and not resource.notes:
+            errors.append(f"{label}: unverified candidate needs notes on what to check")
     return errors

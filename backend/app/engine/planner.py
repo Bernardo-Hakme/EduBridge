@@ -15,7 +15,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from app.content.loader import Content
-from app.content.models import ResourceDef
+from app.content.models import INTERNAL_RESOURCE_FIELDS, ResourceDef
 from app.engine.graph import SkillGraph
 
 ROOT_CAUSE = "root_cause"
@@ -135,7 +135,7 @@ def build_plan(
                     for misconception_id, count in by_skill.get(skill_id, {}).items()
                 ],
                 "resources": [
-                    resource.model_dump(exclude={"todo", "verified"})
+                    resource.model_dump(exclude=INTERNAL_RESOURCE_FIELDS)
                     for resource in resources_for(content, skill_id, lang)
                 ],
                 "suggested_practice": SUGGESTED_PRACTICE[reason["code"]],

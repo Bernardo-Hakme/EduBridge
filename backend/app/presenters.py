@@ -8,7 +8,7 @@ import json
 from typing import Any
 
 from app.content.loader import Content
-from app.content.models import ItemDef, SkillDef
+from app.content.models import INTERNAL_RESOURCE_FIELDS, ItemDef, SkillDef
 from app.engine.adaptive import DiagnosticRun, SkillStatus
 from app.engine.planner import build_plan, resources_for, skill_name
 from app.i18n import pick
@@ -116,7 +116,7 @@ def _refs(content: Content, skill_ids: list[str], lang: str) -> list[SkillRef]:
 def resources_out(content: Content, skill_id: str, lang: str) -> list[Resource]:
     """Return verified resources for ``skill_id`` (``lang``, English fallback)."""
     return [
-        Resource(**resource.model_dump(exclude={"todo", "verified"}))
+        Resource(**resource.model_dump(exclude=INTERNAL_RESOURCE_FIELDS))
         for resource in resources_for(content, skill_id, lang)
     ]
 

@@ -69,8 +69,10 @@ class Resource(BaseModel):
     skill_id: str
     title: str | None
     url: str | None
+    provider: str | None
     language: str | None
     format: str | None
+    audience: Literal["learner", "tutor"] | None
     level: str | None
     license: str | None
 

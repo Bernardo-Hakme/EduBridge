@@ -264,7 +264,21 @@ def test_unknown_keys_are_rejected() -> None:
 def test_verified_resource_needs_metadata() -> None:
     docs = _docs()
     docs["resources"]["resources"] = [{"skill_id": "A", "verified": True}]
-    _expect_error(docs, "verified but missing title, url, language, format, license")
+    _expect_error(
+        docs,
+        "verified but missing title, url, language, format, license, "
+        "last_checked, checked_by",
+    )
+
+
+def test_unverified_candidate_needs_notes_and_https() -> None:
+    docs = _docs()
+    docs["resources"]["resources"] = [{"skill_id": "A", "url": "https://x.org/a"}]
+    _expect_error(docs, "unverified candidate needs notes")
+    docs["resources"]["resources"] = [
+        {"skill_id": "A", "url": "http://x.org/a", "notes": "check level"}
+    ]
+    _expect_error(docs, "url must use https")
 
 
 def test_unverified_resource_without_url_needs_todo() -> None:
@@ -350,12 +364,16 @@ def test_fluency_stems_carry_no_time_limit() -> None:
             assert "second" not in item.stem_i18n["en"]
 
 
-def test_resources_have_no_unverified_urls() -> None:
-    documents = read_documents(DATA_DIR)
-    for resource in documents["resources.json"]["resources"]:
-        if not resource.get("verified"):
-            assert resource.get("url") is None
-            assert resource.get("todo")
+def test_real_resources_are_unverified_candidates_or_todos() -> None:
+    """Nothing is marked verified until a person has checked it."""
+    content = load_content(DATA_DIR)
+    assert {r.skill_id for r in content.resources} >= MVP_SKILLS
+    for resource in content.resources:
+        assert not resource.verified
+        if resource.url is None:
+            assert resource.todo
+        else:
+            assert resource.url.startswith("https://") and resource.notes
 
 
 def test_tampered_content_fails_version_check(tmp_path: Path) -> None:
