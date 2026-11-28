@@ -1,0 +1,1 @@
+"""EduBridge API application package."""

@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "id": "addition",
+      "name": "Whole-number addition",
+      "description": "Combine whole-number quantities.",
+      "domain": "whole-number arithmetic",
+      "prerequisites": []
+    },
+    {
+      "id": "subtraction",
+      "name": "Whole-number subtraction",
+      "description": "Find the difference between whole-number quantities.",
+      "domain": "whole-number arithmetic",
+      "prerequisites": ["addition"]
+    },
+    {
+      "id": "multiplication",
+      "name": "Whole-number multiplication",
+      "description": "Understand multiplication as equal groups.",
+      "domain": "whole-number arithmetic",
+      "prerequisites": ["addition"]
+    },
+    {
+      "id": "division",
+      "name": "Whole-number division",
+      "description": "Split a whole-number quantity into equal groups.",
+      "domain": "whole-number arithmetic",
+      "prerequisites": ["subtraction", "multiplication"]
+    }
+  ]
+}
