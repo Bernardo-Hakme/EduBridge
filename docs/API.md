@@ -160,6 +160,11 @@ Response:
 
 The actual mock includes the four skill definitions and two fictional learners.
 
+## Delete a student
+
+`DELETE /api/students/{id}` returns `204` with no body and deletes the student
+with all of their sessions, answers and skill states. Unknown IDs return `404`.
+
 ## Question and state types
 
 ```text

@@ -12,3 +12,10 @@ newest phase last. `frontend/src/api/types.ts` mirrors `backend/app/schemas.py`;
   `strand`, `nl_domain`, `year_intro`, `band`, `keystone`, `active`.
   `id`, `name` and `prerequisites` are unchanged, so `SkillGraph` keeps working.
 - The graph is larger (23 nodes); the dagre layout may need more height.
+
+## Phase 2: database
+
+- New `DELETE /api/students/{id}` (204, cascades to sessions, answers and
+  states). Not used by the current UI.
+- `python -m app.seed` now creates the fictional `DEMO` cohort with students
+  `Demo-01` ... `Demo-12`. Sessions for them arrive with the simulator (Phase 5).

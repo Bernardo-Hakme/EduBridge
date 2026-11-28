@@ -196,19 +196,34 @@ backend commands run from `backend/`, that relative URL points to the
 `backend/data/` folder.
 
 At application startup `SQLModel.metadata.create_all()` creates any missing
-tables; it does not migrate existing tables or populate demo data. For
-SQLite, `connect_args={"check_same_thread": False}` lets FastAPI's request
-handling use a connection across the thread boundaries in its execution model.
-The seed command is intentionally a stub at this stage:
+tables. There are no migrations: the schema version is stored in SQLite's
+`PRAGMA user_version`, and if an existing file has another version the backend
+refuses to start and tells you to reset it. Every connection enables
+`PRAGMA foreign_keys=ON` (so deleting a student cascades to their sessions,
+answers and skill states) and `PRAGMA journal_mode=WAL`. For SQLite,
+`connect_args={"check_same_thread": False}` lets FastAPI's request handling use
+a connection across the thread boundaries in its execution model.
+
+Create the fictional demo cohort (join code `DEMO`, students `Demo-01` to
+`Demo-12`) with:
 
 ```sh
 cd backend
 python -m app.seed
 ```
 
-It prints a `TODO(owner A)` reminder rather than inserting records. To reset
-local data, stop the backend and delete `backend/data/edubridge.db`; startup
-will create a fresh database. Never commit the database file.
+The command is idempotent: running it again adds nothing. To start over, stop
+the backend and run `python -m app.seed --reset`, which deletes
+`backend/data/edubridge.db` (and its `-wal`/`-shm` files) before seeding. The
+database only ever holds fictional demo data; never commit it.
+
+| Table | Contents |
+|---|---|
+| `cohort` | `id` (UUID), `name`, unique `join_code`, `created_at` |
+| `student` | `id` (UUID), `cohort_id`, `alias`, `age_band` (1-5), `ui_lang`, `created_at`. No names, no origin. |
+| `testsession` | `id` (UUID), `student_id`, `status` (`in_progress`/`finished`/`abandoned`), `start_band`, `ui_lang`, `content_version`, `engine_version`, `current_item_id`, `option_order_json`, `question_count`, `started_at`, `finished_at`, `result_json` |
+| `answer` | `session_id`, `seq` (unique per session), `item_id`, `item_seed`, `skill_id`, `chosen_option_id`, `numeric_answer`, `is_correct`, `misconception_id`, `response_ms`, `answered_at` |
+| `skillstate` | `session_id`, `skill_id` (unique per session), `status`, `confidence`, `n_items`, `n_correct`, `source` (`tested`/`inferred`) |
 
 Inspect the database with any of these options:
 
@@ -221,13 +236,21 @@ Inspect the database with any of these options:
 3. **VS Code SQLite Viewer:** install the recommended SQLite Viewer extension,
    then open `backend/data/edubridge.db` in VS Code.
 
-Example queries (run after the app has created its tables):
+Example queries (run after `python -m app.seed`):
 
 ```sql
-SELECT id, name, created_at FROM student;
-SELECT id, student_id, started_at, finished FROM testsession;
-SELECT student_id, skill_id, mastery_pct FROM skillmastery
-ORDER BY student_id, skill_id;
+SELECT c.join_code, s.alias, s.age_band, s.ui_lang
+FROM student s JOIN cohort c ON c.id = s.cohort_id
+ORDER BY s.alias;
+
+SELECT s.alias, t.status, t.start_band, t.question_count, t.finished_at
+FROM testsession t JOIN student s ON s.id = t.student_id;
+
+SELECT seq, item_id, skill_id, is_correct, misconception_id
+FROM answer WHERE session_id = '<session id>' ORDER BY seq;
+
+SELECT skill_id, status, confidence, n_items, n_correct, source
+FROM skillstate WHERE session_id = '<session id>' ORDER BY skill_id;
 ```
 
 ## 6. Project structure

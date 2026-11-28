@@ -12,7 +12,7 @@ from starlette.types import Scope
 
 from app.content.loader import get_content
 from app.db import create_db_and_tables
-from app.routers import health, sessions, skills, teacher
+from app.routers import health, sessions, skills, students, teacher
 
 FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
@@ -63,6 +63,7 @@ def create_app() -> FastAPI:
     application.include_router(health.router, prefix="/api")
     application.include_router(skills.router, prefix="/api")
     application.include_router(sessions.router, prefix="/api")
+    application.include_router(students.router, prefix="/api")
     application.include_router(teacher.router, prefix="/api")
 
     if FRONTEND_DIST.is_dir():
