@@ -15,6 +15,9 @@ export function QuestionCard({
   disabled?: boolean
 }) {
   const [answer, setAnswer] = useState('')
+  const isChoice = question.type === 'multiple_choice'
+  const options = question.options ?? []
+  const missingOptions = isChoice && options.length === 0
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -22,27 +25,44 @@ export function QuestionCard({
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-slate-200 bg-white p-6">
-      <p className="mb-5 text-lg font-semibold text-slate-900">{question.prompt}</p>
-      {question.type === 'multiple_choice' && question.options ? (
-        <select
-          aria-label="Your answer"
-          className="w-full rounded-lg border border-slate-300 p-3"
-          value={answer}
-          onChange={(event) => setAnswer(event.target.value)}
-          required
-        >
-          <option value="">Choose an answer</option>
-          {question.options.map((option) => (
-            <option key={option} value={option}>
+    <form
+      onSubmit={submit}
+      className="rounded-2xl border border-slate-200 bg-white p-6"
+    >
+      <p className="mb-5 text-lg font-semibold text-slate-900">
+        {question.prompt}
+      </p>
+      {missingOptions ? (
+        <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">
+          This question has no answer options. Please ask your tutor for help.
+        </p>
+      ) : isChoice ? (
+        <fieldset className="space-y-2">
+          <legend className="sr-only">Choose an answer</legend>
+          {options.map((option) => (
+            <label
+              key={option}
+              className="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-300 p-3 text-lg has-[:checked]:border-blue-700 has-[:checked]:bg-blue-50"
+            >
+              <input
+                type="radio"
+                name={question.id}
+                value={option}
+                checked={answer === option}
+                onChange={() => setAnswer(option)}
+                className="h-5 w-5"
+              />
               {option}
-            </option>
+            </label>
           ))}
-        </select>
+        </fieldset>
       ) : (
         <input
           aria-label="Your answer"
-          className="w-full rounded-lg border border-slate-300 p-3"
+          autoComplete="off"
+          autoFocus
+          className="w-full rounded-lg border border-slate-300 p-3 text-lg"
+          inputMode={question.type === 'numeric' ? 'decimal' : undefined}
           value={answer}
           onChange={(event) => setAnswer(event.target.value)}
           placeholder="Type your answer"
@@ -51,10 +71,10 @@ export function QuestionCard({
       )}
       <button
         className="mt-4 rounded-lg bg-blue-700 px-5 py-3 font-semibold text-white disabled:opacity-50"
-        disabled={disabled || !answer.trim()}
+        disabled={disabled || missingOptions || !answer.trim()}
         type="submit"
       >
-        Check answer
+        Submit answer
       </button>
     </form>
   )

@@ -12,20 +12,14 @@ export function HomePage() {
           Find the missing link in a learner’s math journey.
         </h1>
         <p className="mt-4 text-lg leading-8 text-slate-600">
-          EduBridge’s SecondChance diagnostic is designed to help tutors identify
-          foundational gaps quickly, so their time can go to the right practice.
-          This starter demonstrates the skill graph and mock API contract.
+          EduBridge’s SecondChance diagnostic is designed to help tutors
+          identify foundational gaps quickly, so their time can go to the right
+          practice. This starter demonstrates the skill graph and mock API
+          contract.
         </p>
       </section>
       <section>
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-bold">Placeholder skill graph</h2>
-            <p className="mt-1 text-slate-600">
-              Green = mastered · red = gap · amber = probing · gray = unknown
-            </p>
-          </div>
-        </div>
+        <h2 className="mb-4 text-2xl font-bold">Skill graph</h2>
         <SkillGraph />
       </section>
     </main>

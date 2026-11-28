@@ -8,6 +8,14 @@ All fields and shapes are declared in `backend/app/schemas.py` and mirrored in
 marked mock data. **A `Question` never contains a correct answer.** The server
 will score responses when the diagnostic engine is implemented.
 
+> **Contract change checklist:** any change to `backend/app/schemas.py` must
+> update `frontend/src/api/types.ts` and this file in the same commit.
+
+Errors use FastAPI's shape, `{"detail": string | [{"msg": string, ...}]}`; the
+frontend client (`frontend/src/api/client.ts`) shows `detail` to the user. A
+missing session should return **404**. Numeric answers are sent as strings
+(e.g. `"4"`), so server-side scoring must parse and trim them.
+
 ## Health
 
 `GET /api/health`

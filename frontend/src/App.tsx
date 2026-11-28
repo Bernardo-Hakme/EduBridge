@@ -24,10 +24,26 @@ export default function App() {
         <Route path="/test" element={<TestPage />} />
         <Route path="/result/:sessionId" element={<ResultPage />} />
         <Route path="/teacher" element={<TeacherPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <footer className="mx-auto max-w-6xl px-5 py-8 text-sm text-slate-500">
-        Starter template · SecondChance · Mock data only
+        Starter template · SecondChance
       </footer>
     </div>
+  )
+}
+
+/** Fallback for unknown browser routes. */
+function NotFoundPage() {
+  return (
+    <main className="mx-auto max-w-6xl px-5 py-10">
+      <h1 className="text-3xl font-bold">Page not found</h1>
+      <Link
+        className="mt-4 inline-block font-semibold text-blue-700 underline"
+        to="/"
+      >
+        Back to home
+      </Link>
+    </main>
   )
 }

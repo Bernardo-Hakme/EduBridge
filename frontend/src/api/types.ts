@@ -1,4 +1,10 @@
 // Keep these API contracts in sync with backend/app/schemas.py and docs/API.md.
+// Each type mirrors the Pydantic class of the same name in schemas.py
+// (Skill, SkillsResponse, QuestionType, Question, CreateSessionResponse,
+// SkillState, SubmitAnswerResponse, ProfileItem, PlanStep,
+// SessionResultResponse, TeacherStudent, TeacherClassResponse).
+// Request bodies (CreateSessionRequest, SubmitAnswerRequest) are built inline
+// in client.ts. Question deliberately has no answer field.
 export type Skill = {
   id: string
   name: string
