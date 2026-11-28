@@ -454,7 +454,10 @@ progress tracking over time, a mobile app, and gamification.
 **Privacy:** the database only ever holds fictional data. A student is an
 alias, an age band and a UI language; there are no fields for names, contact
 details, nationality or origin, and `DELETE /api/students/{id}` removes a
-student with all their sessions, answers and skill states. The optional LLM
+student with all their sessions, answers and skill states. Without accounts,
+the browser remembers its latest diagnostic in one functional cookie that
+holds only the session ID (24 h by default); `DELETE /api/sessions/current`
+forgets it on a shared device. The optional LLM
 only receives skill names, misconception descriptions and counts. A real
 deployment with children would need a GDPR review (data protection impact
 assessment), guardian consent, authentication, and an agreed retention

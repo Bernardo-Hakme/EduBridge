@@ -1,6 +1,7 @@
 """Full diagnostic over HTTP, plus contract rules of every endpoint."""
 
 from collections.abc import Callable, Iterator
+from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -14,7 +15,7 @@ from app.diagnostic import score
 from app.engine.adaptive import resolve_item
 from app.errors import ApiError
 from app.main import app
-from app.models import Answer
+from app.models import Answer, TestSession
 from app.seed import DEMO_JOIN_CODE, seed_demo_data
 
 FORBIDDEN_KEYS = {
@@ -427,3 +428,72 @@ def test_cohort_region_flows_into_results(client: TestClient) -> None:
     assert steps["region"] == "AT" and steps["lang"] == "uk"
     assert all("resources" in step for step in steps["next_steps"])
     assert_student_safe(steps)
+
+
+# --- Remembering a session in this browser (cookie) -----
+
+
+def test_browser_can_resume_and_reopen_its_session(client: TestClient) -> None:
+    student = _student(client)
+    started = client.post("/api/sessions", json={"student_id": student["id"]})
+    assert "edubridge_session" in started.headers["set-cookie"]
+    assert "HttpOnly" in started.headers["set-cookie"]
+    session_id = started.json()["session_id"]
+
+    current = client.get("/api/sessions/current")
+    assert current.status_code == 200
+    body = current.json()
+    assert body["session_id"] == session_id and body["status"] == "in_progress"
+    assert body["question"]["item_id"] == started.json()["first_question"]["item_id"]
+    assert body["student_alias"] == "Test-01"
+    assert_student_safe(body)
+
+    # finish it (the helper starts a second session, which becomes "current")
+    finished_id, _ = _run_session(client, student["id"], lambda s: True)
+    again = client.get("/api/sessions/current").json()
+    assert again["session_id"] == finished_id
+    assert again["status"] == "finished" and again["question"] is None
+    assert client.get(f"/api/sessions/{finished_id}/next-steps").status_code == 200
+
+
+def test_forget_current_session(client: TestClient) -> None:
+    student = _student(client)
+    client.post("/api/sessions", json={"student_id": student["id"]})
+    assert client.get("/api/sessions/current").status_code == 200
+    assert client.delete("/api/sessions/current").status_code == 204
+    gone = client.get("/api/sessions/current")
+    assert gone.status_code == 404
+    assert gone.json()["error"]["code"] == "no_current_session"
+
+
+def test_unknown_or_expired_cookie_is_cleared(client: TestClient) -> None:
+    client.cookies.set("edubridge_session", "not-a-session", path="/api")
+    reply = client.get("/api/sessions/current")
+    assert reply.status_code == 404
+    assert 'edubridge_session=""' in reply.headers.get("set-cookie", "")
+
+    student = _student(client)
+    session_id = client.post(
+        "/api/sessions", json={"student_id": student["id"]}
+    ).json()["session_id"]
+    with Session(engine) as db:
+        row = db.get(TestSession, session_id)
+        row.started_at = row.started_at - timedelta(hours=25)
+        db.add(row)
+        db.commit()
+    assert client.get("/api/sessions/current").status_code == 404
+
+
+def test_deleted_student_session_is_not_resumable(client: TestClient) -> None:
+    student = _student(client)
+    client.post("/api/sessions", json={"student_id": student["id"]})
+    client.delete(f"/api/students/{student['id']}")
+    assert client.get("/api/sessions/current").status_code == 404
+
+
+def test_session_status_by_id(client: TestClient) -> None:
+    student = _student(client)
+    started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
+    reply = client.get(f"/api/sessions/{started['session_id']}")
+    assert reply.status_code == 200 and reply.json()["questions_asked"] == 0
+    assert client.get("/api/sessions/missing").status_code == 404

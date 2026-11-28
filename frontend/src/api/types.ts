@@ -118,6 +118,20 @@ export type SessionStartedResponse = {
   graph_state: Record<string, GraphNodeState>
 }
 
+/** Where a session stands; used to resume it or reopen its result. */
+export type SessionStatusResponse = {
+  session_id: string
+  student_alias: string
+  status: 'in_progress' | 'finished' | 'abandoned'
+  lang: string
+  questions_asked: number
+  max_questions: number
+  started_at: string
+  finished_at: string | null
+  question: Question | null
+  graph_state: Record<string, GraphNodeState>
+}
+
 export type AnswerPayload =
   | { chosen_option_id: string; numeric_answer?: never }
   | { numeric_answer: string; chosen_option_id?: never }

@@ -8,10 +8,18 @@ class ApiError(Exception):
         status_code: HTTP status to return.
         code: Stable snake_case identifier clients can branch on.
         message: Human-readable explanation.
+        headers: Extra response headers (for example a cookie to clear).
     """
 
-    def __init__(self, status_code: int, code: str, message: str) -> None:
+    def __init__(
+        self,
+        status_code: int,
+        code: str,
+        message: str,
+        headers: dict[str, str] | None = None,
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.headers = headers or {}

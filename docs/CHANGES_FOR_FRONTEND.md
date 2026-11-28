@@ -117,3 +117,16 @@ Still to do on the frontend:
   `{skill_id, name, resources}` (`NextStep`).
 - `/api/skills/{id}/resources` accepts `?region=` and `?audience=`.
 - Database schema is now version 3: run `python -m app.seed --reset` once.
+
+## Remembering the session in the browser
+
+- `POST /api/sessions` sets an `HttpOnly` cookie; the frontend never handles
+  the ID. On app load (or the result page), call `api.getCurrentSession()`:
+  - `in_progress`: show `question` and continue answering (resume);
+  - `finished`: link to `/result/<session_id>` or the next-steps view;
+  - `404 no_current_session`: show the start form.
+- Add a "Next learner" / "Not me" button calling
+  `api.forgetCurrentSession()`, and show `student_alias` so a child on a
+  shared tablet notices a session that is not theirs.
+- `api.getSession(id)` returns the same view by ID.
+- Uses the Vite proxy (same origin), so cookies work without CORS settings.

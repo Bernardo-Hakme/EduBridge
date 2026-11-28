@@ -5,6 +5,7 @@ import type {
   HeatmapResponse,
   NextStepsResponse,
   SessionStartedResponse,
+  SessionStatusResponse,
   SkillResourcesResponse,
   SkillsResponse,
   Student,
@@ -84,6 +85,14 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ item_id, ...answer, response_ms }),
     }),
+  /** This browser's latest session (cookie set by the backend); 404 if none. */
+  getCurrentSession: () =>
+    request<SessionStatusResponse>('/api/sessions/current'),
+  /** "Next learner": forget the session on this device (data stays stored). */
+  forgetCurrentSession: () =>
+    fetch('/api/sessions/current', { method: 'DELETE' }).then(() => undefined),
+  getSession: (sessionId: string) =>
+    request<SessionStatusResponse>(`/api/sessions/${sessionId}`),
   getResult: (sessionId: string) =>
     request<TutorResultResponse>(`/api/sessions/${sessionId}/result`),
   getNextSteps: (sessionId: string) =>

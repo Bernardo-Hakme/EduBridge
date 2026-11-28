@@ -156,6 +156,45 @@ their sessions, answers and skill states. Unknown ID: `404 student_not_found`.
 countdown. `response_ms` may be sent with the answer; it is stored but never
 used to score.
 
+## Resume or reopen a session (no accounts)
+
+`POST /api/sessions` also sets a cookie `edubridge_session` holding only the
+session ID (`HttpOnly`, `SameSite=Lax`, path `/api`, lifetime
+`SESSION_COOKIE_HOURS`, default 24; `Secure` when `SESSION_COOKIE_SECURE=true`).
+The session and its result stay in the database; the cookie only remembers
+which one belongs to this browser.
+
+- `GET /api/sessions/current?view=student`: this browser's latest session.
+  `404 no_current_session` (and the cookie is cleared) if there is none, it
+  is older than the cookie lifetime, or the student was deleted.
+- `DELETE /api/sessions/current`: `204`, forgets the session on this device
+  ("next learner"). Nothing is deleted from the database.
+- `GET /api/sessions/{id}?view=student`: the same view by ID.
+
+```json
+{
+  "session_id": "7bc4e2b3-98cb-414e-942b-6acad9ae6007",
+  "student_alias": "Lion-7",
+  "status": "in_progress",
+  "lang": "en",
+  "questions_asked": 3,
+  "max_questions": 24,
+  "started_at": "2026-11-28T14:47:01Z",
+  "finished_at": null,
+  "question": {"item_id": "Q-F01", "...": "..."},
+  "graph_state": {"F01": "probing", "...": "..."}
+}
+```
+
+While `in_progress`, `question` is the question on screen; answer it with
+`POST /api/sessions/{id}/answers` to continue. When `finished`, `question` is
+`null`; open `/next-steps` (learner) or `/result` (tutor). Student-safe: no
+correctness and no misconceptions.
+
+Shared devices: show the alias and offer a "next learner" button that calls
+`DELETE /api/sessions/current`, so the next child does not see the previous
+child's session.
+
 ## Submit an answer
 
 `POST /api/sessions/{id}/answers?view=student`

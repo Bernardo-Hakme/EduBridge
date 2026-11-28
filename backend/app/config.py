@@ -19,6 +19,8 @@ class Settings(BaseSettings):
         content_dir: Folder with the content JSON files; empty means backend/data.
         default_lang: Content language when a request names none.
         engine_max_questions: Hard question budget per diagnostic session.
+        session_cookie_hours: How long a browser remembers its last session.
+        session_cookie_secure: Send the session cookie over HTTPS only.
     """
 
     database_url: str = "sqlite:///./data/edubridge.db"
@@ -28,6 +30,8 @@ class Settings(BaseSettings):
     content_dir: str = ""
     default_lang: str = "en"
     engine_max_questions: int = Field(default=24, ge=1, le=200)
+    session_cookie_hours: int = Field(default=24, ge=1, le=24 * 30)
+    session_cookie_secure: bool = False
 
     model_config = SettingsConfigDict(
         env_file="../.env",

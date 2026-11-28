@@ -1,28 +1,38 @@
-"""Diagnostic session endpoints: start, answer, results."""
+"""Diagnostic session endpoints: start, resume, answer, results.
 
+Without accounts, a browser remembers its latest session in an ``HttpOnly``
+cookie that holds only the session ID (random UUID). ``GET
+/sessions/current`` resumes it; ``DELETE /sessions/current`` forgets it on
+this device ("next learner"). The session data itself stays in the database,
+where the tutor views need it anyway.
+"""
+
+from datetime import timedelta
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Cookie, Depends, Query, Response
 from sqlmodel import Session
 
 from app.config import settings
 from app.content.loader import get_content
 from app.db import get_session
-from app.diagnostic import current_item, start_session, submit_answer
+from app.diagnostic import current_item, load_run, start_session, submit_answer
 from app.errors import ApiError
 from app.i18n import RequestLanguage, check_language, check_region
-from app.models import Cohort, Student, TestSession
+from app.models import Cohort, Student, TestSession, as_utc, utc_now
 from app.presenters import graph_state, next_steps, question_out, tutor_result
 from app.schemas import (
     CreateSessionRequest,
     NextStepsResponse,
     SessionStartedResponse,
+    SessionStatusResponse,
     SubmitAnswerRequest,
     SubmitAnswerResponse,
     TutorResultResponse,
 )
 
 router = APIRouter(tags=["sessions"])
+SESSION_COOKIE = "edubridge_session"
 ViewParam = Literal["student", "tutor"]
 VIEW_QUERY = Query(
     default="student",
@@ -57,6 +67,46 @@ def _region(db: Session, student: Student, override: str | None) -> str | None:
     return cohort.region if cohort else None
 
 
+def _set_session_cookie(response: Response, session_id: str) -> None:
+    """Remember ``session_id`` in this browser for ``SESSION_COOKIE_HOURS``."""
+    response.set_cookie(
+        SESSION_COOKIE,
+        session_id,
+        max_age=settings.session_cookie_hours * 3600,
+        httponly=True,
+        samesite="lax",
+        secure=settings.session_cookie_secure,
+        path="/api",
+    )
+
+
+def _clear_session_cookie(response: Response) -> None:
+    """Forget the remembered session in this browser."""
+    response.delete_cookie(SESSION_COOKIE, path="/api")
+
+
+def _session_status(
+    db: Session, session: TestSession, student: Student, view: str
+) -> SessionStatusResponse:
+    """Return the resumable state of ``session`` (student-safe)."""
+    content = get_content()
+    run = load_run(db, content, session, student, settings.engine_max_questions)
+    item = current_item(content, session)
+    asked = run.questions_asked
+    return SessionStatusResponse(
+        session_id=session.id,
+        student_alias=student.alias,
+        status=session.status,
+        lang=session.ui_lang,
+        questions_asked=asked,
+        max_questions=settings.engine_max_questions,
+        started_at=as_utc(session.started_at),
+        finished_at=as_utc(session.finished_at),
+        question=question_out(item, session, seq=asked + 1) if item else None,
+        graph_state=graph_state(run, item, view),
+    )
+
+
 def _finished(session: TestSession) -> None:
     """Raise 409 ``session_not_finished`` unless the session has a result."""
     if session.status != "finished" or not session.result_json:
@@ -66,6 +116,7 @@ def _finished(session: TestSession) -> None:
 @router.post("/sessions", response_model=SessionStartedResponse, status_code=201)
 def create_session(
     payload: CreateSessionRequest,
+    response: Response,
     view: ViewParam = VIEW_QUERY,
     language: RequestLanguage = Depends(),
     db: Session = Depends(get_session),
@@ -73,7 +124,8 @@ def create_session(
     """Start a session for an existing student and return the first question.
 
     The language is the body's ``ui_lang``, else ``?lang=``/``Accept-Language``,
-    else the student's ``ui_lang``.
+    else the student's ``ui_lang``. Sets the ``edubridge_session`` cookie so
+    this browser can come back to the session.
     """
     content = get_content()
     student = db.get(Student, payload.student_id)
@@ -91,6 +143,7 @@ def create_session(
         ui_lang=ui_lang,
         max_questions=settings.engine_max_questions,
     )
+    _set_session_cookie(response, outcome.session.id)
     return SessionStartedResponse(
         session_id=outcome.session.id,
         student_id=student.id,
@@ -100,6 +153,56 @@ def create_session(
         first_question=question_out(outcome.next_item, outcome.session, seq=1),
         graph_state=graph_state(outcome.run, outcome.next_item, view),
     )
+
+
+@router.get("/sessions/current", response_model=SessionStatusResponse)
+def get_current_session(
+    response: Response,
+    view: ViewParam = VIEW_QUERY,
+    edubridge_session: str | None = Cookie(default=None),
+    db: Session = Depends(get_session),
+) -> SessionStatusResponse:
+    """Return this browser's latest session: resume it or reopen its result.
+
+    Raises:
+        ApiError: 404 ``no_current_session`` if no cookie is set, the session
+            no longer exists (for example the student was deleted), or it is
+            older than ``SESSION_COOKIE_HOURS``; the cookie is then cleared.
+    """
+    session = db.get(TestSession, edubridge_session) if edubridge_session else None
+    max_age = timedelta(hours=settings.session_cookie_hours)
+    if session is None or utc_now() - as_utc(session.started_at) > max_age:
+        _clear_session_cookie(response)
+        raise ApiError(
+            404,
+            "no_current_session",
+            "This browser has no recent diagnostic session",
+            headers=dict(response.headers),
+        )
+    return _session_status(db, session, db.get(Student, session.student_id), view)
+
+
+@router.delete("/sessions/current", status_code=204)
+def forget_current_session() -> Response:
+    """Forget this browser's session ("next learner"). Stored data is kept."""
+    response = Response(status_code=204)
+    _clear_session_cookie(response)
+    return response
+
+
+@router.get("/sessions/{session_id}", response_model=SessionStatusResponse)
+def get_session_status(
+    session_id: str,
+    view: ViewParam = VIEW_QUERY,
+    db: Session = Depends(get_session),
+) -> SessionStatusResponse:
+    """Return a session's state by ID (resume or reopen the result).
+
+    Raises:
+        ApiError: 404 ``session_not_found``.
+    """
+    session, student = _session_and_student(db, session_id)
+    return _session_status(db, session, student, view)
 
 
 @router.post("/sessions/{session_id}/answers", response_model=SubmitAnswerResponse)

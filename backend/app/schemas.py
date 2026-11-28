@@ -196,6 +196,25 @@ class SessionStartedResponse(BaseModel):
     graph_state: dict[str, GraphNodeState]
 
 
+class SessionStatusResponse(BaseModel):
+    """Where a session stands, for resuming it or reopening its result.
+
+    Student-safe: no correctness and no misconceptions. ``question`` is the
+    question on screen while the session is in progress.
+    """
+
+    session_id: str
+    student_alias: str
+    status: Literal["in_progress", "finished", "abandoned"]
+    lang: str
+    questions_asked: int
+    max_questions: int
+    started_at: datetime
+    finished_at: datetime | None
+    question: Question | None
+    graph_state: dict[str, GraphNodeState]
+
+
 class SubmitAnswerRequest(BaseModel):
     """Answer the current question with an option ID or a typed number."""
 
