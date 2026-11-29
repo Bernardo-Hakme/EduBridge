@@ -26,9 +26,42 @@ def test_template_is_used_when_llm_disabled(monkeypatch) -> None:
     monkeypatch.setattr(settings, "llm_enabled", False)
     result = teacher_explanation(DATA)
     assert result.source == "template"
-    assert "Start with Division as sharing/grouping" in result.text
-    assert "Unit fractions and equal partitioning" in result.text
-    assert "Picks the wrong operation. (2x)" in result.text
+    assert "Start with “Division as sharing/grouping, fact families”:" in result.text
+    assert "“Unit fractions and equal partitioning”" in result.text
+    assert "Picks the wrong operation (2×)" in result.text
+
+
+def test_skill_names_are_quoted_and_joined_with_and() -> None:
+    data = ExplanationInput(
+        **{**asdict(DATA), "root_causes": ["A, B", "C"], "lang": "de"}
+    )
+    assert "Beginnen Sie mit „A, B“ und „C“:" in llm.template_explanation(data)
+
+
+def test_ukrainian_names_with_guillemets_get_inner_quotes() -> None:
+    data = ExplanationInput(
+        **{**asdict(DATA), "root_causes": ["«=» як рівність"], "lang": "uk"}
+    )
+    assert "Почніть з „«=» як рівність“:" in llm.template_explanation(data)
+
+
+def test_only_the_most_frequent_error_patterns_are_named() -> None:
+    data = ExplanationInput(
+        **{
+            **asdict(DATA),
+            "misconceptions": [
+                ("Rare", 1),
+                ("Often", 5),
+                ("Sometimes", 2),
+                ("Once", 1),
+            ],
+        }
+    )
+    text = llm.template_explanation(data)
+    assert (
+        "Most frequent error patterns: Often (5×); Sometimes (2×); and 2 more" in text
+    )
+    assert "Rare" not in text and "Once" not in text
 
 
 @pytest.mark.parametrize("lang", ["de", "uk", "xx"])

@@ -13,6 +13,7 @@ from app.engine.adaptive import DiagnosticRun, SkillStatus, resolve_item
 from app.engine.planner import (
     build_plan,
     explanation,
+    misconception_summary,
     observed_misconception,
     resources_for,
     skill_name,
@@ -184,7 +185,9 @@ def answer_reviews(
                 is_correct=answer.is_correct,
                 misconception_id=answer.misconception_id,
                 misconception_description=(
-                    misconception.description if misconception else None
+                    misconception_summary(content, answer.misconception_id, lang)
+                    if misconception and answer.misconception_id
+                    else None
                 ),
             )
         )
@@ -225,7 +228,10 @@ def tutor_result(
                 (step["name"], step["reason"]["code"], step["suggested_practice"])
                 for step in plan
             ],
-            misconceptions=[(m["description"], m["count"]) for m in misconceptions],
+            misconceptions=sorted(
+                ((m["description"], m["count"]) for m in misconceptions),
+                key=lambda pair: -pair[1],
+            ),
             unverified=[skill_name(content, s, lang) for s in result["unverified"]],
             questions_asked=result["questions_asked"],
             language_flag_skills=[

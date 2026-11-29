@@ -460,7 +460,7 @@ student with all their sessions, answers and skill states. Without accounts,
 the browser remembers its latest diagnostic in one functional cookie that
 holds only the session ID (24 h by default); `DELETE /api/sessions/current`
 forgets it on a shared device. The optional LLM
-only receives skill names, misconception descriptions and counts. A real
+only receives skill names, short translated misconception summaries and counts. A real
 deployment with children would need a GDPR review (data protection impact
 assessment), guardian consent, authentication, and an agreed retention
 policy before any use.

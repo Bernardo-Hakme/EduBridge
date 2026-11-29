@@ -541,3 +541,16 @@ def test_feedback_only_after_finish_with_learner_tips_and_tutor_review(
     assert all(row["correct_text"] and row["stem"] for row in review)
     first = result["plan"][0]["observed_misconceptions"][0]
     assert first["tutor_explanation"] and first["translation"] == "machine"
+
+
+def test_explanation_names_mistakes_in_the_page_language() -> None:
+    """German and Ukrainian explanations use translated mistake summaries."""
+    from app.content.loader import load_content
+    from app.engine.planner import misconception_summary
+
+    content = load_content()
+    english = content.misconceptions["ADDS_ALL_NUMBERS"].description.rstrip(".")
+    for lang in ("de", "uk"):
+        summary = misconception_summary(content, "ADDS_ALL_NUMBERS", lang)
+        assert summary and summary != english and not summary.endswith(".")
+    assert misconception_summary(content, "ADDS_ALL_NUMBERS", "en")

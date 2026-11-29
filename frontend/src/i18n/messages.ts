@@ -6,7 +6,7 @@ import type { UiLang } from '../lib/i18n'
  *
  * `de` and `uk` are machine-written and not yet reviewed. The UI no longer
  * shows a badge for this; the API still sends each item's `translation` label.
- * Backend error messages and misconception descriptions are English only.
+ * Backend error messages are English only.
  *
  * `Messages` forces every language to define every key (compile error otherwise).
  */
@@ -14,7 +14,7 @@ export const en = {
   'nav.tryDiagnostic': 'Try diagnostic',
   'nav.teacherView': 'Teacher view',
   'nav.language': 'Site language',
-  'footer.note': 'SecondChance · Demo data is fictional; demo cohort answers are simulated',
+  'footer.note': 'SecondChance diagnostic · Start where the gap starts.',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
   'home.title': 'Every math gap has a starting point. We find it.',
@@ -24,7 +24,7 @@ export const en = {
 
   'test.title': 'Five-minute diagnostic',
   'test.intro':
-    'Use a code or nickname, never a real name. Learners join the fictional DEMO cohort.',
+    'Use a code or nickname, never a real name.',
   'test.alias': 'Alias',
   'test.aliasPlaceholder': 'e.g. Lion-7',
   'test.ageGroup': 'Age group',
@@ -66,8 +66,6 @@ export const en = {
   'result.simulatedTag': '(simulated)',
   'result.simulatedPrefix': 'SIMULATED learner · ',
   'result.explanation': 'Explanation ({source})',
-  'result.rootCauses': 'Root cause(s):',
-  'result.noneIdentified': 'none identified',
   'result.questionsAsked': '{count} questions',
   'result.stoppedComplete': 'diagnostic complete',
   'result.stoppedMax': 'stopped at the question limit',
@@ -145,8 +143,7 @@ export const de: Messages = {
   'nav.tryDiagnostic': 'Diagnose testen',
   'nav.teacherView': 'Lehrkraft-Ansicht',
   'nav.language': 'Sprache der Website',
-  'footer.note':
-    'SecondChance · Demodaten sind fiktiv; die Antworten der Demo-Gruppe sind simuliert',
+  'footer.note': 'SecondChance-Diagnose · Dort anfangen, wo die Lücke anfängt.',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
   'home.title': 'Jede Mathe-Lücke hat einen Anfang. Wir finden ihn.',
@@ -156,7 +153,7 @@ export const de: Messages = {
 
   'test.title': 'Fünf-Minuten-Diagnose',
   'test.intro':
-    'Nutze einen Code oder Spitznamen, nie einen echten Namen. Lernende treten der fiktiven DEMO-Gruppe bei.',
+    'Nutze einen Code oder Spitznamen, nie einen echten Namen.',
   'test.alias': 'Alias',
   'test.aliasPlaceholder': 'z. B. Lion-7',
   'test.ageGroup': 'Altersgruppe',
@@ -199,8 +196,6 @@ export const de: Messages = {
   'result.simulatedTag': '(simuliert)',
   'result.simulatedPrefix': 'SIMULIERTE lernende Person · ',
   'result.explanation': 'Erklärung ({source})',
-  'result.rootCauses': 'Ursache(n):',
-  'result.noneIdentified': 'keine gefunden',
   'result.questionsAsked': '{count} Fragen',
   'result.stoppedComplete': 'Diagnose vollständig',
   'result.stoppedMax': 'am Fragenlimit beendet',
@@ -275,8 +270,7 @@ export const uk: Messages = {
   'nav.tryDiagnostic': 'Пройти діагностику',
   'nav.teacherView': 'Для вчителя',
   'nav.language': 'Мова сайту',
-  'footer.note':
-    'SecondChance · Демодані вигадані; відповіді демогрупи змодельовані',
+  'footer.note': 'Діагностика SecondChance · Почни там, де починається прогалина.',
 
   'home.kicker': 'hackaTUM 2026 · IMC Trading Charity Challenge',
   'home.title': 'Кожна прогалина в математиці має початок. Ми його знаходимо.',
@@ -286,7 +280,7 @@ export const uk: Messages = {
 
   'test.title': 'П’ятихвилинна діагностика',
   'test.intro':
-    'Використовуйте код або псевдонім, ніколи не справжнє ім’я. Учні приєднуються до вигаданої групи DEMO.',
+    'Використовуйте код або псевдонім, ніколи не справжнє ім’я.',
   'test.alias': 'Псевдонім',
   'test.aliasPlaceholder': 'напр. Lion-7',
   'test.ageGroup': 'Вікова група',
@@ -328,8 +322,6 @@ export const uk: Messages = {
   'result.simulatedTag': '(змодельовано)',
   'result.simulatedPrefix': 'ЗМОДЕЛЬОВАНИЙ учень · ',
   'result.explanation': 'Пояснення ({source})',
-  'result.rootCauses': 'Першопричина(и):',
-  'result.noneIdentified': 'не виявлено',
   'result.questionsAsked': 'Запитань: {count}',
   'result.stoppedComplete': 'діагностику завершено',
   'result.stoppedMax': 'зупинено на ліміті запитань',

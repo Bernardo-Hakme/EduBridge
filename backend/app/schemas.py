@@ -250,8 +250,10 @@ class SkillRef(BaseModel):
 class ObservedMisconception(BaseModel):
     """A misconception seen in this session (tutor view only).
 
-    ``tutor_explanation`` says why learners make this error and what to try;
-    ``translation`` is ``machine`` for AI-drafted, unreviewed text.
+    ``description`` is a one-sentence summary in the requested language when
+    a translation exists (English otherwise). ``tutor_explanation`` says why
+    learners make this error and what to try; ``translation`` is ``machine``
+    for AI-drafted, unreviewed text.
     """
 
     id: str

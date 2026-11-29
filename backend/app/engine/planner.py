@@ -11,6 +11,7 @@ Purpose:
     dosage; a teacher should adjust it.
 """
 
+import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
@@ -149,14 +150,33 @@ def explanation(
     return texts[used], used, misconception.i18n_review.get(used, "machine")
 
 
+def misconception_summary(content: Content, misconception_id: str, lang: str) -> str:
+    """One short sentence naming a mistake, in ``lang`` where possible.
+
+    Uses the first sentence of the tutor explanation (translated), else the
+    English ``description``. The trailing full stop is removed so callers can
+    append a count.
+    """
+    text = explanation(content, misconception_id, "tutor", lang)
+    if text is not None:
+        first = re.split(r"(?<=[.!?])\s", text[0], maxsplit=1)[0]
+    else:
+        first = content.misconceptions[misconception_id].description
+    return first.strip().rstrip(".")
+
+
 def observed_misconception(
     content: Content, misconception_id: str, count: int, lang: str
 ) -> dict[str, Any]:
-    """Return a tutor-facing misconception entry with its explanation."""
+    """Return a tutor-facing misconception entry with its explanation.
+
+    ``description`` is the short summary in ``lang`` where a translation
+    exists (see :func:`misconception_summary`), English otherwise.
+    """
     tutor_text = explanation(content, misconception_id, "tutor", lang)
     return {
         "id": misconception_id,
-        "description": content.misconceptions[misconception_id].description,
+        "description": misconception_summary(content, misconception_id, lang),
         "count": count,
         "tutor_explanation": tutor_text[0] if tutor_text else None,
         "explanation_lang": tutor_text[1] if tutor_text else None,

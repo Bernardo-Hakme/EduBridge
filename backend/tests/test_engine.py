@@ -416,7 +416,7 @@ def test_plan_orders_root_causes_first_with_reasons_and_resources() -> None:
     assert plan[0]["observed_misconceptions"] == [
         {
             "id": "M1",
-            "description": "Test misconception",
+            "description": "Hinweis",  # translated summary, not the English text
             "count": 2,
             "tutor_explanation": "Hinweis",
             "explanation_lang": "de",

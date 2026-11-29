@@ -82,11 +82,6 @@ export function ResultPage() {
               {t('result.explanation', { source: result.explanation.source })}
             </p>
             <p className="mt-2 text-lg">{result.explanation.text}</p>
-            <p className="mt-2 text-slate-600">
-              {t('result.rootCauses')}{' '}
-              {result.root_causes.map((skill) => skill.name).join(', ') ||
-                t('result.noneIdentified')}
-            </p>
             <p className="mt-1 text-sm text-slate-500">
               {t('result.questionsAsked', { count: result.questions_asked })} ·{' '}
               {result.stopped_reason === 'complete'

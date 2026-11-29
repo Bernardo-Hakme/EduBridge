@@ -23,7 +23,7 @@ from app.content.loader import Content
 from app.content.registry import build_item
 from app.engine.adaptive import KNOWN_MASTERED, derive_seed, resolve_item
 from app.engine.graph import SkillGraph
-from app.engine.planner import build_plan, skill_name
+from app.engine.planner import build_plan, misconception_summary, skill_name
 from app.i18n import pick
 from app.llm import ExplanationInput, brief_note
 from app.models import Answer, Student, TestSession
@@ -349,7 +349,7 @@ def build_brief(
         for s in plan[len(focus_steps) :]
     ]
     misconceptions = [
-        (content.misconceptions[m].description, count)
+        (misconception_summary(content, m, lang), count)
         for m, count in result["misconception_counts"].items()
     ]
     note = brief_note(

@@ -8,7 +8,8 @@ Purpose:
     back to the template.
 
 Privacy and scope:
-    The input is only skill names, misconception descriptions and counts. It
+    The input is only skill names, short translated misconception summaries
+    and counts. It
     never contains student IDs, aliases, session IDs or answers. The LLM never
     grades answers or chooses questions.
 
@@ -19,6 +20,7 @@ Dependency:
 
 import json
 import logging
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass, field
 
 from app.config import settings
@@ -76,52 +78,81 @@ class ExplanationText:
 
 TEMPLATES = {
     "en": {
-        "root": "Start with {skills}: the check found a gap there, while the "
-        "skills it builds on look secure.",
+        "root": "Start with {skills}: this is where the gaps begin; the skills "
+        "underneath look secure.",
         "no_root": "No skill could be pinned down as the root cause yet.",
         "no_gaps": "No gaps were found in the skills that were checked "
         "({count} questions).",
         "then": "After that, continue with {skills}, in this order.",
-        "errors": "Error patterns seen: {items}.",
+        "errors": "Most frequent error patterns: {items}.",
+        "more": "and {count} more (see the plan below)",
+        "and": "and",
+        "quote": "“{name}”",
         "unverified": "Not checked yet because the question limit was reached: "
         "{skills}.",
         "language": "In {skills} the number version was solved but the word "
         "version was not, so reading may be the barrier rather than maths.",
         "close": "These are suggestions from a short automated check; please "
         "confirm them with the learner.",
-        "times": "{count}x",
+        "times": "{count}×",
     },
     "de": {
-        "root": "Beginnen Sie mit {skills}: Dort zeigte sich eine Lücke, während "
-        "die zugrunde liegenden Fähigkeiten sicher wirken.",
+        "root": "Beginnen Sie mit {skills}: Hier beginnen die Lücken; die "
+        "Grundlagen darunter wirken sicher.",
         "no_root": "Eine eindeutige Ursache ließ sich noch nicht bestimmen.",
         "no_gaps": "In den geprüften Fähigkeiten wurden keine Lücken gefunden "
         "({count} Fragen).",
         "then": "Danach weiter mit {skills}, in dieser Reihenfolge.",
-        "errors": "Beobachtete Fehlermuster: {items}.",
+        "errors": "Häufigste Fehlermuster: {items}.",
+        "more": "und {count} weitere (siehe Plan unten)",
+        "and": "und",
+        "quote": "„{name}“",
         "unverified": "Noch nicht geprüft, weil die Fragenzahl erreicht war: {skills}.",
         "language": "Bei {skills} wurde die Rechenaufgabe gelöst, die "
         "Textaufgabe aber nicht; eventuell ist das Lesen die Hürde, nicht die "
         "Mathematik.",
         "close": "Das sind Vorschläge aus einer kurzen automatischen Prüfung; "
         "bitte im Gespräch mit dem Kind bestätigen.",
-        "times": "{count}x",
+        "times": "{count}×",
     },
     "uk": {
-        "root": "Почніть з {skills}: тут виявлено прогалину, а вміння, на яких "
-        "це ґрунтується, виглядають засвоєними.",
+        "root": "Почніть з {skills}: саме тут починаються прогалини, а базові "
+        "вміння під ними виглядають засвоєними.",
         "no_root": "Першопричину поки що не вдалося визначити.",
         "no_gaps": "У перевірених уміннях прогалин не виявлено ({count} запитань).",
         "then": "Потім продовжуйте з {skills}, у такому порядку.",
-        "errors": "Помічені типові помилки: {items}.",
+        "errors": "Найчастіші типові помилки: {items}.",
+        "more": "і ще {count} (див. план нижче)",
+        "and": "і",
+        "quote": "«{name}»",
+        "quote_inner": "„{name}“",  # for names that already contain « »
         "unverified": "Ще не перевірено, бо досягнуто ліміту запитань: {skills}.",
         "language": "У {skills} числовий варіант розв'язано, а текстовий — ні, "
         "тож перешкодою може бути читання, а не математика.",
         "close": "Це лише пропозиції короткої автоматичної перевірки; будь "
         "ласка, підтвердіть їх у розмові з дитиною.",
-        "times": "{count} раз(и)",
+        "times": "{count}×",
     },
 }
+
+
+MAX_ERROR_PATTERNS = 2  # the full list is in the plan below the explanation
+
+
+def _skill_list(names: list[str], texts: Mapping[str, str]) -> str:
+    """Quote each skill name and join them, the last two with "and".
+
+    Skill names can contain commas, so plain comma lists are ambiguous.
+    """
+    quoted = [
+        texts[
+            "quote_inner" if "«" in name and "quote_inner" in texts else "quote"
+        ].format(name=name)
+        for name in names
+    ]
+    if len(quoted) <= 1:
+        return "".join(quoted)
+    return f"{', '.join(quoted[:-1])} {texts['and']} {quoted[-1]}"
 
 
 def template_explanation(data: ExplanationInput) -> str:
@@ -138,23 +169,33 @@ def template_explanation(data: ExplanationInput) -> str:
     if not data.plan:
         sentences.append(texts["no_gaps"].format(count=data.questions_asked))
     elif data.root_causes:
-        sentences.append(texts["root"].format(skills=", ".join(data.root_causes)))
+        sentences.append(
+            texts["root"].format(skills=_skill_list(data.root_causes, texts))
+        )
     else:
         sentences.append(texts["no_root"])
     later = [name for name, _, _ in data.plan if name not in data.root_causes]
     if later:
-        sentences.append(texts["then"].format(skills=", ".join(later)))
+        sentences.append(texts["then"].format(skills=_skill_list(later, texts)))
     if data.misconceptions:
+        ranked = sorted(data.misconceptions, key=lambda pair: -pair[1])
         items = "; ".join(
-            f"{description} ({texts['times'].format(count=count)})"
-            for description, count in data.misconceptions
+            f"{description.rstrip('.')} ({texts['times'].format(count=count)})"
+            for description, count in ranked[:MAX_ERROR_PATTERNS]
         )
+        hidden = len(ranked) - MAX_ERROR_PATTERNS
+        if hidden > 0:
+            items += "; " + texts["more"].format(count=hidden)
         sentences.append(texts["errors"].format(items=items))
     if data.unverified:
-        sentences.append(texts["unverified"].format(skills=", ".join(data.unverified)))
+        sentences.append(
+            texts["unverified"].format(skills=_skill_list(data.unverified, texts))
+        )
     if data.language_flag_skills:
         sentences.append(
-            texts["language"].format(skills=", ".join(data.language_flag_skills))
+            texts["language"].format(
+                skills=_skill_list(data.language_flag_skills, texts)
+            )
         )
     sentences.append(texts["close"])
     return " ".join(sentences)

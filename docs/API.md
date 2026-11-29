@@ -356,8 +356,10 @@ session language:
 - `is_simulated: true` marks sessions answered by a synthetic learner (the
   `DEMO` cohort). Show that label; never present them as real outcomes.
 - `explanation.source` is `template` (offline, default) or `llm` (optional
-  Claude rephrasing, see `LLM_ENABLED`). Misconception descriptions are English
-  only for now.
+  Claude rephrasing, see `LLM_ENABLED`). Misconception `description` and
+  `misconception_description` are a one-sentence summary in `lang` (taken from
+  the AI-drafted tutor text, so `machine` in de/uk), with no trailing full
+  stop; English if no translation exists.
 - `language_flags` lists skills where the number version of a verbal/non-verbal
   item pair was right and the word version wrong.
 - `answers` reviews every question in order: the learner's choice, the correct
