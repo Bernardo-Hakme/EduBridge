@@ -32,6 +32,22 @@ flowchart LR
   OptionalLLM[Optional teacher explanation] -. fallback works offline .-> API
 ```
 
+### Screenshots
+
+![Home page with the 23-skill math graph](docs/screenshots/01-home-skill-graph.webp)
+
+| Start a diagnostic | Adaptive question, probed skill highlighted |
+|---|---|
+| ![Diagnostic setup with alias, age group and language](docs/screenshots/02-diagnostic-start.webp) | ![Diagnostic question with the probed skill highlighted in the graph](docs/screenshots/03-diagnostic-question.webp) |
+
+| Learner profile and recommended learning path | Skill graph after the diagnostic |
+|---|---|
+| ![Learning profile with root causes and linked free resources](docs/screenshots/05-learner-profile-plan.webp) | ![Skill graph showing mastered, inferred-mastered and gap skills](docs/screenshots/06-learner-skill-graph.webp) |
+
+| Answers per strand | Teacher view: class skill snapshot |
+|---|---|
+| ![Correct answers per math strand](docs/screenshots/07-answers-per-strand.webp) | ![Teacher heatmap of learners by skill with root causes](docs/screenshots/04-teacher-class-snapshot.webp) |
+
 ## 2. Prerequisites and installation
 
 Assume Git, VS Code, Python, Node.js, and (if desired) a SQLite CLI are not
