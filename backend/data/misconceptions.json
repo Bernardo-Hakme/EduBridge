@@ -1,0 +1,728 @@
+{
+  "misconceptions": [
+    {
+      "id": "SMALLER_FROM_LARGER",
+      "description": "Subtracts the smaller digit from the larger in each column, ignoring order.",
+      "learner_i18n": {
+        "en": "In each column you take the bottom digit away from the top one, even if the top one is smaller. Then you borrow a ten. 41 − 16: 11 − 6 = 5, 3 − 1 = 2, so 25.",
+        "de": "In jeder Spalte ziehst du die untere Ziffer von der oberen ab, auch wenn die obere kleiner ist. Dann entbündelst du einen Zehner. 41 − 16: 11 − 6 = 5, 3 − 1 = 2, also 25.",
+        "uk": "У кожному стовпчику віднімай нижню цифру від верхньої, навіть якщо верхня менша. Тоді позичай десяток. 41 − 16: 11 − 6 = 5, 3 − 1 = 2, отже 25."
+      },
+      "tutor_i18n": {
+        "en": "The learner swaps digits to avoid regrouping. Show with blocks that 1 − 6 is not possible without trading a ten; check by adding back.",
+        "de": "Das Kind vertauscht die Ziffern, um nicht zu entbündeln. Mit Material zeigen, dass 1 − 6 ohne Tausch eines Zehners nicht geht; durch Addition kontrollieren.",
+        "uk": "Учень міняє цифри місцями, щоб не позичати. Покажіть на брусках, що 1 − 6 неможливо без обміну десятка; перевіряйте додаванням."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "NO_REDUCE_AFTER_BORROW",
+      "description": "Borrows into the ones but forgets to reduce the tens.",
+      "learner_i18n": {
+        "en": "When you borrow a ten for the ones, the tens get one smaller. 53 − 27: 13 − 7 = 6, and now only 4 tens are left, 4 − 2 = 2, so 26.",
+        "de": "Wenn du einen Zehner für die Einer entbündelst, hast du einen Zehner weniger. 53 − 27: 13 − 7 = 6, jetzt bleiben 4 Zehner, 4 − 2 = 2, also 26.",
+        "uk": "Коли позичаєш десяток для одиниць, десятків стає на один менше. 53 − 27: 13 − 7 = 6, лишилося 4 десятки, 4 − 2 = 2, отже 26."
+      },
+      "tutor_i18n": {
+        "en": "The learner regroups but does not record the reduced tens. Cross out and rewrite the tens digit each time, using base-ten blocks to show the trade.",
+        "de": "Das Kind entbündelt, notiert aber den verringerten Zehner nicht. Die Zehnerziffer jedes Mal durchstreichen und neu schreiben; den Tausch mit Dienes-Material zeigen.",
+        "uk": "Учень позичає, але не записує зменшений десяток. Щоразу закреслюйте й переписуйте цифру десятків; показуйте обмін на брусках."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "OPERATION_CONFUSION",
+      "description": "Picks the wrong operation (adds instead of divides/multiplies, etc.).",
+      "learner_i18n": {
+        "en": "Look at the sign first and say what it means: '×' means groups of, '÷' means sharing into equal groups. 35 ÷ 5 asks how many are in each of 5 groups: 7.",
+        "de": "Schau zuerst auf das Zeichen und sag, was es bedeutet: '·' heißt Gruppen von, ':' heißt gerecht verteilen. 35 : 5 fragt, wie viele in jeder von 5 Gruppen sind: 7.",
+        "uk": "Спершу подивись на знак і скажи, що він означає: «·» — групи по, «:» — поділити порівну. 35 : 5 питає, скільки в кожній з 5 груп: 7."
+      },
+      "tutor_i18n": {
+        "en": "The learner applies a different operation than the one shown. Ask them to say the operation aloud and estimate first; check whether the answer should be bigger or smaller.",
+        "de": "Das Kind nutzt eine andere Rechenart als angegeben. Die Rechenart laut benennen und vorher überschlagen lassen: Muss das Ergebnis größer oder kleiner werden?",
+        "uk": "Учень виконує іншу дію, ніж зазначено. Попросіть назвати дію вголос і спершу оцінити: результат має бути більшим чи меншим?"
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "DIGIT_VALUE_AS_FACE",
+      "description": "Reads a digit's face value instead of its place value.",
+      "learner_i18n": {
+        "en": "A digit's value depends on where it stands. In 52, the 5 is in the tens place, so it is worth 50, not 5.",
+        "de": "Der Wert einer Ziffer hängt von ihrer Stelle ab. In 52 steht die 5 bei den Zehnern, sie ist also 50 wert, nicht 5.",
+        "uk": "Значення цифри залежить від її місця. У числі 52 цифра 5 стоїть у розряді десятків, тож вона означає 50, а не 5."
+      },
+      "tutor_i18n": {
+        "en": "The learner reads the digit, not its place value. Build the number with bundles of ten and single sticks, then point to what each digit counts.",
+        "de": "Das Kind liest die Ziffer, nicht ihren Stellenwert. Die Zahl mit Zehnerbündeln und Einzelstäben legen und zeigen, was jede Ziffer zählt.",
+        "uk": "Учень читає цифру, а не її розрядне значення. Складіть число з пучків по десять паличок та окремих паличок і покажіть, що рахує кожна цифра."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "PLACE_VALUE_SLIP",
+      "description": "Off by a power of ten (place value or unit conversion).",
+      "learner_i18n": {
+        "en": "Check the size of your answer. Each place is 10 times the one to its right, so 0.06 is six hundredths, much smaller than 0.6.",
+        "de": "Prüfe die Größe deines Ergebnisses. Jede Stelle ist 10-mal so viel wie die rechts daneben, darum ist 0,06 sechs Hundertstel, viel weniger als 0,6.",
+        "uk": "Перевір величину відповіді. Кожен розряд у 10 разів більший за сусідній праворуч, тому 0,06 — це шість сотих, набагато менше за 0,6."
+      },
+      "tutor_i18n": {
+        "en": "The learner's answer is off by a factor of ten. Use a place-value chart and estimation ('about how big?') before calculating.",
+        "de": "Das Ergebnis des Kindes ist um den Faktor zehn verschoben. Stellenwerttafel nutzen und vor dem Rechnen überschlagen ('ungefähr wie groß?').",
+        "uk": "Відповідь учня відрізняється в десять разів. Використовуйте таблицю розрядів і прикидку («приблизно скільки?») перед обчисленням."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "BIGGER_DENOM_BIGGER_FRAC",
+      "description": "Thinks a larger denominator means a larger fraction.",
+      "learner_i18n": {
+        "en": "The bigger the bottom number, the smaller each piece. Share a pizza with 8 people and everyone gets less than when you share it with 2: 1/8 is smaller than 1/2.",
+        "de": "Je größer der Nenner, desto kleiner das Stück. Teilst du eine Pizza mit 8 Leuten, bekommt jeder weniger als bei 2: 1/8 ist kleiner als 1/2.",
+        "uk": "Чим більший знаменник, тим менша кожна частина. Якщо поділити піцу на 8 людей, кожен отримає менше, ніж коли ділити на 2: 1/8 менше за 1/2."
+      },
+      "tutor_i18n": {
+        "en": "The learner reads the denominator as a quantity rather than the number of equal parts. Compare unit fractions with paper strips folded into 2, 4 and 8.",
+        "de": "Das Kind liest den Nenner als Menge statt als Anzahl gleicher Teile. Stammbrüche mit Papierstreifen vergleichen, die in 2, 4 und 8 Teile gefaltet sind.",
+        "uk": "Учень сприймає знаменник як кількість, а не як число рівних частин. Порівнюйте одиничні дроби на смужках паперу, складених на 2, 4 і 8 частин."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "WHOLE_NUMBER_BIAS",
+      "description": "Compares fraction/decimal parts as if they were whole numbers.",
+      "learner_i18n": {
+        "en": "With fractions and decimals, bigger-looking digits do not mean a bigger number. 0.5 is more than 0.42 (think 0.50 vs 0.42), and 2/3 is more than 3/8.",
+        "de": "Bei Brüchen und Dezimalzahlen heißen größer aussehende Ziffern nicht automatisch eine größere Zahl. 0,5 ist mehr als 0,42 (denk an 0,50 und 0,42), und 2/3 ist mehr als 3/8.",
+        "uk": "У дробах і десяткових числах більші на вигляд цифри не означають більше число. 0,5 більше за 0,42 (порівняй 0,50 і 0,42), а 2/3 більше за 3/8."
+      },
+      "tutor_i18n": {
+        "en": "The learner compares digits as whole numbers. Fill decimals to the same length, compare fractions against benchmarks such as 1/2, and use a number line.",
+        "de": "Das Kind vergleicht Ziffern wie ganze Zahlen. Dezimalzahlen auf gleiche Länge auffüllen, Brüche mit Ankerwerten wie 1/2 vergleichen, Zahlenstrahl nutzen.",
+        "uk": "Учень порівнює цифри як цілі числа. Доповнюйте десяткові дроби до однакової довжини, порівнюйте дроби з опорними значеннями на кшталт 1/2, користуйтеся числовим променем."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ADD_NUM_ADD_DEN",
+      "description": "Adds numerators and denominators separately (1/2+1/3=2/5).",
+      "learner_i18n": {
+        "en": "You can only add pieces of the same size. For 1/4 + 1/2, first make quarters: 1/4 + 2/4 = 3/4. Adding tops and bottoms would give 2/6, which is less than 1/2 alone.",
+        "de": "Man kann nur gleich große Stücke addieren. Bei 1/4 + 1/2 erst Viertel machen: 1/4 + 2/4 = 3/4. Zähler und Nenner zu addieren gäbe 2/6, weniger als 1/2 allein.",
+        "uk": "Додавати можна лише частини однакового розміру. Для 1/4 + 1/2 спочатку зроби чверті: 1/4 + 2/4 = 3/4. Якщо додати чисельники й знаменники, вийде 2/6 — менше, ніж сама 1/2."
+      },
+      "tutor_i18n": {
+        "en": "The learner treats a fraction as two whole numbers. A quick check helps: the sum must be bigger than each part. Use fraction strips to rename into equal pieces.",
+        "de": "Das Kind behandelt einen Bruch wie zwei ganze Zahlen. Eine Kontrolle hilft: Die Summe muss größer als jeder Summand sein. Mit Bruchstreifen in gleich große Teile umwandeln.",
+        "uk": "Учень сприймає дріб як два окремі цілі числа. Допомагає перевірка: сума має бути більшою за кожен доданок. Переводьте в однакові частини за допомогою смужок дробів."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ADD_NUM_MULT_DEN",
+      "description": "Adds numerators, multiplies denominators.",
+      "learner_i18n": {
+        "en": "A common denominator is only half the job: each top number must change too. 1/4 + 1/2 = 1/4 + 2/4 = 3/4.",
+        "de": "Ein gemeinsamer Nenner ist nur die halbe Arbeit: Auch jeder Zähler muss sich ändern. 1/4 + 1/2 = 1/4 + 2/4 = 3/4.",
+        "uk": "Спільний знаменник — це лише половина справи: кожен чисельник теж має змінитися. 1/4 + 1/2 = 1/4 + 2/4 = 3/4."
+      },
+      "tutor_i18n": {
+        "en": "The learner finds a common denominator but does not expand the numerators. Practise expanding each fraction separately and saying 'same size, same value'.",
+        "de": "Das Kind findet den gemeinsamen Nenner, erweitert aber die Zähler nicht. Jeden Bruch einzeln erweitern lassen: 'gleicher Wert, neue Stückgröße'.",
+        "uk": "Учень знаходить спільний знаменник, але не зводить чисельники. Тренуйте зведення кожного дробу окремо: «та сама величина, інший розмір частин»."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ADD_INSTEAD_OF_MULTIPLY_FRAC",
+      "description": "Adds fractions when asked to multiply them.",
+      "learner_i18n": {
+        "en": "'Times' with fractions means 'part of'. 1/2 × 1/4 means half of a quarter, which is 1/8, smaller than both.",
+        "de": "'Mal' bei Brüchen heißt 'ein Teil von'. 1/2 · 1/4 ist die Hälfte von einem Viertel, also 1/8, kleiner als beide.",
+        "uk": "«Помножити» з дробами означає «частина від». 1/2 · 1/4 — це половина від чверті, тобто 1/8, менше за обидва дроби."
+      },
+      "tutor_i18n": {
+        "en": "The learner applies the addition procedure to a product. Model 'a fraction of a fraction' with an area diagram before the rule.",
+        "de": "Das Kind nutzt das Additionsverfahren für ein Produkt. Zeigen Sie 'Bruchteil von einem Bruch' am Flächenmodell, bevor die Regel kommt.",
+        "uk": "Учень застосовує правило додавання до добутку. Покажіть «дріб від дробу» на моделі площі, перш ніж давати правило."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "MULTIPLY_INSTEAD_OF_DIVIDE_FRAC",
+      "description": "Multiplies when asked how many fit (division of fractions).",
+      "learner_i18n": {
+        "en": "'How many fit into' means dividing. How many quarter-hours fit into one hour? 1 ÷ 1/4 = 4, more than you started with.",
+        "de": "'Wie oft passt hinein' heißt teilen. Wie viele Viertelstunden passen in eine Stunde? 1 : 1/4 = 4, mehr als am Anfang.",
+        "uk": "«Скільки разів уміщується» означає ділення. Скільки чвертей години вміщується в одну годину? 1 : 1/4 = 4 — більше, ніж було."
+      },
+      "tutor_i18n": {
+        "en": "The learner multiplies in a measurement-division situation. Use measuring contexts (cups, hours) and let them count how many parts fit before the rule.",
+        "de": "Das Kind multipliziert in einer Aufteil-Situation. Mit Messkontexten (Becher, Stunden) zählen lassen, wie oft ein Teil hineinpasst, bevor die Regel kommt.",
+        "uk": "Учень множить у ситуації ділення на частини. Використайте контексти вимірювання (склянки, години) і попросіть порахувати, скільки частин уміщується, перш ніж давати правило."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "RECIPROCAL_ERROR",
+      "description": "Inverts the wrong fraction / mixes up the reciprocal step.",
+      "learner_i18n": {
+        "en": "To multiply fractions, multiply top by top and bottom by bottom: 1/3 × 3/5 = 3/15 = 1/5. Flipping a fraction belongs to dividing, not multiplying.",
+        "de": "Beim Multiplizieren rechnest du Zähler mal Zähler und Nenner mal Nenner: 1/3 · 3/5 = 3/15 = 1/5. Umdrehen gehört zum Dividieren, nicht zum Multiplizieren.",
+        "uk": "Множачи дроби, множ чисельник на чисельник і знаменник на знаменник: 1/3 · 3/5 = 3/15 = 1/5. Перевертати дріб треба при діленні, а не при множенні."
+      },
+      "tutor_i18n": {
+        "en": "The learner mixes up the multiplication and division rules. Separate the two procedures and estimate first (is the result bigger or smaller than 1?).",
+        "de": "Das Kind verwechselt die Regeln für Multiplikation und Division. Beide Verfahren trennen und vorher überschlagen (ist das Ergebnis größer oder kleiner als 1?).",
+        "uk": "Учень плутає правила множення й ділення. Розведіть ці дві процедури й спершу оцінюйте (результат більший чи менший за 1?)."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "PERCENT_AS_NUMBER",
+      "description": "Treats the percent value as a plain amount (25% of 80 = 25).",
+      "learner_i18n": {
+        "en": "A percent is a part of the amount, so the answer depends on the amount. 50% of 30 is half of 30: 15, not 50.",
+        "de": "Prozent ist ein Teil der Menge, das Ergebnis hängt also von der Menge ab. 50 % von 30 ist die Hälfte von 30: 15, nicht 50.",
+        "uk": "Відсоток — це частина від числа, тож відповідь залежить від числа. 50 % від 30 — це половина від 30: 15, а не 50."
+      },
+      "tutor_i18n": {
+        "en": "The learner gives the percent value itself. Link percentages to known fractions (50% = half, 25% = quarter) on a percent bar.",
+        "de": "Das Kind gibt die Prozentzahl selbst an. Prozente mit bekannten Brüchen verknüpfen (50 % = Hälfte, 25 % = Viertel), am Prozentstreifen.",
+        "uk": "Учень називає саме число відсотків. Пов'язуйте відсотки з відомими дробами (50 % = половина, 25 % = чверть) на смузі відсотків."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "DIVIDES_BY_PERCENT_NUMBER",
+      "description": "Divides by the percent number (80 / 25).",
+      "learner_i18n": {
+        "en": "Percent means 'out of 100'. 10% of 60 is 6. For 20% of 60, work out 2 × 6 = 12, not 60 ÷ 20.",
+        "de": "Prozent heißt 'von Hundert'. 10 % von 60 sind 6. Für 20 % von 60 rechnest du 2 · 6 = 12, nicht 60 : 20.",
+        "uk": "Відсоток означає «зі ста». 10 % від 60 — це 6. Для 20 % від 60 обчисли 2 · 6 = 12, а не 60 : 20."
+      },
+      "tutor_i18n": {
+        "en": "The learner divides by the percent value. Anchor on 10% and 1% of the amount and build other percentages from those.",
+        "de": "Das Kind teilt durch die Prozentzahl. Von 10 % und 1 % des Grundwerts ausgehen und andere Prozentsätze daraus zusammensetzen.",
+        "uk": "Учень ділить на число відсотків. Відштовхуйтеся від 10 % і 1 % від числа та складайте з них інші відсотки."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "SUBTRACTS_PERCENT",
+      "description": "Subtracts the percent number from the amount.",
+      "learner_i18n": {
+        "en": "Taking a percent of an amount is not subtracting the percent number. 10% of 50 is 5, because 10% means 10 out of every 100.",
+        "de": "Prozent von einer Menge zu nehmen heißt nicht, die Prozentzahl abzuziehen. 10 % von 50 sind 5, denn 10 % heißt 10 von jeweils 100.",
+        "uk": "Взяти відсоток від числа — не те саме, що відняти число відсотків. 10 % від 50 — це 5, бо 10 % означає 10 з кожних 100."
+      },
+      "tutor_i18n": {
+        "en": "The learner subtracts the percent value from the amount. Use a percent bar against the amount and connect percent to 'per hundred'.",
+        "de": "Das Kind zieht die Prozentzahl vom Grundwert ab. Prozentstreifen parallel zum Grundwert nutzen und Prozent mit 'pro Hundert' verbinden.",
+        "uk": "Учень віднімає число відсотків від суми. Використовуйте смугу відсотків поруч із числом і пояснюйте відсоток як «на сотню»."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "SYMMETRIC_PERCENT_FALLACY",
+      "description": "Believes +20% then -20% returns to the original value."
+    },
+    {
+      "id": "ADDITIVE_NOT_MULTIPLICATIVE",
+      "description": "Uses additive reasoning in a proportional situation.",
+      "learner_i18n": {
+        "en": "When one amount grows, the other grows by the same factor, not by the same number. If 4 apples cost 2 euros, 12 apples (3 times as many) cost 3 times as much: 6 euros.",
+        "de": "Wenn eine Menge wächst, wächst die andere mit demselben Faktor, nicht um dieselbe Zahl. Kosten 4 Äpfel 2 Euro, dann kosten 12 Äpfel (3-mal so viele) 3-mal so viel: 6 Euro.",
+        "uk": "Коли одна величина зростає, інша зростає в стільки ж разів, а не на стільки ж. Якщо 4 яблука коштують 2 євро, то 12 яблук (утричі більше) коштують утричі більше: 6 євро."
+      },
+      "tutor_i18n": {
+        "en": "The learner adds the difference instead of scaling. Use a ratio table with arrows labelled '×3' and ask what happens to both rows.",
+        "de": "Das Kind addiert die Differenz, statt zu vervielfachen. Nutzen Sie eine Verhältnistabelle mit Pfeilen '·3' und fragen Sie, was mit beiden Zeilen passiert.",
+        "uk": "Учень додає різницю замість множення. Використайте таблицю відношень зі стрілками «·3» і запитайте, що відбувається з обома рядками."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "FORGOT_UNIT_RATE",
+      "description": "Multiplies by the target quantity without first finding the unit rate.",
+      "learner_i18n": {
+        "en": "First find the price of one, then multiply. If 4 pens cost 6 euros, one pen costs 1.50 euros, so 6 pens cost 9 euros.",
+        "de": "Erst den Preis für eins ausrechnen, dann multiplizieren. Kosten 4 Stifte 6 Euro, kostet ein Stift 1,50 Euro, also 6 Stifte 9 Euro.",
+        "uk": "Спочатку знайди ціну одного, потім помнож. Якщо 4 ручки коштують 6 євро, одна ручка коштує 1,50 євро, тож 6 ручок — 9 євро."
+      },
+      "tutor_i18n": {
+        "en": "The learner multiplies the given total by the new quantity. Teach the 'rule of three' as two steps: divide down to one, multiply up.",
+        "de": "Das Kind multipliziert den gegebenen Gesamtwert mit der neuen Menge. Den Dreisatz in zwei Schritten üben: auf eins herunterrechnen, dann hochrechnen.",
+        "uk": "Учень множить загальну суму на нову кількість. Тренуйте два кроки: спочатку звести до одиниці, потім помножити."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "EQUALS_AS_OPERATOR",
+      "description": "Reads '=' as 'the answer comes next', not as 'same value on both sides'.",
+      "learner_i18n": {
+        "en": "'=' means 'is the same as', like a balanced scale. In 6 + 3 = [ ] + 4, both sides must be worth 9, so the box is 5.",
+        "de": "'=' heißt 'ist gleich viel wie', wie eine Waage im Gleichgewicht. Bei 6 + 3 = [ ] + 4 müssen beide Seiten 9 sein, also gehört 5 ins Kästchen.",
+        "uk": "«=» означає «стільки ж, скільки», як рівновага на терезах. У 6 + 3 = [ ] + 4 обидві частини мають дорівнювати 9, тож у клітинці 5."
+      },
+      "tutor_i18n": {
+        "en": "The learner reads '=' as 'write the answer'. Use a balance scale and true/false number sentences such as 7 = 3 + 4 and 5 + 2 = 4 + 3.",
+        "de": "Das Kind liest '=' als 'Ergebnis hinschreiben'. Mit Balkenwaage und wahr/falsch-Gleichungen wie 7 = 3 + 4 oder 5 + 2 = 4 + 3 arbeiten.",
+        "uk": "Учень читає «=» як «запиши відповідь». Працюйте з терезами та рівностями «правильно/неправильно», наприклад 7 = 3 + 4 і 5 + 2 = 4 + 3."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ADDS_ALL_NUMBERS",
+      "description": "Adds every number in the problem.",
+      "learner_i18n": {
+        "en": "Not every number in a problem gets added. Read what happens in each step: 'gives away' means fewer, 'gets' means more.",
+        "de": "Nicht jede Zahl in einer Aufgabe wird addiert. Lies, was in jedem Schritt passiert: 'gibt weg' heißt weniger, 'bekommt' heißt mehr.",
+        "uk": "Не всі числа в задачі треба додавати. Прочитай, що відбувається на кожному кроці: «віддає» означає менше, «отримує» означає більше."
+      },
+      "tutor_i18n": {
+        "en": "The learner combines all numbers without modelling the situation. Have them act out or draw each step before writing a calculation.",
+        "de": "Das Kind verrechnet alle Zahlen, ohne die Situation zu modellieren. Lassen Sie jeden Schritt nachspielen oder zeichnen, bevor gerechnet wird.",
+        "uk": "Учень об'єднує всі числа, не уявляючи ситуацію. Попросіть розіграти або намалювати кожен крок, перш ніж записувати обчислення."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "SUBTRACTS_ALL_NUMBERS",
+      "description": "Subtracts every number in the problem.",
+      "learner_i18n": {
+        "en": "Decide for each step whether something is added or taken away. 'Gets more' means adding, even in a problem that starts with giving away.",
+        "de": "Entscheide bei jedem Schritt, ob etwas dazukommt oder weggenommen wird. 'Bekommt mehr' heißt addieren, auch wenn die Aufgabe mit Weggeben anfängt.",
+        "uk": "Для кожного кроку вирішуй, щось додається чи забирається. «Отримує ще» означає додавання, навіть якщо задача починається з «віддає»."
+      },
+      "tutor_i18n": {
+        "en": "The learner applies one operation to every number. Have them retell the story step by step and write one calculation per step.",
+        "de": "Das Kind wendet eine Rechenart auf alle Zahlen an. Die Geschichte Schritt für Schritt nacherzählen und pro Schritt eine Rechnung schreiben lassen.",
+        "uk": "Учень застосовує одну дію до всіх чисел. Попросіть переказати історію крок за кроком і записати одну дію на кожен крок."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "REVERSAL_ERROR",
+      "description": "Swaps the quantities when translating words to an expression."
+    },
+    {
+      "id": "CONJOINING_UNLIKE_TERMS",
+      "description": "Combines unlike terms (2n+5 = 7n)."
+    },
+    {
+      "id": "DISTRIBUTE_FIRST_TERM_ONLY",
+      "description": "Applies the distributive law to the first term only."
+    },
+    {
+      "id": "FRESHMAN_DREAM",
+      "description": "Squares a binomial term by term ((x+3)^2 = x^2+9)."
+    },
+    {
+      "id": "STOPPED_BEFORE_DIVIDING",
+      "description": "Isolates the variable term but forgets the final division."
+    },
+    {
+      "id": "SIGN_ERROR_ON_TRANSPOSE",
+      "description": "Moves a term across '=' without changing its sign."
+    },
+    {
+      "id": "IGNORES_SIGNS",
+      "description": "Works with magnitudes only and drops negative signs."
+    },
+    {
+      "id": "LEFT_TO_RIGHT_ORDER",
+      "description": "Evaluates strictly left to right, ignoring operation precedence."
+    },
+    {
+      "id": "LCM_GCD_CONFUSION",
+      "description": "Confuses LCM with GCD or with the plain product.",
+      "learner_i18n": {
+        "en": "The smallest common multiple is the first number that appears in both times tables. For 3 and 4: 3, 6, 9, 12 and 4, 8, 12, so 12.",
+        "de": "Das kleinste gemeinsame Vielfache ist die erste Zahl, die in beiden Einmaleins-Reihen vorkommt. Für 3 und 4: 3, 6, 9, 12 und 4, 8, 12, also 12.",
+        "uk": "Найменше спільне кратне — це перше число, що є в обох рядах таблиці множення. Для 3 і 4: 3, 6, 9, 12 і 4, 8, 12 — отже 12."
+      },
+      "tutor_i18n": {
+        "en": "The learner mixes up common multiples and common divisors, or just multiplies. List multiples side by side and circle the first match; contrast with listing divisors.",
+        "de": "Das Kind verwechselt Vielfache und Teiler oder multipliziert einfach. Vielfachenreihen nebeneinander schreiben und den ersten Treffer markieren; mit Teilerlisten vergleichen.",
+        "uk": "Учень плутає спільні кратні та спільні дільники або просто множить. Випишіть кратні поруч і обведіть перший збіг; порівняйте зі списком дільників."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "EXPONENT_AS_MULTIPLY",
+      "description": "Reads 2^3 as 2x3."
+    },
+    {
+      "id": "AREA_PERIMETER_CONFUSION",
+      "description": "Confuses area with perimeter."
+    },
+    {
+      "id": "FORGOT_HALF",
+      "description": "Forgets the factor 1/2 in triangle area."
+    },
+    {
+      "id": "ADDS_DIMENSIONS",
+      "description": "Adds the given lengths instead of combining them correctly."
+    },
+    {
+      "id": "FORGOT_SQRT",
+      "description": "Stops at a^2+b^2 without taking the square root."
+    },
+    {
+      "id": "ADDS_LEGS",
+      "description": "Adds the legs instead of using Pythagoras."
+    },
+    {
+      "id": "SURFACE_FOR_VOLUME",
+      "description": "Computes surface area when volume is asked."
+    },
+    {
+      "id": "MEDIAN_NOT_SORTED",
+      "description": "Takes the middle element without ordering the data."
+    },
+    {
+      "id": "MEAN_FOR_MEDIAN",
+      "description": "Gives the mean when asked for the median."
+    },
+    {
+      "id": "PART_TO_PART_AS_PROB",
+      "description": "Uses part:part odds as the probability."
+    },
+    {
+      "id": "EQUIPROBABILITY_BIAS",
+      "description": "Assumes all outcomes equally likely (1/2) regardless of counts."
+    },
+    {
+      "id": "SLOPE_INVERTED",
+      "description": "Inverts rise/run."
+    },
+    {
+      "id": "SLOPE_RISE_ONLY",
+      "description": "Gives only the vertical change as the slope."
+    },
+    {
+      "id": "OFF_BY_ONE_COUNT",
+      "description": "Skips or double-counts an object when counting.",
+      "learner_i18n": {
+        "en": "Count each thing exactly once: touch it or cross it out as you say the number. When counting on from 6, the first number you say is 7.",
+        "de": "Zähle jedes Ding genau einmal: antippen oder durchstreichen, während du die Zahl sagst. Beim Weiterzählen von 6 ist die erste Zahl 7.",
+        "uk": "Рахуй кожен предмет рівно один раз: торкайся або закреслюй, коли називаєш число. Коли рахуєш далі від 6, перше число — 7."
+      },
+      "tutor_i18n": {
+        "en": "The learner skips or double-counts, or includes the start number when counting on. Practise one-to-one touching and counting on with a number line.",
+        "de": "Das Kind überspringt, zählt doppelt oder zählt beim Weiterzählen die Startzahl mit. Eins-zu-eins-Zuordnung und Weiterzählen am Zahlenstrahl üben.",
+        "uk": "Учень пропускає, рахує двічі або враховує початкове число, коли лічить далі. Тренуйте лічбу «один предмет — одне число» та лічбу на числовому промені."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ROUNDING_CASCADE",
+      "description": "Rounds the tens up, then rounds the result up again.",
+      "learner_i18n": {
+        "en": "Look only at the digit just right of the place you round to. 2,348 to the nearest hundred: the tens digit is 4, so round down to 2,300.",
+        "de": "Schau nur auf die Ziffer direkt rechts von der Rundungsstelle. 2348 auf Hunderter: Die Zehnerziffer ist 4, also abrunden auf 2300.",
+        "uk": "Дивись лише на цифру одразу праворуч від розряду, до якого округлюєш. 2348 до сотень: цифра десятків 4, тож округлюємо вниз до 2300."
+      },
+      "tutor_i18n": {
+        "en": "The learner rounds step by step from the right, which can round up twice. Locate the number between two hundreds on a number line and decide which is nearer.",
+        "de": "Das Kind rundet schrittweise von rechts und rundet dadurch doppelt auf. Die Zahl am Zahlenstrahl zwischen zwei Hundertern einordnen und den näheren wählen.",
+        "uk": "Учень округлює крок за кроком справа і може округлити вгору двічі. Покажіть число на числовому промені між двома сотнями й оберіть ближчу."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "FORGOT_CARRY",
+      "description": "Forgets to carry in column addition.",
+      "learner_i18n": {
+        "en": "When a column adds up to 10 or more, the ten moves to the next column. 36 + 27: 6 + 7 = 13, write 3 and carry 1 ten, so 63.",
+        "de": "Wenn eine Spalte 10 oder mehr ergibt, wandert der Zehner in die nächste Spalte. 36 + 27: 6 + 7 = 13, 3 hinschreiben, 1 Zehner übertragen, also 63.",
+        "uk": "Якщо в стовпчику виходить 10 або більше, десяток переходить у наступний стовпчик. 36 + 27: 6 + 7 = 13, пишемо 3, 1 десяток переносимо — 63."
+      },
+      "tutor_i18n": {
+        "en": "The learner drops the regrouped ten. Model with base-ten blocks: trade ten ones for one ten and write the small carry digit every time.",
+        "de": "Das Kind vergisst den Übertrag. Mit Dienes-Material zeigen: zehn Einer gegen einen Zehner tauschen und den Übertrag immer klein notieren.",
+        "uk": "Учень губить перенесений десяток. Покажіть на брусках: обміняйте десять одиниць на один десяток і щоразу записуйте маленьку цифру переносу."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "PARTIAL_PRODUCT_ONLY",
+      "description": "Multiplies by the ones digit only.",
+      "learner_i18n": {
+        "en": "Multiply by every digit of the second number, then add the rows. 13 × 21 = 13 × 1 + 13 × 20 = 13 + 260 = 273.",
+        "de": "Multipliziere mit jeder Ziffer der zweiten Zahl und addiere dann die Zeilen. 13 · 21 = 13 · 1 + 13 · 20 = 13 + 260 = 273.",
+        "uk": "Помнож на кожну цифру другого числа, потім додай рядки. 13 · 21 = 13 · 1 + 13 · 20 = 13 + 260 = 273."
+      },
+      "tutor_i18n": {
+        "en": "The learner stops after the ones digit. Use an area model (grid method) so every partial product is visible before the column method.",
+        "de": "Das Kind hört nach der Einerziffer auf. Mit dem Flächenmodell (Malkreuz) arbeiten, damit jedes Teilprodukt sichtbar ist, bevor das schriftliche Verfahren kommt.",
+        "uk": "Учень зупиняється після цифри одиниць. Використовуйте модель площі (метод сітки), щоб усі часткові добутки було видно, перш ніж переходити до множення в стовпчик."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "NO_PLACE_SHIFT",
+      "description": "Does not shift the second partial product one place left.",
+      "learner_i18n": {
+        "en": "When you multiply by the tens digit, you are really multiplying by tens, so that row moves one place left. 12 × 31: 12 × 1 = 12 and 12 × 30 = 360, so 372.",
+        "de": "Beim Multiplizieren mit der Zehnerziffer rechnest du eigentlich mit Zehnern, darum rückt die Zeile eine Stelle nach links. 12 · 31: 12 · 1 = 12 und 12 · 30 = 360, also 372.",
+        "uk": "Коли множиш на цифру десятків, насправді множиш на десятки, тому цей рядок зсувається на одне місце вліво. 12 · 31: 12 · 1 = 12 і 12 · 30 = 360, разом 372."
+      },
+      "tutor_i18n": {
+        "en": "The learner does not shift the tens partial product. Write the placeholder zero explicitly and compare with an area model split into 30 and 1.",
+        "de": "Das Kind rückt das Zehner-Teilprodukt nicht ein. Die Null als Platzhalter ausdrücklich schreiben und mit einem Flächenmodell (30 und 1) vergleichen.",
+        "uk": "Учень не зсуває частковий добуток десятків. Явно записуйте нуль-заповнювач і порівнюйте з моделлю площі, розбитою на 30 і 1."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "NEGATIVE_MAGNITUDE_BIAS",
+      "description": "Thinks -7 is larger than -2 because 7 > 2."
+    },
+    {
+      "id": "PART_TO_PART_FRACTION",
+      "description": "Names a fraction as shaded:unshaded instead of shaded:whole.",
+      "learner_i18n": {
+        "en": "A fraction compares the shaded parts with all the parts. 2 of 5 parts shaded is 2/5, not 2/3.",
+        "de": "Ein Bruch vergleicht die gefärbten Teile mit allen Teilen. 2 von 5 Teilen gefärbt ist 2/5, nicht 2/3.",
+        "uk": "Дріб порівнює зафарбовані частини з усіма частинами. Зафарбовано 2 з 5 частин — це 2/5, а не 2/3."
+      },
+      "tutor_i18n": {
+        "en": "The learner compares shaded with unshaded parts. Have them count all parts first and say 'out of'; contrast with ratio language.",
+        "de": "Das Kind vergleicht gefärbte mit ungefärbten Teilen. Erst alle Teile zählen und 'von' sagen lassen; vom Verhältnis-Sprachgebrauch abgrenzen.",
+        "uk": "Учень порівнює зафарбовані частини з незафарбованими. Попросіть спершу порахувати всі частини й казати «з»; відмежуйте це від мови відношень."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "DECIMAL_ALIGN_ERROR",
+      "description": "Does not align decimal places when adding.",
+      "learner_i18n": {
+        "en": "Line up the decimal points, not the last digits. 0.4 + 0.15: tenths under tenths gives 0.55.",
+        "de": "Schreibe die Kommas untereinander, nicht die letzten Ziffern. 0,4 + 0,15: Zehntel unter Zehntel ergibt 0,55.",
+        "uk": "Записуй коми одна під одною, а не останні цифри. 0,4 + 0,15: десяті під десятими — виходить 0,55."
+      },
+      "tutor_i18n": {
+        "en": "The learner right-aligns digits as with whole numbers. Use a place-value chart with tenths and hundredths columns, or fill with a trailing zero (0.40).",
+        "de": "Das Kind richtet die Ziffern wie bei ganzen Zahlen rechtsbündig aus. Eine Stellenwerttafel mit Zehnteln und Hundertsteln nutzen oder mit Null auffüllen (0,40).",
+        "uk": "Учень вирівнює цифри справа, як у цілих числах. Використайте таблицю розрядів з десятими й сотими або допишіть нуль (0,40)."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    },
+    {
+      "id": "ANGLE_SUM_ERROR",
+      "description": "Gets the triangle angle sum wrong (adds the angles, or subtracts only one)."
+    },
+    {
+      "id": "AXES_SWAPPED",
+      "description": "Swaps x and y when reading a coordinate."
+    },
+    {
+      "id": "READS_ONE_VALUE",
+      "description": "Reads a single value from a chart instead of comparing two."
+    },
+    {
+      "id": "INVERSE_OPERATION_ERROR",
+      "description": "Applies the same operation instead of the inverse to find the unknown."
+    },
+    {
+      "id": "CHECKS_ONE_EQUATION",
+      "description": "Checks a solution against only one of the two equations."
+    },
+    {
+      "id": "ONLY_POSITIVE_ROOT",
+      "description": "Gives only the positive root of x^2 = c."
+    },
+    {
+      "id": "INEQUALITY_NOT_FLIPPED",
+      "description": "Forgets to flip the inequality when dividing by a negative."
+    },
+    {
+      "id": "ADD_INSTEAD_OF_MULTIPLY_PROB",
+      "description": "Adds probabilities of independent events instead of multiplying."
+    },
+    {
+      "id": "UNORDERED_OUTCOMES",
+      "description": "Counts HT and TH as one outcome."
+    },
+    {
+      "id": "SIN_COS_CONFUSION",
+      "description": "Uses cosine where sine is needed (or vice versa)."
+    },
+    {
+      "id": "RATIO_INVERTED",
+      "description": "Divides by the trig ratio instead of multiplying."
+    },
+    {
+      "id": "DIRECT_FOR_INVERSE",
+      "description": "Treats an inverse relationship as direct proportion."
+    },
+    {
+      "id": "SQUARE_AS_DOUBLE",
+      "description": "Reads x^2 as 2x."
+    },
+    {
+      "id": "COUNTS_UNSHADED",
+      "description": "Names the unshaded part instead of the shaded part.",
+      "learner_i18n": {
+        "en": "Check which part the question asks about. If 2 of 7 parts are coloured, the coloured fraction is 2/7, not 5/7.",
+        "de": "Prüfe, nach welchem Teil gefragt ist. Sind 2 von 7 Teilen gefärbt, ist der gefärbte Bruchteil 2/7, nicht 5/7.",
+        "uk": "Перевір, про яку частину питають. Якщо зафарбовано 2 з 7 частин, зафарбована частина — 2/7, а не 5/7."
+      },
+      "tutor_i18n": {
+        "en": "The learner counts the unshaded parts. Ask them to point to the shaded parts first and say 'shaded out of all parts' before writing the fraction.",
+        "de": "Das Kind zählt die ungefärbten Teile. Lassen Sie zuerst auf die gefärbten Teile zeigen und 'gefärbt von allen Teilen' sagen, bevor der Bruch notiert wird.",
+        "uk": "Учень рахує незафарбовані частини. Попросіть спершу показати зафарбовані частини й сказати «зафарбовано з усіх частин», перш ніж записувати дріб."
+      },
+      "i18n_review": {
+        "en": "machine",
+        "de": "machine",
+        "uk": "machine"
+      },
+      "drafted_by": "AI draft (Claude), 2026-11-28; needs review by a maths teacher"
+    }
+  ]
+}
