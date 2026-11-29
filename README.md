@@ -22,15 +22,22 @@ presentation. A clear, reliable live demo matters.
 
 ```mermaid
 flowchart LR
-  Learner[Student / tutor] --> UI[React + TypeScript UI]
-  UI -->|fetch /api| API[FastAPI mock API]
-  API --> Graph[skills.json source of truth]
+  Learner[Learner / tutor] --> UI[React + TypeScript UI]
+  UI -->|fetch /api| API[FastAPI]
+  API --> Content[Content JSON: skills, items, misconceptions, resources]
+  API --> Engine[SecondChance engine: adaptive rules + planner]
+  Engine --> Generators[Question generators with computed distractors]
   API --> DB[(SQLite via SQLModel)]
-  Engine[SecondChance engine stubs] -. future diagnostic logic .-> API
+  Sim[Simulator: synthetic learners] --> Engine
   UI -->|React Flow + dagre| GraphView[Skill DAG visualization]
-  Teacher[Teacher view] --> UI
-  OptionalLLM[Optional teacher explanation] -. fallback works offline .-> API
+  OptionalLLM[Optional Claude explanation] -. template fallback works offline .-> API
 ```
+
+**Status:** the diagnostic engine, content (23 active skills), question
+generators, database and API are implemented. Content translations (German,
+Ukrainian) are machine translations awaiting native review. The demo cohort is
+fictional and its answers are **simulated**; there are no results with real
+children.
 
 ### Screenshots
 
@@ -160,7 +167,19 @@ line inspection steps below.
    PowerShell: `Copy-Item .env.example .env`; macOS/Linux: `cp .env.example .env`.
 
    `LLM_ENABLED=false` and a blank `LLM_API_KEY` are the offline defaults.
-5. Install the frontend packages:
+   The optional teacher explanation via Claude also needs
+   `pip install -r backend/requirements-llm.txt`; everything else works without
+   it and without network access.
+5. Create the database with the fictional demo cohort (from `backend/`):
+
+   ```sh
+   python -m app.seed
+   ```
+
+   This creates cohort `DEMO` with students `Demo-01` ... `Demo-12`, each with
+   one finished, **simulated** diagnostic. The test page enrols new learners
+   in this cohort, so run it before using the UI.
+6. Install the frontend packages:
 
    ```sh
    cd frontend
@@ -212,19 +231,34 @@ backend commands run from `backend/`, that relative URL points to the
 `backend/data/` folder.
 
 At application startup `SQLModel.metadata.create_all()` creates any missing
-tables; it does not migrate existing tables or populate demo data. For
-SQLite, `connect_args={"check_same_thread": False}` lets FastAPI's request
-handling use a connection across the thread boundaries in its execution model.
-The seed command is intentionally a stub at this stage:
+tables. There are no migrations: the schema version is stored in SQLite's
+`PRAGMA user_version`, and if an existing file has another version the backend
+refuses to start and tells you to reset it. Every connection enables
+`PRAGMA foreign_keys=ON` (so deleting a student cascades to their sessions,
+answers and skill states) and `PRAGMA journal_mode=WAL`. For SQLite,
+`connect_args={"check_same_thread": False}` lets FastAPI's request handling use
+a connection across the thread boundaries in its execution model.
+
+Create the fictional demo cohort (join code `DEMO`, students `Demo-01` to
+`Demo-12`) with:
 
 ```sh
 cd backend
 python -m app.seed
 ```
 
-It prints a `TODO(owner A)` reminder rather than inserting records. To reset
-local data, stop the backend and delete `backend/data/edubridge.db`; startup
-will create a fresh database. Never commit the database file.
+The command is idempotent: running it again adds nothing. To start over, stop
+the backend and run `python -m app.seed --reset`, which deletes
+`backend/data/edubridge.db` (and its `-wal`/`-shm` files) before seeding. The
+database only ever holds fictional demo data; never commit it.
+
+| Table | Contents |
+|---|---|
+| `cohort` | `id` (UUID), `name`, unique `join_code`, `region` (country where the group is taught, e.g. `DE`), `created_at` |
+| `student` | `id` (UUID), `cohort_id`, `alias`, `age_band` (1-5), `ui_lang`, `created_at`. No names, no origin. |
+| `testsession` | `id` (UUID), `student_id`, `status` (`in_progress`/`finished`/`abandoned`), `start_band`, `ui_lang`, `content_version`, `engine_version`, `current_item_id`, `option_order_json`, `question_count`, `started_at`, `finished_at`, `result_json` |
+| `answer` | `session_id`, `seq` (unique per session), `item_id`, `item_seed`, `skill_id`, `chosen_option_id`, `numeric_answer`, `is_correct`, `misconception_id`, `response_ms`, `answered_at` |
+| `skillstate` | `session_id`, `skill_id` (unique per session), `status`, `confidence`, `n_items`, `n_correct`, `source` (`tested`/`inferred`) |
 
 Inspect the database with any of these options:
 
@@ -237,51 +271,68 @@ Inspect the database with any of these options:
 3. **VS Code SQLite Viewer:** install the recommended SQLite Viewer extension,
    then open `backend/data/edubridge.db` in VS Code.
 
-Example queries (run after the app has created its tables):
+Example queries (run after `python -m app.seed`):
 
 ```sql
-SELECT id, name, created_at FROM student;
-SELECT id, student_id, started_at, finished FROM testsession;
-SELECT student_id, skill_id, mastery_pct FROM skillmastery
-ORDER BY student_id, skill_id;
+SELECT c.join_code, s.alias, s.age_band, s.ui_lang
+FROM student s JOIN cohort c ON c.id = s.cohort_id
+ORDER BY s.alias;
+
+SELECT s.alias, t.status, t.start_band, t.question_count, t.finished_at
+FROM testsession t JOIN student s ON s.id = t.student_id;
+
+SELECT seq, item_id, skill_id, is_correct, misconception_id
+FROM answer WHERE session_id = '<session id>' ORDER BY seq;
+
+SELECT skill_id, status, confidence, n_items, n_correct, source
+FROM skillstate WHERE session_id = '<session id>' ORDER BY skill_id;
 ```
 
 ## 6. Project structure
 
 | File | Purpose |
 |---|---|
-| `.gitignore`, `.editorconfig`, `.env.example` | Ignore local artifacts, standardize editing, and document local settings. |
+| `.gitignore`, `.editorconfig`, `.env.example` | Ignore local artifacts (including the database), standardize editing, and document settings (`DEFAULT_LANG`, `ENGINE_MAX_QUESTIONS`, `CONTENT_DIR`, `LLM_*`). |
 | `.github/copilot-instructions.md` | Project context, scope, stack, and coding guardrails for Copilot. |
 | `.vscode/extensions.json`, `.vscode/settings.json` | Recommended extensions and editor defaults. |
 | `docs/ARCHITECTURE.md` | System diagram, data flow, and design decisions. |
-| `docs/ADAPTIVE_ENGINE.md` | Plain-language diagnostic rules and worked example. |
-| `docs/CONTENT_GUIDE.md` | Skill DAG and question template authoring guide. |
-| `docs/API.md` | Request/response contract and mock examples. |
+| `docs/ADAPTIVE_ENGINE.md` | Engine rules, worked example, simulation results (simulated). |
+| `docs/CONTENT_GUIDE.md` | Bands, years, items, misconception tagging, language load, translations, generators, resources. |
+| `docs/API.md` | Request/response contract with real examples. |
+| `docs/CHANGES_FOR_FRONTEND.md` | Every frontend-visible change, for Person B. |
 | `docs/DEMO_SCRIPT.md` | Three-minute talk track and demo checklist. |
 | `backend/requirements.txt`, `requirements-dev.txt` | Pinned runtime and development Python dependencies. |
+| `backend/requirements-llm.txt` | Optional pinned `anthropic` SDK for the teacher explanation. |
 | `backend/ruff.toml`, `pytest.ini` | Python lint, format, and test configuration. |
-| `backend/data/skills.json` | Version-controlled four-node placeholder skill graph. |
-| `backend/app/__init__.py` | Backend package marker. |
-| `backend/app/main.py` | FastAPI factory, routers, startup lifecycle, and optional SPA serving. |
+| `backend/data/skills.json` | Skill graph (53 skills, 23 active), `content_version`, metadata. |
+| `backend/data/items.json` | Static items with per-language stems/options, option IDs, answer keys. |
+| `backend/data/misconceptions.json` | Misconception IDs and descriptions. |
+| `backend/data/resources.json` | 131 practice-resource candidates (Serlo, PhET, Khan Academy, Illustrative Mathematics); only `verified` entries are served (85 signed off, see `docs/RESOURCE_REVIEW.md`). |
+| `backend/data/seed/edubridge_math_seed.json` | Archived hand-drafted seed the content files were split from. |
+| `backend/app/main.py` | FastAPI factory, routers, shared error shape, startup checks, optional SPA serving. |
 | `backend/app/config.py` | `.env` and environment-based settings. |
-| `backend/app/db.py` | SQLite engine, session dependency, and table creation. |
-| `backend/app/models.py` | SQLModel student, session, answer, and mastery tables. |
+| `backend/app/db.py` | SQLite engine with foreign-key/WAL pragmas, schema-version check, table creation. |
+| `backend/app/models.py` | Cohort, Student, TestSession, Answer, SkillState tables. |
 | `backend/app/schemas.py` | Pydantic API contracts. |
-| `backend/app/llm.py`, `seed.py` | Optional explanation fallback and fictional-data seed stub. |
-| `backend/app/routers/__init__.py` | Router package marker. |
-| `backend/app/routers/health.py` | Health endpoint. |
-| `backend/app/routers/skills.py` | Skills JSON endpoint. |
-| `backend/app/routers/sessions.py` | Mock session, answer, and result endpoints. |
-| `backend/app/routers/teacher.py` | Mock class heatmap endpoint. |
-| `backend/app/engine/__init__.py` | Engine package marker. |
-| `backend/app/engine/graph.py` | Typed topological-order stub. |
-| `backend/app/engine/adaptive.py` | Typed skill-selection, mastery, and question stubs. |
-| `backend/app/engine/planner.py` | Typed recovery-plan stub. |
-| `backend/app/content/__init__.py`, `generators/__init__.py` | Content package markers. |
-| `backend/app/content/loader.py` | Validates and loads `skills.json`. |
-| `backend/app/content/registry.py` | Skill-to-generator registry. |
-| `backend/app/content/generators/example_addition.py` | Single-digit addition registry example only. |
-| `backend/tests/test_health.py`, `test_api_contract.py` | Health and mock API smoke tests. |
+| `backend/app/errors.py` | `ApiError` (status, code, message). |
+| `backend/app/i18n.py` | Language negotiation (`?lang=`, `Accept-Language`, fallback) and text lookup. |
+| `backend/app/diagnostic.py` | Session service: start, score, idempotent submit, persisted state. |
+| `backend/app/presenters.py` | Client-safe payloads (questions, graph state, results, heatmap rows). |
+| `backend/app/brief.py` | Tutor session brief: timed blocks, fresh exit-check questions, coaching note. |
+| `backend/app/llm.py` | Template teacher explanation; optional Claude rephrasing with fallback. |
+| `backend/app/seed.py` | `python -m app.seed [--reset]`: fictional DEMO cohort with simulated sessions. |
+| `backend/app/sim.py` | `python -m app.sim`: engine simulation on synthetic learners. |
+| `backend/app/routers/*.py` | Health, skills, cohorts, students, sessions, deprecated teacher redirect. |
+| `backend/app/engine/graph.py` | Topological order, prerequisites/dependents, depth. |
+| `backend/app/engine/adaptive.py` | Versioned adaptive rules (v1, v2), skill states, root causes, result JSON. |
+| `backend/app/engine/planner.py` | Recovery plan with reasons, misconceptions, resources. |
+| `backend/app/content/loader.py` | Loads and validates all content files at startup. |
+| `backend/app/content/models.py` | Typed content records. |
+| `backend/app/content/numbers.py` | Exact number parsing (`,`/`.`) and per-language formatting. |
+| `backend/app/content/registry.py` | Generator registry and reproducible generated items. |
+| `backend/app/content/stamp.py` | `python -m app.content.stamp`: refresh `content_version`. |
+| `backend/app/content/generators/*.py` | Generators for all 23 active skills; distractors from named buggy procedures. |
+| `backend/tests/` | Content, generators, engine, simulation, database, API flow, LLM, health. |
 | `frontend/package.json`, `package-lock.json` | Pinned JavaScript dependencies and reproducible dependency lock. |
 | `frontend/vite.config.ts` | Vite plugins, development port, and `/api` proxy. |
 | `frontend/tsconfig*.json` | TypeScript project and compiler settings. |
@@ -290,39 +341,47 @@ ORDER BY student_id, skill_id;
 | `frontend/src/main.tsx`, `App.tsx`, `index.css`, `vite-env.d.ts` | React bootstrap, routes/navigation, Tailwind base styles, and Vite asset types. |
 | `frontend/src/api/client.ts`, `types.ts` | Plain fetch wrapper and mirrored API contracts. |
 | `frontend/src/components/SkillGraph.tsx` | Fetched graph displayed with React Flow and dagre. |
-| `frontend/src/components/QuestionCard.tsx` | Client-safe prompt and answer input. |
-| `frontend/src/components/ProfileBars.tsx` | Mastery percentage bars. |
-| `frontend/src/components/ClassHeatmap.tsx` | Learner-by-skill mock heatmap. |
-| `frontend/src/components/PlanList.tsx` | Recovery-plan list. |
+| `frontend/src/components/QuestionCard.tsx` | Client-safe question; submits option IDs; labels machine translations. |
+| `frontend/src/components/ProfileBars.tsx` | Skill states with heuristic confidence (tutor view). |
+| `frontend/src/components/ClassHeatmap.tsx` | Learner-by-skill status heatmap; simulated rows labelled. |
+| `frontend/src/components/PlanList.tsx` | Recovery-plan list with reasons and observed errors. |
 | `frontend/src/pages/HomePage.tsx` | Project introduction and fetched graph. |
-| `frontend/src/pages/TestPage.tsx` | Mock diagnostic interaction and live graph state. |
-| `frontend/src/pages/ResultPage.tsx` | Mock learner profile and plan. |
-| `frontend/src/pages/TeacherPage.tsx` | Mock teacher class dashboard. |
+| `frontend/src/pages/TestPage.tsx` | Diagnostic for a pseudonymous learner in the DEMO cohort. |
+| `frontend/src/pages/ResultPage.tsx` | Tutor result and recovery plan. |
+| `frontend/src/pages/TeacherPage.tsx` | DEMO cohort heatmap (simulated answers). |
 | `frontend/src/lib/skillStateColors.ts` | Graph-state color mapping. |
 
 ## 7. API summary
 
-All responses below are starter mocks except health and the loaded skills list.
-Full request/response examples are in [docs/API.md](docs/API.md).
+Full request/response examples are in [docs/API.md](docs/API.md). Errors are
+always `{"error": {"code", "message"}}`.
 
 | Method | Path | Purpose |
 |---|---|---|
-| `GET` | `/api/health` | Process health |
-| `GET` | `/api/skills` | Versioned skill DAG |
-| `POST` | `/api/sessions` | Start a mock learner session |
-| `POST` | `/api/sessions/{id}/answers` | Submit a mock answer and graph state |
-| `GET` | `/api/sessions/{id}/result` | Sample profile, root cause, and plan |
-| `GET` | `/api/teacher/class` | Sample student-by-skill heatmap data |
+| `GET` | `/api/health` | Status, content and engine version, active skill/item counts |
+| `GET` | `/api/skills?band=&active=&lang=` | Skill graph with names in the requested language |
+| `GET` | `/api/skills/{id}/resources?lang=` | Verified practice resources (none curated yet) |
+| `POST` | `/api/cohorts` | Create a cohort with a join code |
+| `POST` | `/api/cohorts/{code}/students` | Enrol a pseudonymous student (alias, age band, UI language) |
+| `GET` | `/api/cohorts/{code}/heatmap` | Student x skill status from the latest finished sessions |
+| `DELETE` | `/api/students/{id}` | Delete a student with all sessions, answers and states |
+| `POST` | `/api/sessions` | Start a diagnostic; returns the first question |
+| `POST` | `/api/sessions/{id}/answers` | Submit an option ID or number; returns the next question |
+| `GET` | `/api/sessions/{id}/result` | Tutor result: root causes, plan, misconceptions |
+| `GET` | `/api/sessions/{id}/next-steps` | Student view: what to practise next, no scores |
+| `GET` | `/api/sessions/{id}/brief?minutes=` | Tutor: timed plan for the next session with exit check |
+| `GET` | `/api/teacher/class` | Deprecated: redirects to the DEMO heatmap |
 
-Question answer keys are never part of API schemas or client responses.
+Student-facing responses never contain answer keys, correctness or
+misconception IDs.
 
 ## 8. Team workflow
 
-- **Person A:** `backend/`, engine stubs, graph content, and backend contract.
+- **Person A:** `backend/`, engine, content files, and backend contract.
 - **Person B:** `frontend/`, React flows, and presentation.
-- Suggested branches: `feature/backend-engine-stub`, `feature/skill-graph-ui`,
+- Suggested branches: `feature/backend-content-db`, `feature/skill-graph-ui`,
   `docs/demo-script`, or `fix/<short-description>`.
-- Use short conventional commit messages, e.g. `feat(api): add mock session
+- Use short conventional commit messages, e.g. `feat(api): add session
   route`, `docs: clarify local setup`, `fix(ui): handle empty graph`.
 - Agree on any contract change before implementation. Update
   `backend/app/schemas.py`, `frontend/src/api/types.ts`, and `docs/API.md` in
@@ -338,6 +397,19 @@ Run backend commands in `backend/` with its virtual environment activated:
 pytest
 ruff check
 ruff format --check .
+```
+
+After editing any file in `backend/data/` (except `resources.json`), refresh
+the content version or the backend will refuse to start:
+
+```sh
+python -m app.content.stamp
+```
+
+Engine metrics on synthetic learners (SIMULATED, not results with children):
+
+```sh
+python -m app.sim --n 500 --seed 1
 ```
 
 Run frontend commands in `frontend/`:
@@ -360,36 +432,62 @@ npm run build
   the API root while using Vite.
 - **`ModuleNotFoundError`:** check that the environment is active, dependencies
   are installed, and Uvicorn is launched from `backend/`.
+- **"Database schema version ... != 3" at startup:** the local database was
+  created by an older version. It only holds demo data: stop the backend and
+  run `python -m app.seed --reset`.
+- **"Content validation failed" at startup:** the message lists every broken
+  rule in `backend/data/`; fix them (and run `python -m app.content.stamp` if
+  only the hash is stale).
 - **SQLite “database is locked”:** close extra app/test processes, avoid writing
   the same file from multiple workers, and retry. This starter is intended to
   run as one local process.
 - **Unsupported Node version:** install the current Node.js LTS release, then
   verify `node --version` and rerun `npm install`.
 
-## 11. Roadmap, out of scope, and demo checklist
+## 11. Roadmap, out of scope, privacy, and demo checklist
 
-**Boilerplate only:** the adaptive algorithm, mastery inference, root-cause
-computation, recovery planning, and most question generators are typed TODO
-stubs. The API routes use visible mock data; the single-digit addition
-generator is marked `EXAMPLE ONLY`. The skills file intentionally contains
-only four placeholder skills.
+**Implemented:** content files with startup validation (23 active skills, 25
+static items, 13 generators), German and Ukrainian machine translations
+(labelled as such), the adaptive engine and planner, persisted sessions, the
+API, the simulation harness, and a fictional demo cohort with simulated
+sessions.
 
-**Roadmap, not this hackathon starter:** expand the math DAG to around 20–25
-skills across arithmetic, division, fractions, ratios, proportions, and
-percentages; implement and validate the diagnostic engine; author parametrized
-questions whose answers are computed in Python; persist diagnostic results;
-and optionally add a teacher-facing explanation with an offline fallback.
+**Not yet done / honest gaps:**
 
-**Explicitly out of scope:** login/accounts, multiple subjects, multilingual
-UI, progress tracking over time, a mobile app, and gamification. These are not
-part of the demo build.
+- No result with real children exists. Every number in the docs and demo comes
+  from `python -m app.sim` on synthetic learners and is labelled
+  *SIMULATED, not results with children*.
+- The skill graph, items and engine thresholds need review by a maths teacher;
+  translations need native-speaker review.
+- `backend/data/resources.json`: 85 of 131 resources are signed off by a person (the first pick per skill, audience and language); the other 46 are unverified alternatives (`docs/RESOURCE_REVIEW.md`).
+- The frontend does not yet draw item visuals (dots, shaded parts), so a few
+  questions cannot be answered in the UI; see `docs/CHANGES_FOR_FRONTEND.md`.
+- Bands 4-5 (years 7-10) have no active skills yet.
+
+**Explicitly out of scope:** login/accounts, multiple subjects, full UI
+localization (content-level multilingual items are in scope: `en` and `de`
+required, other languages optional and machine-translated until reviewed),
+progress tracking over time, a mobile app, and gamification.
+
+**Privacy:** the database only ever holds fictional data. A student is an
+alias, an age band and a UI language; there are no fields for names, contact
+details, nationality or origin, and `DELETE /api/students/{id}` removes a
+student with all their sessions, answers and skill states. Without accounts,
+the browser remembers its latest diagnostic in one functional cookie that
+holds only the session ID (24 h by default); `DELETE /api/sessions/current`
+forgets it on a shared device. The optional LLM
+only receives skill names, short translated misconception summaries and counts. A real
+deployment with children would need a GDPR review (data protection impact
+assessment), guardian consent, authentication, and an agreed retention
+policy before any use.
 
 Before presenting:
 
-- [ ] Run backend and frontend from a fresh environment; check `/docs`.
-- [ ] Confirm the home page fetches and displays all four graph placeholders.
-- [ ] Exercise the clearly marked mock diagnostic and teacher heatmap.
-- [ ] Test without an API key and, where possible, without internet after setup.
+- [ ] From a fresh clone: install, `python -m app.seed`, run backend and
+  frontend; check `/api/health` and `/docs`.
+- [ ] Run one diagnostic on the test page and open its result.
+- [ ] Open the teacher view and point out the "simulated" labels.
+- [ ] Test without an API key and without internet after setup.
 - [ ] Keep a short backup demo video in case the live demo fails.
-- [ ] Replace TODO placeholders in the pitch/demo script with actual results;
-  do not present mock responses as implemented learning outcomes.
+- [ ] Quote simulation numbers only with the label "simulated, not results with
+  children"; never present demo-cohort results as real learner outcomes.
