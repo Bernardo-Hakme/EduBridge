@@ -10,3 +10,8 @@ trim_trailing_whitespace = true
 
 [*.py]
 indent_size = 4
+
+# Byte-exact snapshots of the original API docs pages (served verbatim).
+[backend/app/api/static_docs/*]
+trim_trailing_whitespace = false
+insert_final_newline = false
