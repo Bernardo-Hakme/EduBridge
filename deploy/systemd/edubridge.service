@@ -1,0 +1,42 @@
+# systemd unit for the EduBridge backend (Gunicorn + Django, no Docker).
+#
+# Install (adjust User/paths if the checkout is not /srv/edubridge):
+#   sudo cp deploy/systemd/edubridge.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now edubridge
+#   journalctl -u edubridge -f
+#
+# The repository .env is read by the app itself (pydantic-settings), so it is
+# not repeated here. Override Gunicorn settings with Environment= lines, for
+# example Environment=GUNICORN_WORKERS=3.
+
+[Unit]
+Description=EduBridge API (Django, Gunicorn)
+After=network.target
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=edubridge
+Group=edubridge
+WorkingDirectory=/srv/edubridge/backend
+Environment=DJANGO_SETTINGS_MODULE=edubridge.settings.prod
+Environment=PYTHONUNBUFFERED=1
+# Create/adopt the tables and publish the built frontend before starting.
+ExecStartPre=/srv/edubridge/deploy/start.sh --check
+ExecStart=/srv/edubridge/backend/.venv/bin/gunicorn --config /srv/edubridge/deploy/gunicorn.conf.py
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the service only writes its SQLite database and static files.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/edubridge/backend/data /srv/edubridge/backend/staticfiles
+
+[Install]
+WantedBy=multi-user.target

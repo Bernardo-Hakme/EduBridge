@@ -4,10 +4,12 @@ EduBridge is a hackaTUM 2026, IMC Trading Charity Challenge starter project. It 
 
 ## Stack and ownership
 
-- Backend: Python 3.11+, FastAPI, Pydantic v2, SQLModel, SQLite, pytest/httpx, and Ruff.
+- Backend: Python 3.12+, Django 6.1 + Django REST Framework, Pydantic v2 (API contracts), SQLite via the Django ORM, Gunicorn/systemd on the host (no Docker), pytest/httpx, and Ruff.
 - Frontend: React, TypeScript, Vite, Tailwind CSS, React Router, `@xyflow/react`, and dagre.
 - Person A owns `backend/` and skill/question content; Person B owns `frontend/`. Coordinate API changes by changing `backend/app/schemas.py`, `frontend/src/api/types.ts`, and `docs/API.md` together.
-- Keep API paths under `/api`; Vite proxies them to FastAPI during development. FastAPI serves the built SPA in single-process mode.
+- Keep API paths under `/api`; Vite proxies them to Django during development. Django serves the built SPA in single-process mode.
+- API behavior is pinned by `backend/tests/parity` (responses recorded from the former FastAPI backend). Do not re-record it unless an API change is intended and mirrored in `schemas.py`, `types.ts`, `docs/API.md` and `app/api/static_docs/openapi.json`.
+- Schema changes go through Django migrations in `backend/app/migrations/`; bump `SCHEMA_VERSION` in `app/db.py` only with a migration that stamps it.
 
 ## Scope and conventions
 

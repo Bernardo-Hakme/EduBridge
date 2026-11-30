@@ -1,7 +1,9 @@
 # API contract
 
-Base prefix: `/api`. During development, Vite forwards these paths to FastAPI.
-Swagger/OpenAPI is available at `/docs`.
+Base prefix: `/api`. During development, Vite forwards these paths to the
+Django backend. Swagger/OpenAPI is available at `/docs` (ReDoc at `/redoc`,
+the document at `/openapi.json`; it is kept in
+`backend/app/api/static_docs/openapi.json`).
 
 All shapes are declared in `backend/app/schemas.py` and mirrored in
 `frontend/src/api/types.ts`. Examples below are real responses from the
