@@ -97,6 +97,19 @@ def infrastructure(r: Recorder) -> None:
     r("redoc", "GET", "/redoc")
     r("docs-oauth", "GET", "/docs/oauth2-redirect")
     r("docs-slash", "GET", "/docs/")
+    r("docs-post", "POST", "/docs")
+    r("openapi-head", "HEAD", "/openapi.json")
+    r("openapi-put", "PUT", "/openapi.json")
+    r("oauth-delete", "DELETE", "/docs/oauth2-redirect")
+    r("redoc-slash", "GET", "/redoc/")
+    r("root-post", "POST", "/")
+    r("teacher-class-head", "HEAD", "/api/teacher/class")
+    r("resources-slash", "GET", "/api/skills/N01/resources/")
+    r("session-slash", "GET", "/api/sessions/abc/")
+    r("students-slash-delete", "DELETE", "/api/students/abc/")
+    r("double-slash", "GET", "/api/health//")
+    r("encoded-path", "GET", "/api/skills/N%2001/resources")
+    r("options", "OPTIONS", "/api/health")
 
 
 def spa(r: Recorder) -> None:
