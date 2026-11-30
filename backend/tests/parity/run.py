@@ -6,8 +6,10 @@ Usage (from ``backend/``)::
     python -m tests.parity.run --variant nodist --compare
 
 ``--compare`` checks the run against the golden transcript recorded from the
-original FastAPI backend and exits non-zero on any difference. ``--record``
-overwrites the golden transcript; only do that on purpose.
+original FastAPI backend (before the Django migration) and exits non-zero on
+any difference. ``--record`` overwrites the golden transcript with the
+current backend's behavior; only do that for a deliberate API change, and
+review the difference first.
 """
 
 from __future__ import annotations
@@ -33,13 +35,8 @@ from tests.parity.harness import (
 )
 
 
-def _django_backend(dist: Path | None):  # pragma: no cover - exercised via subprocess
-    os.environ["EDUBRIDGE_FRONTEND_DIST"] = str(dist) if dist else "/nonexistent-dist"
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "edubridge.settings.test")
-    import django
+def _django_backend():
     import httpx
-
-    django.setup()
     from django.core.wsgi import get_wsgi_application
 
     from app.db import bootstrap_database
@@ -53,38 +50,21 @@ def _django_backend(dist: Path | None):  # pragma: no cover - exercised via subp
     return client, seed_demo_data
 
 
-def _fastapi_backend(dist: Path | None):  # pragma: no cover - legacy, pre-migration
-    from fastapi.testclient import TestClient
-    from sqlmodel import Session
-
-    import app.main as main
-    from app.db import engine
-    from app.seed import seed_demo_data
-
-    main.FRONTEND_DIST = dist if dist else Path("/nonexistent-dist")
-    client = TestClient(main.create_app())
-    client.__enter__()
-
-    def seed() -> None:
-        with Session(engine) as db:
-            seed_demo_data(db)
-
-    return client, seed
-
-
-def run(variant: str, backend: str) -> dict[str, Any]:
+def run(variant: str) -> dict[str, Any]:
     workdir = Path(tempfile.mkdtemp(prefix="edubridge-parity-"))
     database = workdir / "parity.db"
     os.environ.update(PARITY_ENV)
     os.environ["DATABASE_URL"] = f"sqlite:///{database}"
     dist = make_stub_dist(workdir) if variant == "dist" else None
+    os.environ["FRONTEND_DIST"] = str(dist) if dist else "/nonexistent-dist"
 
+    os.environ["DJANGO_SETTINGS_MODULE"] = "edubridge.settings.test"
+    import django
+
+    django.setup()
     clock = Clock()
     install_determinism(clock)
-    if backend == "fastapi":
-        client, seed = _fastapi_backend(dist)
-    else:
-        client, seed = _django_backend(dist)
+    client, seed = _django_backend()
 
     from tests.parity import scenario
 
@@ -100,13 +80,12 @@ def run(variant: str, backend: str) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--variant", choices=["dist", "nodist"], required=True)
-    parser.add_argument("--backend", choices=["django", "fastapi"], default="django")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--record", action="store_true")
     parser.add_argument("--compare", action="store_true")
     args = parser.parse_args()
 
-    transcript = run(args.variant, args.backend)
+    transcript = run(args.variant)
     golden = GOLDEN_DIR / f"{args.variant}.json.gz"
     if args.out:
         save_transcript(args.out, transcript)

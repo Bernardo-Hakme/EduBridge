@@ -5,16 +5,13 @@ from datetime import timedelta
 from typing import Any
 
 import pytest
-from fastapi.testclient import TestClient
-from sqlmodel import Session, select
+from httpx import Client
 
 from app.content.loader import get_content
 from app.content.models import ItemDef
-from app.db import engine
 from app.diagnostic import score
 from app.engine.adaptive import resolve_item
 from app.errors import ApiError
-from app.main import app
 from app.models import Answer, TestSession
 from app.seed import DEMO_JOIN_CODE, seed_demo_data
 
@@ -27,12 +24,6 @@ FORBIDDEN_KEYS = {
     "misconceptions",
     "observed_misconceptions",
 }
-
-
-@pytest.fixture()
-def client() -> Iterator[TestClient]:
-    with TestClient(app) as test_client:
-        yield test_client
 
 
 def _walk(value: Any) -> Iterator[tuple[str | None, Any]]:
@@ -55,7 +46,7 @@ def assert_student_safe(payload: Any) -> None:
             assert value not in misconception_ids, f"misconception id {value!r} leaked"
 
 
-def _student(client: TestClient, age_band: int = 3, ui_lang: str = "en") -> dict:
+def _student(client: Client, age_band: int = 3, ui_lang: str = "en") -> dict:
     cohort = client.post("/api/cohorts", json={"name": "Test cohort (fictional)"})
     assert cohort.status_code == 201
     code = cohort.json()["join_code"]
@@ -77,7 +68,7 @@ def _answer_for(question: dict, knows: Callable[[str], bool]) -> str:
 
 
 def _run_session(
-    client: TestClient, student_id: str, knows: Callable[[str], bool]
+    client: Client, student_id: str, knows: Callable[[str], bool]
 ) -> tuple[str, list[dict]]:
     started = client.post("/api/sessions", json={"student_id": student_id})
     assert started.status_code == 201
@@ -101,7 +92,7 @@ def _run_session(
     raise AssertionError("session did not finish")
 
 
-def test_full_session_over_http(client: TestClient) -> None:
+def test_full_session_over_http(client: Client) -> None:
     student = _student(client)
     known = {"N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "A01", "P01"}
     session_id, responses = _run_session(client, student["id"], known.__contains__)
@@ -136,17 +127,16 @@ def test_full_session_over_http(client: TestClient) -> None:
     assert gone.json()["error"]["code"] == "session_not_found"
 
 
-def test_response_time_is_stored_but_not_returned(client: TestClient) -> None:
+def test_response_time_is_stored_but_not_returned(client: Client) -> None:
     student = _student(client)
     session_id, responses = _run_session(client, student["id"], lambda s: True)
-    with Session(engine) as db:
-        answers = db.exec(select(Answer).where(Answer.session_id == session_id)).all()
+    answers = list(Answer.objects.filter(session_id=session_id))
     assert answers and all(answer.response_ms == 1500 for answer in answers)
     assert all("response_ms" not in str(payload) for payload in responses)
 
 
 def test_options_are_ids_in_a_deterministic_server_side_order(
-    client: TestClient,
+    client: Client,
 ) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
@@ -162,7 +152,7 @@ def test_options_are_ids_in_a_deterministic_server_side_order(
     assert first.json() == again.json()  # idempotent, same order again
 
 
-def test_repeated_submission_is_idempotent(client: TestClient) -> None:
+def test_repeated_submission_is_idempotent(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     question = started["first_question"]
@@ -178,15 +168,12 @@ def test_repeated_submission_is_idempotent(client: TestClient) -> None:
     )
     assert first.status_code == second.status_code == 200
     assert first.json() == second.json()
-    with Session(engine) as db:
-        answers = db.exec(
-            select(Answer).where(Answer.session_id == started["session_id"])
-        ).all()
+    answers = list(Answer.objects.filter(session_id=started["session_id"]))
     assert len(answers) == 1
     assert answers[0].chosen_option_id == question["options"][0]["id"]
 
 
-def test_item_must_be_the_current_question(client: TestClient) -> None:
+def test_item_must_be_the_current_question(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     reply = client.post(
@@ -206,9 +193,7 @@ def test_item_must_be_the_current_question(client: TestClient) -> None:
         ({"numeric_answer": "5"}, "invalid_answer"),  # multiple-choice item
     ],
 )
-def test_invalid_answers_are_rejected(
-    client: TestClient, answer: dict, code: str
-) -> None:
+def test_invalid_answers_are_rejected(client: Client, answer: dict, code: str) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     reply = client.post(
@@ -219,7 +204,7 @@ def test_invalid_answers_are_rejected(
     assert reply.json()["error"]["code"] == code
 
 
-def test_answers_after_finish_are_rejected(client: TestClient) -> None:
+def test_answers_after_finish_are_rejected(client: Client) -> None:
     student = _student(client, age_band=1)
     session_id, _ = _run_session(client, student["id"], lambda s: True)
     reply = client.post(
@@ -230,7 +215,7 @@ def test_answers_after_finish_are_rejected(client: TestClient) -> None:
     assert reply.json()["error"]["code"] == "session_not_active"
 
 
-def test_result_requires_finished_session(client: TestClient) -> None:
+def test_result_requires_finished_session(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     for path in ("result", "next-steps"):
@@ -239,7 +224,7 @@ def test_result_requires_finished_session(client: TestClient) -> None:
         assert reply.json()["error"]["code"] == "session_not_finished"
 
 
-def test_student_graph_view_hides_outcomes(client: TestClient) -> None:
+def test_student_graph_view_hides_outcomes(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     question = started["first_question"]
@@ -261,7 +246,7 @@ def test_student_graph_view_hides_outcomes(client: TestClient) -> None:
     }
 
 
-def test_session_language_and_translation_label(client: TestClient) -> None:
+def test_session_language_and_translation_label(client: Client) -> None:
     student = _student(client, ui_lang="de")
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     question = started["first_question"]
@@ -272,7 +257,7 @@ def test_session_language_and_translation_label(client: TestClient) -> None:
     assert english["first_question"]["translation"] == "source"
 
 
-def test_unknown_language_is_rejected(client: TestClient) -> None:
+def test_unknown_language_is_rejected(client: Client) -> None:
     reply = client.get("/api/skills?lang=fr")
     assert reply.status_code == 400
     assert reply.json()["error"]["code"] == "unsupported_language"
@@ -284,7 +269,7 @@ def test_unknown_language_is_rejected(client: TestClient) -> None:
     assert reply.status_code == 400
 
 
-def test_accept_language_and_fallback(client: TestClient) -> None:
+def test_accept_language_and_fallback(client: Client) -> None:
     german = client.get("/api/skills", headers={"Accept-Language": "fr-FR,de;q=0.7"})
     assert german.json()["lang"] == "de"
     assert german.json()["skills"][0]["name"] == "Zählen und Anzahl bis 20"
@@ -292,7 +277,7 @@ def test_accept_language_and_fallback(client: TestClient) -> None:
     assert fallback.status_code == 200 and fallback.json()["lang"] == "en"
 
 
-def test_skills_filters(client: TestClient) -> None:
+def test_skills_filters(client: Client) -> None:
     assert len(client.get("/api/skills").json()["skills"]) == 23
     all_skills = client.get("/api/skills?active=false").json()["skills"]
     assert len(all_skills) == len(get_content().skills)
@@ -306,7 +291,7 @@ def test_skills_filters(client: TestClient) -> None:
     assert inactive["name_lang"] == "en" and inactive["translation"] == "source"
 
 
-def test_resources_endpoint(client: TestClient) -> None:
+def test_resources_endpoint(client: Client) -> None:
     reply = client.get("/api/skills/N04/resources?lang=de")
     assert reply.status_code == 200
     body = reply.json()
@@ -326,7 +311,7 @@ def test_resources_endpoint(client: TestClient) -> None:
     assert missing.json()["error"]["code"] == "skill_not_found"
 
 
-def test_errors_share_one_shape(client: TestClient) -> None:
+def test_errors_share_one_shape(client: Client) -> None:
     for reply in (
         client.get("/api/does-not-exist"),
         client.post("/api/cohorts", json={}),
@@ -339,15 +324,14 @@ def test_errors_share_one_shape(client: TestClient) -> None:
         assert set(body["error"]) == {"code", "message"}
 
 
-def test_teacher_class_redirects_to_demo_heatmap(client: TestClient) -> None:
+def test_teacher_class_redirects_to_demo_heatmap(client: Client) -> None:
     reply = client.get("/api/teacher/class", follow_redirects=False)
     assert reply.status_code == 307
     assert reply.headers["location"] == f"/api/cohorts/{DEMO_JOIN_CODE}/heatmap"
 
 
-def test_demo_heatmap_is_labelled_simulated(client: TestClient) -> None:
-    with Session(engine) as db:
-        seed_demo_data(db)
+def test_demo_heatmap_is_labelled_simulated(client: Client) -> None:
+    seed_demo_data()
     heatmap = client.get(f"/api/cohorts/{DEMO_JOIN_CODE.lower()}/heatmap").json()
     assert len(heatmap["students"]) == 12
     assert all(row["is_simulated"] is True for row in heatmap["students"])
@@ -409,7 +393,7 @@ def test_numeric_answer_without_match_and_unparseable() -> None:
     assert error.value.code == "unparseable_number"
 
 
-def test_cohort_region_flows_into_results(client: TestClient) -> None:
+def test_cohort_region_flows_into_results(client: Client) -> None:
     cohort = client.post("/api/cohorts", json={"name": "Graz group", "region": "at"})
     assert cohort.status_code == 201 and cohort.json()["region"] == "AT"
     bad = client.post("/api/cohorts", json={"name": "x", "region": "AUT"})
@@ -434,7 +418,7 @@ def test_cohort_region_flows_into_results(client: TestClient) -> None:
 # --- Remembering a session in this browser (cookie) -----
 
 
-def test_browser_can_resume_and_reopen_its_session(client: TestClient) -> None:
+def test_browser_can_resume_and_reopen_its_session(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]})
     assert "edubridge_session" in started.headers["set-cookie"]
@@ -457,7 +441,7 @@ def test_browser_can_resume_and_reopen_its_session(client: TestClient) -> None:
     assert client.get(f"/api/sessions/{finished_id}/next-steps").status_code == 200
 
 
-def test_forget_current_session(client: TestClient) -> None:
+def test_forget_current_session(client: Client) -> None:
     student = _student(client)
     client.post("/api/sessions", json={"student_id": student["id"]})
     assert client.get("/api/sessions/current").status_code == 200
@@ -467,7 +451,7 @@ def test_forget_current_session(client: TestClient) -> None:
     assert gone.json()["error"]["code"] == "no_current_session"
 
 
-def test_unknown_or_expired_cookie_is_cleared(client: TestClient) -> None:
+def test_unknown_or_expired_cookie_is_cleared(client: Client) -> None:
     client.cookies.set("edubridge_session", "not-a-session", path="/api")
     reply = client.get("/api/sessions/current")
     assert reply.status_code == 404
@@ -477,22 +461,20 @@ def test_unknown_or_expired_cookie_is_cleared(client: TestClient) -> None:
     session_id = client.post(
         "/api/sessions", json={"student_id": student["id"]}
     ).json()["session_id"]
-    with Session(engine) as db:
-        row = db.get(TestSession, session_id)
-        row.started_at = row.started_at - timedelta(hours=25)
-        db.add(row)
-        db.commit()
+    row = TestSession.objects.get(pk=session_id)
+    row.started_at = row.started_at - timedelta(hours=25)
+    row.save()
     assert client.get("/api/sessions/current").status_code == 404
 
 
-def test_deleted_student_session_is_not_resumable(client: TestClient) -> None:
+def test_deleted_student_session_is_not_resumable(client: Client) -> None:
     student = _student(client)
     client.post("/api/sessions", json={"student_id": student["id"]})
     client.delete(f"/api/students/{student['id']}")
     assert client.get("/api/sessions/current").status_code == 404
 
 
-def test_session_status_by_id(client: TestClient) -> None:
+def test_session_status_by_id(client: Client) -> None:
     student = _student(client)
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()
     reply = client.get(f"/api/sessions/{started['session_id']}")
@@ -504,7 +486,7 @@ def test_session_status_by_id(client: TestClient) -> None:
 
 
 def test_feedback_only_after_finish_with_learner_tips_and_tutor_review(
-    client: TestClient,
+    client: Client,
 ) -> None:
     student = _student(client, ui_lang="de")
     started = client.post("/api/sessions", json={"student_id": student["id"]}).json()

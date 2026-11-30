@@ -13,3 +13,5 @@ coverage/
 Thumbs.db
 *.db-wal
 *.db-shm
+*.db.lock
+backend/staticfiles/

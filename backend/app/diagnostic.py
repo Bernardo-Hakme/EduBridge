@@ -15,8 +15,7 @@ import json
 import random
 from dataclasses import dataclass
 
-from sqlalchemy.exc import IntegrityError
-from sqlmodel import Session, delete, select
+from django.db import IntegrityError, transaction
 
 from app.config import settings
 from app.content.loader import Content
@@ -54,16 +53,12 @@ def option_order(session_id: str, item: ItemDef) -> list[str]:
     return ids
 
 
-def load_answers(db: Session, session_id: str) -> list[Answer]:
+def load_answers(session_id: str) -> list[Answer]:
     """Return the session's answers in ``seq`` order."""
-    statement = (
-        select(Answer).where(Answer.session_id == session_id).order_by(Answer.seq)
-    )
-    return list(db.exec(statement).all())
+    return list(Answer.objects.filter(session_id=session_id).order_by("seq"))
 
 
 def load_run(
-    db: Session,
     content: Content,
     session: TestSession,
     student: Student,
@@ -76,7 +71,7 @@ def load_run(
     """
     rows = [
         (answer.item_id, answer.is_correct, answer.misconception_id)
-        for answer in load_answers(db, session.id)
+        for answer in load_answers(session.id)
     ]
     try:
         return replay(
@@ -99,7 +94,6 @@ def current_item(content: Content, session: TestSession) -> ItemDef | None:
 
 
 def start_session(
-    db: Session,
     content: Content,
     student: Student,
     *,
@@ -109,7 +103,6 @@ def start_session(
     """Create a session and choose its first item.
 
     Args:
-        db: Database session; committed on success.
         content: Validated content.
         student: The learner.
         ui_lang: Language the session is served in.
@@ -137,9 +130,7 @@ def start_session(
         current_item_id=item.id,
         option_order_json=json.dumps(option_order(session_id, item)),
     )
-    db.add(session)
-    db.commit()
-    db.refresh(session)
+    session.save(force_insert=True)
     return SubmitOutcome(session, item, run)
 
 
@@ -189,29 +180,24 @@ def score(
     return correct, misconception, match.id if match else None, normalized
 
 
-def _write_states(
-    db: Session, session_id: str, states: dict[str, SkillAssessment]
-) -> None:
-    """Replace the session's materialized skill states."""
-    db.exec(delete(SkillState).where(SkillState.session_id == session_id))
+def _write_states(session_id: str, states: dict[str, SkillAssessment]) -> None:
+    """Replace the session's materialized skill states (inside a transaction)."""
+    SkillState.objects.filter(session_id=session_id).delete()
     for state in states.values():
         if state.status.value == "unknown" and not state.n_items:
             continue
-        db.add(
-            SkillState(
-                session_id=session_id,
-                skill_id=state.skill_id,
-                status=state.status.value,
-                confidence=state.confidence,
-                n_items=state.n_items,
-                n_correct=state.n_correct,
-                source=state.source,
-            )
-        )
+        SkillState(
+            session_id=session_id,
+            skill_id=state.skill_id,
+            status=state.status.value,
+            confidence=state.confidence,
+            n_items=state.n_items,
+            n_correct=state.n_correct,
+            source=state.source,
+        ).save(force_insert=True)
 
 
 def submit_answer(
-    db: Session,
     content: Content,
     session: TestSession,
     student: Student,
@@ -232,11 +218,9 @@ def submit_answer(
         ApiError: 409 ``session_not_active`` or ``item_mismatch``; 422 for
             invalid answers.
     """
-    already = db.exec(
-        select(Answer).where(Answer.session_id == session.id, Answer.item_id == item_id)
-    ).first()
+    already = Answer.objects.filter(session_id=session.id, item_id=item_id).first()
     if already is not None:
-        return _current_outcome(db, content, session, student, max_questions)
+        return _current_outcome(content, session, student, max_questions)
     if session.status != "in_progress":
         raise ApiError(409, "session_not_active", f"Session is {session.status}")
     if item_id != session.current_item_id:
@@ -250,25 +234,23 @@ def submit_answer(
         item, chosen_option_id, numeric_answer
     )
 
-    run = load_run(db, content, session, student, max_questions)
+    run = load_run(content, session, student, max_questions)
     seq = run.questions_asked + 1
-    db.add(
-        Answer(
-            session_id=session.id,
-            seq=seq,
-            item_id=item.id,
-            item_seed=item.seed,
-            skill_id=item.skill,
-            chosen_option_id=chosen,
-            numeric_answer=numeric,
-            is_correct=correct,
-            misconception_id=misconception,
-            response_ms=response_ms,
-        )
+    answer = Answer(
+        session_id=session.id,
+        seq=seq,
+        item_id=item.id,
+        item_seed=item.seed,
+        skill_id=item.skill,
+        chosen_option_id=chosen,
+        numeric_answer=numeric,
+        is_correct=correct,
+        misconception_id=misconception,
+        response_ms=response_ms,
     )
     run.record(item, correct, misconception)
     next_item = run.next_item()
-    _write_states(db, session.id, run.assessments(final=next_item is None))
+    states = run.assessments(final=next_item is None)
     session.question_count = seq
     if next_item is None:
         session.status = "finished"
@@ -279,24 +261,23 @@ def submit_answer(
     else:
         session.current_item_id = next_item.id
         session.option_order_json = json.dumps(option_order(session.id, next_item))
-    db.add(session)
     try:
-        db.commit()
+        with transaction.atomic():
+            answer.save(force_insert=True)
+            _write_states(session.id, states)
+            session.save()
     except IntegrityError:  # a concurrent duplicate submission won the race
-        db.rollback()
-        db.refresh(session)
-        return _current_outcome(db, content, session, student, max_questions)
-    db.refresh(session)
+        session.refresh_from_db()
+        return _current_outcome(content, session, student, max_questions)
     return SubmitOutcome(session, next_item, run)
 
 
 def _current_outcome(
-    db: Session,
     content: Content,
     session: TestSession,
     student: Student,
     max_questions: int,
 ) -> SubmitOutcome:
     """Return the session's present state without changing anything."""
-    run = load_run(db, content, session, student, max_questions)
+    run = load_run(content, session, student, max_questions)
     return SubmitOutcome(session, current_item(content, session), run)

@@ -12,8 +12,7 @@ Rules:
 """
 
 from collections.abc import Mapping
-
-from fastapi import Header, Query
+from typing import Any
 
 from app.config import settings
 from app.content.loader import get_content
@@ -79,16 +78,17 @@ def _from_accept_language(header: str) -> str | None:
 
 
 class RequestLanguage:
-    """FastAPI dependency: the language a request explicitly asked for.
+    """The language a request explicitly asked for.
 
     ``value`` is ``None`` when neither ``?lang=`` nor a usable
     ``Accept-Language`` was sent; use :meth:`or_default`.
+
+    Raises:
+        ApiError: 400 ``unsupported_language`` for an unsupported ``?lang=``.
     """
 
     def __init__(
-        self,
-        lang: str | None = Query(default=None, description="en, de or uk"),
-        accept_language: str | None = Header(default=None),
+        self, lang: str | None = None, accept_language: str | None = None
     ) -> None:
         if lang:
             self.value: str | None = check_language(lang)
@@ -96,6 +96,11 @@ class RequestLanguage:
             self.value = _from_accept_language(accept_language)
         else:
             self.value = None
+
+    @classmethod
+    def from_request(cls, request: Any) -> "RequestLanguage":
+        """Read ``?lang=`` (last value wins) and ``Accept-Language``."""
+        return cls(request.GET.get("lang"), request.headers.get("Accept-Language"))
 
     def or_default(self, fallback: str | None = None) -> str:
         """Return the requested language, else ``fallback``, else the default."""

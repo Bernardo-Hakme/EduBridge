@@ -1,28 +1,19 @@
 """Tutor session brief: timing, content rules, language and AI note."""
 
 import pytest
-from fastapi.testclient import TestClient
-from sqlmodel import Session
+from httpx import Client
 
 from app import llm
 from app.brief import _split, focus_count_for
 from app.config import settings
 from app.content.loader import get_content
-from app.db import engine
 from app.engine.adaptive import KNOWN_MASTERED, resolve_item
-from app.main import app
 from app.seed import DEMO_JOIN_CODE, seed_demo_data
 
 KNOWN = {"N01", "N02", "N03", "N04", "N05", "N07", "N08", "N09", "A01", "P01"}
 
 
-@pytest.fixture()
-def client():
-    with TestClient(app) as test_client:
-        yield test_client
-
-
-def _finished_session(client: TestClient, knows=KNOWN.__contains__, lang="en") -> str:
+def _finished_session(client: Client, knows=KNOWN.__contains__, lang="en") -> str:
     cohort = client.post("/api/cohorts", json={"name": "Brief", "region": "DE"})
     student = client.post(
         f"/api/cohorts/{cohort.json()['join_code']}/students",
@@ -56,7 +47,7 @@ def test_blocks_add_up_to_the_session_length(minutes: int, gaps: int) -> None:
     assert focus <= 3
 
 
-def test_brief_follows_the_plan(client: TestClient) -> None:
+def test_brief_follows_the_plan(client: Client) -> None:
     session_id = _finished_session(client)
     brief = client.get(f"/api/sessions/{session_id}/brief?minutes=30").json()
     result = client.get(f"/api/sessions/{session_id}/result").json()
@@ -78,7 +69,7 @@ def test_brief_follows_the_plan(client: TestClient) -> None:
     assert brief["region"] == "DE" and brief["coach_note"]["source"] == "template"
 
 
-def test_check_questions_are_fresh_and_answered(client: TestClient) -> None:
+def test_check_questions_are_fresh_and_answered(client: Client) -> None:
     session_id = _finished_session(client)
     brief = client.get(f"/api/sessions/{session_id}/brief").json()
     result = client.get(f"/api/sessions/{session_id}/result").json()
@@ -91,14 +82,14 @@ def test_check_questions_are_fresh_and_answered(client: TestClient) -> None:
         assert question["answer"] == correct and correct in question["options"]
 
 
-def test_brief_in_german_is_labelled_machine(client: TestClient) -> None:
+def test_brief_in_german_is_labelled_machine(client: Client) -> None:
     session_id = _finished_session(client)
     brief = client.get(f"/api/sessions/{session_id}/brief?lang=de").json()
     assert brief["lang"] == "de" and brief["translation"] == "machine"
     assert brief["blocks"][-1]["title"] == "Abschluss-Check"
 
 
-def test_brief_without_gaps_extends(client: TestClient) -> None:
+def test_brief_without_gaps_extends(client: Client) -> None:
     session_id = _finished_session(client, knows=lambda skill: True)
     brief = client.get(f"/api/sessions/{session_id}/brief?minutes=20").json()
     assert brief["focus"] == [] and brief["check_questions"] == []
@@ -106,7 +97,7 @@ def test_brief_without_gaps_extends(client: TestClient) -> None:
     assert sum(b["minutes"] for b in brief["blocks"]) == 20
 
 
-def test_brief_rules(client: TestClient) -> None:
+def test_brief_rules(client: Client) -> None:
     cohort = client.post("/api/cohorts", json={"name": "x"}).json()
     student = client.post(
         f"/api/cohorts/{cohort['join_code']}/students",
@@ -122,16 +113,15 @@ def test_brief_rules(client: TestClient) -> None:
         assert reply.status_code == 422
 
 
-def test_simulated_sessions_are_labelled(client: TestClient) -> None:
-    with Session(engine) as db:
-        seed_demo_data(db)
+def test_simulated_sessions_are_labelled(client: Client) -> None:
+    seed_demo_data()
     heatmap = client.get(f"/api/cohorts/{DEMO_JOIN_CODE}/heatmap").json()
     session_id = heatmap["students"][0]["session_id"]
     brief = client.get(f"/api/sessions/{session_id}/brief").json()
     assert brief["is_simulated"] and any("Simulated" in n for n in brief["notes"])
 
 
-def test_coach_note_uses_llm_when_enabled(client: TestClient, monkeypatch) -> None:
+def test_coach_note_uses_llm_when_enabled(client: Client, monkeypatch) -> None:
     session_id = _finished_session(client)
     calls = []
 

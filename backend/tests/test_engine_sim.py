@@ -3,10 +3,7 @@
 import json
 import random
 
-from sqlmodel import Session, select
-
 from app.content.loader import load_content
-from app.db import create_db_and_tables, engine
 from app.engine.graph import SkillGraph
 from app.models import Cohort, Student, TestSession
 from app.seed import DEMO_JOIN_CODE, DEMO_STUDENTS, seed_demo_data
@@ -64,18 +61,14 @@ def test_noise_free_learner_is_diagnosed_exactly() -> None:
 
 
 def test_seed_creates_one_simulated_session_per_demo_student() -> None:
-    create_db_and_tables()
-    with Session(engine) as db:
-        seed_demo_data(db)
-        seed_demo_data(db)
-        cohort = db.exec(select(Cohort).where(Cohort.join_code == DEMO_JOIN_CODE)).one()
-        students = db.exec(select(Student).where(Student.cohort_id == cohort.id)).all()
-        assert len(students) == len(DEMO_STUDENTS)
-        for student in students:
-            sessions = db.exec(
-                select(TestSession).where(TestSession.student_id == student.id)
-            ).all()
-            assert [s.status for s in sessions] == ["finished"]
-            result = json.loads(sessions[0].result_json)
-            assert result["is_simulated"] is True
-            assert sessions[0].question_count == result["questions_asked"]
+    seed_demo_data()
+    seed_demo_data()
+    cohort = Cohort.objects.get(join_code=DEMO_JOIN_CODE)
+    students = list(Student.objects.filter(cohort_id=cohort.id))
+    assert len(students) == len(DEMO_STUDENTS)
+    for student in students:
+        sessions = list(TestSession.objects.filter(student_id=student.id))
+        assert [s.status for s in sessions] == ["finished"]
+        result = json.loads(sessions[0].result_json)
+        assert result["is_simulated"] is True
+        assert sessions[0].question_count == result["questions_asked"]

@@ -1,16 +1,14 @@
 """Smoke tests for API health and app startup."""
 
-from fastapi.testclient import TestClient
+from httpx import Client
 
 from app.content.loader import get_content
 from app.engine import ENGINE_VERSION
-from app.main import app
 
 
-def test_health_returns_ok() -> None:
+def test_health_returns_ok(client: Client) -> None:
     """The health endpoint must be reachable and report versions and counts."""
-    with TestClient(app) as client:
-        response = client.get("/api/health")
+    response = client.get("/api/health")
 
     assert response.status_code == 200
     body = response.json()

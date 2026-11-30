@@ -1,5 +1,7 @@
 """Idempotent fictional demo data: ``python -m app.seed [--reset]``.
 
+Also available as ``python manage.py seed [--reset]``.
+
 Creates one cohort with join code ``DEMO`` and twelve fictional students
 ``Demo-01`` ... ``Demo-12``. Each student gets one finished diagnostic whose
 answers come from a synthetic learner (``app.sim``) run through the real
@@ -10,20 +12,22 @@ Running it again adds nothing that already exists. ``--reset`` deletes the
 local SQLite file first (demo data only).
 
 No real person is represented. Aliases, age bands and languages are made up.
+
+Model imports are deferred so ``python -m app.seed`` can configure Django
+first.
 """
 
-import argparse
+import os
 import random
+import sys
 from dataclasses import dataclass
 
-from sqlmodel import Session, select
+from django.db import transaction
 
 from app.config import settings
 from app.content.loader import Content, get_content
-from app.db import create_db_and_tables, engine, sqlite_file
-from app.diagnostic import current_item, start_session, submit_answer
+from app.db import sqlite_file
 from app.engine.graph import SkillGraph
-from app.models import Cohort, Student, TestSession
 from app.sim import ABILITY_RANGE, SyntheticLearner
 
 DEMO_JOIN_CODE = "DEMO"
@@ -55,56 +59,51 @@ class SeedReport:
     sessions_simulated: int = 0
 
 
-def seed_demo_data(db: Session) -> SeedReport:
+def seed_demo_data() -> SeedReport:
     """Create the demo cohort and students if they are missing.
-
-    Args:
-        db: Open database session; committed on success.
 
     Returns:
         SeedReport: Counts of newly created rows.
     """
+    from app.models import Cohort, Student
+
     report = SeedReport()
-    cohort = db.exec(select(Cohort).where(Cohort.join_code == DEMO_JOIN_CODE)).first()
-    if cohort is None:
-        cohort = Cohort(
-            name=DEMO_COHORT_NAME, join_code=DEMO_JOIN_CODE, region=DEMO_REGION
+    with transaction.atomic():
+        cohort = Cohort.objects.filter(join_code=DEMO_JOIN_CODE).first()
+        if cohort is None:
+            cohort = Cohort(
+                name=DEMO_COHORT_NAME, join_code=DEMO_JOIN_CODE, region=DEMO_REGION
+            )
+            cohort.save(force_insert=True)
+            report.cohort_created = True
+        existing = set(
+            Student.objects.filter(cohort_id=cohort.id).values_list("alias", flat=True)
         )
-        db.add(cohort)
-        db.flush()
-        report.cohort_created = True
-    existing = set(
-        db.exec(select(Student.alias).where(Student.cohort_id == cohort.id)).all()
-    )
-    for alias, age_band, ui_lang in DEMO_STUDENTS:
-        if alias in existing:
-            continue
-        db.add(
+        for alias, age_band, ui_lang in DEMO_STUDENTS:
+            if alias in existing:
+                continue
             Student(
                 cohort_id=cohort.id, alias=alias, age_band=age_band, ui_lang=ui_lang
-            )
-        )
-        report.students_created += 1
-    db.commit()
+            ).save(force_insert=True)
+            report.students_created += 1
     content = get_content()
-    students = db.exec(select(Student).where(Student.cohort_id == cohort.id)).all()
+    students = list(Student.objects.filter(cohort_id=cohort.id))
     for student in sorted(students, key=lambda row: row.alias):
-        if _has_finished_session(db, student):
+        if _has_finished_session(student):
             continue
-        simulate_session(db, content, student)
+        simulate_session(content, student)
         report.sessions_simulated += 1
     return report
 
 
-def _has_finished_session(db: Session, student: Student) -> bool:
+def _has_finished_session(student) -> bool:
     """Return whether ``student`` already has a finished session."""
-    statement = select(TestSession).where(
-        TestSession.student_id == student.id, TestSession.status == "finished"
-    )
-    return db.exec(statement).first() is not None
+    from app.models import TestSession
+
+    return TestSession.objects.filter(student_id=student.id, status="finished").exists()
 
 
-def simulate_session(db: Session, content: Content, student: Student) -> TestSession:
+def simulate_session(content: Content, student):
     """Run one diagnostic for ``student`` with a synthetic learner.
 
     The learner's true mastery set and answers are seeded from the alias, so
@@ -113,20 +112,19 @@ def simulate_session(db: Session, content: Content, student: Student) -> TestSes
     Returns:
         TestSession: The finished, simulated session.
     """
-    for stale in db.exec(
-        select(TestSession).where(
-            TestSession.student_id == student.id,
-            TestSession.status == "in_progress",
-        )
-    ).all():
-        stale.status = "abandoned"
-        db.add(stale)
-    db.commit()
+    from app.diagnostic import current_item, start_session, submit_answer
+    from app.models import TestSession
+
+    with transaction.atomic():
+        for stale in TestSession.objects.filter(
+            student_id=student.id, status="in_progress"
+        ):
+            stale.status = "abandoned"
+            stale.save()
     rng = random.Random(f"demo:{student.alias}")
     graph = SkillGraph.from_skills(content.active_skills())
     learner = SyntheticLearner.sample(graph, rng, rng.uniform(*ABILITY_RANGE))
     outcome = start_session(
-        db,
         content,
         student,
         ui_lang=student.ui_lang,
@@ -135,7 +133,6 @@ def simulate_session(db: Session, content: Content, student: Student) -> TestSes
     session = outcome.session
     while (item := current_item(content, session)) is not None:
         outcome = submit_answer(
-            db,
             content,
             session,
             student,
@@ -154,33 +151,47 @@ def reset_database() -> None:
     Raises:
         RuntimeError: If the configured database is not a local SQLite file.
     """
+    from django.db import connections
+
     path = sqlite_file(settings.database_url)
     if path is None:
         raise RuntimeError("--reset only supports a file-backed SQLite database")
-    engine.dispose()
+    connections.close_all()
     for suffix in ("", "-wal", "-shm"):
         candidate = path.with_name(path.name + suffix)
         candidate.unlink(missing_ok=True)
 
 
-def main() -> None:
-    """Create tables if needed, seed the demo cohort and print a summary."""
-    parser = argparse.ArgumentParser(description="Seed fictional demo data.")
-    parser.add_argument(
-        "--reset", action="store_true", help="delete the local SQLite file first"
-    )
-    args = parser.parse_args()
-    if args.reset:
+def run(reset: bool = False) -> SeedReport:
+    """Optionally reset, create the tables if needed, then seed.
+
+    Returns:
+        SeedReport: What was created.
+    """
+    from app.db import bootstrap_database
+
+    if reset:
         reset_database()
-    create_db_and_tables()
-    with Session(engine) as db:
-        report = seed_demo_data(db)
-    print(
+    bootstrap_database(verbosity=0)
+    return seed_demo_data()
+
+
+def summary(report: SeedReport) -> str:
+    """Return the one-line report printed by the seed command."""
+    return (
         f"Demo cohort {DEMO_JOIN_CODE}: "
         f"{'created' if report.cohort_created else 'already present'}; "
         f"{report.students_created} fictional student(s) added; "
         f"{report.sessions_simulated} SIMULATED session(s) added."
     )
+
+
+def main() -> None:
+    """``python -m app.seed [--reset]``: same as ``manage.py seed``."""
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "edubridge.settings.dev")
+    from django.core.management import execute_from_command_line
+
+    execute_from_command_line(["manage.py", "seed", *sys.argv[1:]])
 
 
 if __name__ == "__main__":
